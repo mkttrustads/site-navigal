@@ -5,9 +5,14 @@ import Link from 'next/link'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
 /**
- * Estrutura do rodapé do site Trust Group (marca à esquerda, colunas de links
- * à direita, barra de copyright), em fundo claro e com a assinatura
- * "A Trust Group company".
+ * Rodapé do site: marca à esquerda, três colunas de links à direita e barra de copyright, sobre o
+ * azul-marinho da Navigal, com as logos negativas (Navigal e Trust Group) e a assinatura
+ * "A company of Trust Group".
+ *
+ * O fundo é transparente de propósito: quem pinta é o contêiner de `CtaFooter` (`bg-marinho`), onde o
+ * degradê do CTA termina. Por isso o rodapé é `relative` (fica acima da camada do degradê, que invade
+ * os primeiros rem dele) e não tem borda superior (nenhuma linha na emenda). O anel de foco dos links é
+ * branco: o cobalto padrão do site tem só ~2,4:1 sobre o marinho.
  */
 export default function Footer() {
   const {
@@ -15,47 +20,49 @@ export default function Footer() {
     content: { company, primaryNav, industries },
   } = useI18n()
   const year = new Date().getFullYear()
+
+  const heading = 'eyebrow mb-5 border-b border-white/15 pb-3 text-white'
+  const link = 'text-base text-white/75 transition-colors hover:text-cobalto-claro'
+
   return (
-    <footer className="border-t border-linha bg-white text-preto">
-      <div className="mx-auto max-w-site px-6 py-16">
+    <footer className="relative text-white [&_a:focus-visible]:outline-white">
+      <div className="mx-auto max-w-site px-6 pb-10 pt-14">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
-          <div className="flex max-w-sm flex-col gap-6">
-            <Link href="/" aria-label={t('footer.homeLabel')}>
+          <div className="flex max-w-sm flex-col gap-5">
+            <Link href="/" aria-label={t('footer.homeLabel')} className="w-fit">
               <Image
-                src="/brand/navigal-logo.png"
+                src="/brand/navigal-logo-white.png"
                 alt="Navigal Trading Solutions Limited"
                 width={809}
                 height={520}
-                className="h-20 w-auto"
+                className="h-[4.5rem] w-auto"
               />
             </Link>
-            <p className="text-pretty text-base leading-relaxed text-suave">
-              {t('footer.description')}
-            </p>
+            <p className="text-pretty text-base leading-relaxed text-white/70">{t('footer.description')}</p>
             <a
               href="https://trust.group"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 text-sm font-semibold text-suave transition hover:text-cobalto"
+              className="flex items-center gap-3 text-sm font-semibold text-white/70 transition-colors hover:text-white"
             >
               {t('footer.companyOf')}
               <Image
-                src="/brand/trust-group-horizontal.png"
+                src="/brand/trust-group-horizontal-white.png"
                 alt="Trust Group"
-                width={1134}
+                width={1135}
                 height={294}
                 className="h-7 w-auto"
               />
             </a>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-3 lg:gap-16">
+          <div className="grid gap-10 sm:grid-cols-3 lg:grid-cols-[repeat(3,auto)] lg:gap-14">
             <div>
-              <h3 className="eyebrow mb-5 text-cobalto">Navigal</h3>
+              <h3 className={heading}>Navigal</h3>
               <ul className="space-y-3">
                 {primaryNav.map((item) => (
                   <li key={item.id}>
-                    <Link href={item.href} className="text-base text-preto/80 transition hover:text-cobalto">
+                    <Link href={item.href} className={link}>
                       {item.label}
                     </Link>
                   </li>
@@ -63,14 +70,11 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <h3 className="eyebrow mb-5 text-cobalto">{t('common.industries')}</h3>
+              <h3 className={heading}>{t('common.industries')}</h3>
               <ul className="space-y-3">
                 {industries.slice(0, 6).map((industry) => (
                   <li key={industry.slug}>
-                    <Link
-                      href={`/products?industry=${industry.slug}`}
-                      className="text-base text-preto/80 transition hover:text-cobalto"
-                    >
+                    <Link href={`/products?industry=${industry.slug}`} className={link}>
                       {industry.name}
                     </Link>
                   </li>
@@ -78,21 +82,21 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <h3 className="eyebrow mb-5 text-cobalto">{t('footer.contact')}</h3>
-              <ul className="space-y-3 text-base text-preto/80">
+              <h3 className={heading}>{t('footer.contact')}</h3>
+              <ul className="space-y-3 text-base text-white/75">
                 <li>
-                  <a href={`mailto:${company.email}`} className="break-words transition hover:text-cobalto">
+                  <a href={`mailto:${company.email}`} className="break-words transition-colors hover:text-cobalto-claro">
                     {company.email}
                   </a>
                 </li>
                 {company.phones.map((phone) => (
                   <li key={phone.href}>
-                    <a href={phone.href} className="transition hover:text-cobalto">
+                    <a href={phone.href} className="transition-colors hover:text-cobalto-claro">
                       {phone.display}
                     </a>
                   </li>
                 ))}
-                <li className="pt-2 text-sm leading-relaxed text-suave">
+                <li className="pt-2 text-sm leading-relaxed text-white/65">
                   {company.address.lines.map((line, index) => (
                     <span key={index} className="block">
                       {line}
@@ -104,8 +108,8 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-linha">
-        <div className="mx-auto flex max-w-site flex-col gap-2 px-6 py-6 text-sm text-suave sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-site flex-col gap-2 px-6 py-5 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {company.legalName}. {t('footer.rights')}
           </p>

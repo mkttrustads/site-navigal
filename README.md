@@ -9,7 +9,7 @@ Figtree em todo o site com títulos em negrito. Site em EN (padrão), PT-BR e ES
 
 | Rota | Conteúdo |
 | --- | --- |
-| `/` | Hero, história ("Born from the chemical industry"), soluções, setores, mapa de rotas, públicos, Trust Group, CTA |
+| `/` | Hero, história ("Born from the chemical industry"), soluções, setores, mapa de rotas, públicos, Trust Group, CTA (ver abaixo) |
 | `/about` | História e linha do tempo, Big Numbers (logo abaixo de "Por que a Navigal existe"), missão, princípios, valores, presença global, Trust Group, compromisso, certificações |
 | `/solutions` | 6 soluções, processo em 5 etapas, gestão de risco |
 | `/products` | Portfólio de produtos com seletor dos 11 setores (incl. Ceramic Coating), busca e fichas técnicas. `/industries` redireciona para cá (308 permanente) |
@@ -17,6 +17,14 @@ Figtree em todo o site com títulos em negrito. Site em EN (padrão), PT-BR e ES
 | `/contact` | Formulários de cotação e de fornecedor, contatos |
 
 Conteúdo editável fica em `content/` (textos, produtos, setores, números, credibilidade).
+
+## CTA final + rodapé (transição em degradê)
+
+`components/layout/CtaFooter.tsx` (montado em `app/layout.tsx`, no lugar do antigo `Footer`) é um contêiner único (`bg-marinho`, `#071A33`) que envolve o CTA final da página e o rodapé. A transição é **uma camada de degradê só** (`.cta-sky`, em `app/globals.css`): branco puro no topo do CTA → azul claro (tint do cobalto) → azul institucional `#2B5EA7` → azul-marinho do rodapé. As paradas são medidas a partir da emenda CTA/rodapé (`calc(100% - var(--sky-tail))`), então o desenho se mantém em qualquer largura de tela e idioma. O símbolo azul da logo negativa da Navigal some sobre `#2B5EA7`, por isso o marinho precisa estar firme antes da logo: ao mexer nas paradas, confira a logo.
+
+- **Quais páginas têm CTA:** `CTA_BY_ROUTE` em `CtaFooter.tsx` (hoje `/` e `/about`). Cada rota aponta para chaves de `content/i18n/*` (`title` e, opcionalmente, `body`; sem `body` usa `cta.body`). Páginas fora do mapa (Solutions, Products, Suppliers, Contact, 404) recebem só o rodapé, em marinho sólido.
+- **CTA centralizado inclusive no celular:** exceção deliberada à regra global "títulos voltam para a esquerda abaixo de 640px" (classe `.cta-center`).
+- **Rodapé:** fundo transparente sobre o contêiner, logos negativas (`navigal-logo-white.png`, `trust-group-horizontal-white.png`), títulos em branco, textos secundários em branco com opacidade reduzida, divisórias `white/10–15`.
 
 ## Idiomas (EN / PT-BR / ES)
 

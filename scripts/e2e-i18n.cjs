@@ -53,7 +53,7 @@ function findInvisible(page) {
       for (let n = el; n && n !== document.documentElement; n = n.parentElement) o *= parseFloat(getComputedStyle(n).opacity)
       return o
     }
-    for (const el of document.querySelectorAll('main h1, main h2, main h3, main p, main li, main img, main dt, main dd, h1, h2, h3')) {
+    for (const el of document.querySelectorAll('main h1, main h2, main h3, main p, main li, main img, main dt, main dd, [data-site-end] h2, [data-site-end] p, h1, h2, h3')) {
       const r = el.getBoundingClientRect()
       if (r.width === 0 || r.height === 0) continue
       const cs = getComputedStyle(el)
@@ -67,8 +67,8 @@ function findInvisible(page) {
 
 const fingerprint = (page) =>
   page.evaluate(() => {
-    // Só o conteúdo (main + footer): o menu mobile do cabeçalho pode estar aberto numa troca ao vivo.
-    const count = (s) => document.querySelectorAll(`main ${s}, footer ${s}`).length
+    // Só o conteúdo (main + CTA/rodapé em [data-site-end]): o menu mobile do cabeçalho pode estar aberto numa troca ao vivo.
+    const count = (s) => document.querySelectorAll(`main ${s}, [data-site-end] ${s}`).length
     return {
       h2: count('h2'), h3: count('h3'), li: count('li'), img: count('img'), a: count('a[href]'),
       button: count('button'), svg: count('svg'), input: count('input, select, textarea'),

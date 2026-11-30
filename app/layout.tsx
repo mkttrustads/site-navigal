@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import Header from '@/components/layout/Header'
-import Footer from '@/components/layout/Footer'
+import CtaFooter from '@/components/layout/CtaFooter'
 import BackToTop from '@/components/layout/BackToTop'
 import ContactFab from '@/components/layout/ContactFab'
 import DocumentMeta from '@/components/layout/DocumentMeta'
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <DocumentMeta />
           <Header />
           <main id="main">{children}</main>
-          <Footer />
+          <CtaFooter />
           <BackToTop />
           <ContactFab />
         </I18nProvider>
