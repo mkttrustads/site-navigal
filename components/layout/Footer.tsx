@@ -26,7 +26,7 @@ export default function Footer() {
 
   return (
     <footer className="relative text-white [&_a:focus-visible]:outline-white">
-      <div className="mx-auto max-w-site px-6 pb-10 pt-14">
+      <div className="mx-auto max-w-site px-6 pb-10 pt-16 sm:pt-20">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           <div className="flex max-w-sm flex-col gap-5">
             <Link href="/" aria-label={t('footer.homeLabel')} className="w-fit">

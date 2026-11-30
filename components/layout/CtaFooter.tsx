@@ -43,7 +43,7 @@ function CtaSection({ title, body }: { title: UiKey; body?: UiKey }) {
     // Sem `overflow-hidden`: a camada do degradê desce além da base do CTA, para dentro do rodapé.
     <section className="relative text-marinho" aria-labelledby="cta-title">
       <div aria-hidden="true" className="cta-sky" />
-      <div className="cta-center relative mx-auto max-w-site px-6 pb-16 pt-16 sm:pb-[4.5rem] sm:pt-[4.5rem]">
+      <div className="cta-center relative mx-auto max-w-site px-6 pb-28 pt-16 sm:pb-36 sm:pt-20">
         <div className="mx-auto max-w-2xl">
           <h2 id="cta-title" className="text-balance text-[clamp(2rem,3.4vw,3rem)]">
             {t(title)}
