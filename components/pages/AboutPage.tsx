@@ -12,7 +12,7 @@ import { useI18n } from '@/lib/i18n/I18nProvider'
 export default function AboutPage() {
   const {
     t,
-    content: { milestones, mission, navLabel, offices, principles, story },
+    content: { mission, navLabel, offices, principles, story },
   } = useI18n()
 
   return (
@@ -28,12 +28,11 @@ export default function AboutPage() {
         ]}
       />
 
-      {/* Seção institucional única (fundo branco): origem da Navigal (texto + linha do tempo horizontal)
-          → Trust Group → big numbers. O texto fica à esquerda; a timeline fecha a primeira parte, com
-          espaço menor (40–48px) até o Trust Group do que entre os demais blocos (48–64px). */}
+      {/* Seção institucional única (fundo branco): origem da Navigal (texto + link "Discover Trust Group")
+          → Trust Group → big numbers. O bloco Trust Group vem 48px abaixo do link. */}
       <Section className="py-16 sm:py-20">
         <div className="flex flex-col gap-12 lg:gap-16">
-          <div className="flex flex-col gap-10 lg:gap-12">
+          <div className="flex flex-col gap-12">
             <SectionHeading
               eyebrow={story.eyebrow}
               title={story.title}
@@ -53,32 +52,6 @@ export default function AboutPage() {
                 </>
               }
             />
-
-            {/* Timeline: vertical no mobile (ponto + traço até o próximo ponto) e horizontal em 3 colunas
-                de `md` para cima. O traço é desenhado por marco, indo do ponto até o ponto seguinte, então
-                não se prolonga além do primeiro/último marco. `md:right-[-2.5rem]` cobre o gap da grade
-                (`md:gap-x-10`). */}
-            <Reveal className="grid gap-0 md:grid-cols-3 md:gap-x-10">
-              {milestones.map((milestone, index) => {
-                const hasNext = index < milestones.length - 1
-                return (
-                  <RevealItem key={milestone.id} className="relative pb-8 pl-8 last:pb-0 md:pb-0 md:pl-0 md:pt-8">
-                    <span
-                      aria-hidden="true"
-                      className={`absolute left-0 top-1 flex flex-col items-center md:bottom-auto md:top-1 md:flex-row ${
-                        hasNext ? '-bottom-1 md:right-[-2.5rem]' : ''
-                      }`}
-                    >
-                      <span className="h-3 w-3 shrink-0 rounded-full border-2 border-white bg-cobalto ring-1 ring-cobalto" />
-                      {hasNext && <span className="w-px flex-1 bg-linha md:h-px md:w-auto" />}
-                    </span>
-                    <p className="eyebrow text-cobalto">{milestone.label}</p>
-                    <h3 className="mt-2 text-xl">{milestone.title}</h3>
-                    <p className="mt-2 text-base leading-relaxed text-suave">{milestone.description}</p>
-                  </RevealItem>
-                )
-              })}
-            </Reveal>
 
             <TrustGroupBlock />
           </div>
