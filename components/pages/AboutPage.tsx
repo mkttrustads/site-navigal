@@ -12,7 +12,7 @@ import { useI18n } from '@/lib/i18n/I18nProvider'
 export default function AboutPage() {
   const {
     t,
-    content: { mission, navLabel, offices, principles, story },
+    content: { navLabel, offices, principles, story },
   } = useI18n()
 
   return (
@@ -61,17 +61,15 @@ export default function AboutPage() {
       </Section>
 
       <section className="relative isolate overflow-hidden bg-cobalto text-white">
-        <div className="relative mx-auto grid max-w-site gap-12 px-6 py-24 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:py-28">
-          <div>
-            <p className="eyebrow text-white/85">{t('common.ourMission')}</p>
-            <p className="mt-6 text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] leading-snug">{mission}</p>
-          </div>
-          <Reveal className="grid gap-px overflow-hidden rounded-card bg-white/25 sm:grid-cols-3">
+        {/* Princípios: 3 colunas iguais de `md` para cima, com divisórias verticais sutis;
+            empilhados no mobile, com divisórias horizontais. */}
+        <div className="relative mx-auto max-w-site px-6 py-8 lg:py-10">
+          <Reveal className="grid grid-cols-1 divide-y divide-white/25 md:grid-cols-3 md:divide-x md:divide-y-0">
             {principles.map((principle) => (
-              <RevealItem key={principle.id} className="bg-cobalto p-7">
-                <Icon name={principle.icon} className="h-7 w-7 text-white" />
-                <h3 className="mt-5 text-lg">{principle.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/85">{principle.description}</p>
+              <RevealItem key={principle.id} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
+                <Icon name={principle.icon} className="h-6 w-6 text-white" />
+                <h3 className="mt-3 text-lg">{principle.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-white/85">{principle.description}</p>
               </RevealItem>
             ))}
           </Reveal>
