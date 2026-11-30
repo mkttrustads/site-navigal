@@ -246,9 +246,6 @@ export const es: Translation = {
     'map.place.Taiwan': 'Taiwán',
     'map.place.Vietnam': 'Vietnam',
     'map.place.Malaysia': 'Malasia',
-    'map.legend.offices': 'Oficinas de Navigal',
-    'map.legend.origins': 'Principales orígenes de abastecimiento',
-    'map.legend.routes': 'Rutas de suministro hacia América Latina',
 
     'notFound.eyebrow': 'Error 404',
     'notFound.title': 'Esta ruta no existe',

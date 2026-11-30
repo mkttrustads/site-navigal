@@ -245,9 +245,6 @@ export const pt: Translation = {
     'map.place.Taiwan': 'Taiwan',
     'map.place.Vietnam': 'Vietnã',
     'map.place.Malaysia': 'Malásia',
-    'map.legend.offices': 'Escritórios da Navigal',
-    'map.legend.origins': 'Principais origens de suprimento',
-    'map.legend.routes': 'Rotas de suprimento para a América Latina',
 
     'notFound.eyebrow': 'Erro 404',
     'notFound.title': 'Esta rota não existe',

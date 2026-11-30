@@ -200,18 +200,6 @@ html[data-i18n-pending] body {
   }
 }
 
-/* Legenda: só onde há folga (tablet alto) ou no fundo da seção (desktop). */
-.ns-legend {
-  display: none;
-  color: #4b5058;
-}
-@media (min-width: 768px) and (min-height: 800px) {
-  .ns-legend {
-    display: flex;
-    margin-top: 1rem;
-  }
-}
-
 @media (min-width: 1024px) {
   /* Largura total da seção (cqw: a <section> é o contêiner de consulta), não a do conteúdo centralizado. */
   .ns-bg {
@@ -232,23 +220,6 @@ html[data-i18n-pending] body {
   }
   .ns-sticky::after {
     display: none;
-  }
-  /* Legenda em coluna no canto inferior direito, acima do botão flutuante de chat. */
-  .ns-legend {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    gap: 0.5rem;
-    margin: 0;
-    position: absolute;
-    bottom: 7rem;
-    right: max(1.5rem, calc((100% - 76rem) / 2 + 1.5rem));
-    align-items: flex-end;
-    text-align: right;
-    /* Halo na cor do fundo: mantém a leitura se a legenda cruzar pontos do mapa. */
-    text-shadow:
-      0 0 3px #f7f9f8,
-      0 0 3px #f7f9f8;
   }
   /* Esmaecimento: mesma cor do fundo da seção, mais intenso sob o texto (esquerda) e transparente à direita,
      com paradas intermediárias (curva suave) para não aparecer divisão; mais um véu curto no topo e na base,

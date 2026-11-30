@@ -192,20 +192,6 @@ export default function RouteMap({ className, tone = 'dark' }: RouteMapProps) {
           })}
         </LocalizedSvg>
       </div>
-      <ul className={`mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm ${light ? 'text-suave' : 'text-white/70'}`}>
-        <li className="flex items-center gap-2">
-          <span aria-hidden="true" className={`h-3 w-3 rounded-full border-2 bg-cobalto ${light ? 'border-white ring-1 ring-cobalto/30' : 'border-white'}`} />
-          <T k="map.legend.offices" />
-        </li>
-        <li className="flex items-center gap-2">
-          <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${light ? 'bg-suave' : 'bg-white'}`} />
-          <T k="map.legend.origins" />
-        </li>
-        <li className="flex items-center gap-2">
-          <span aria-hidden="true" className={`h-0.5 w-6 ${light ? 'bg-cobalto' : 'bg-cobalto-claro'}`} />
-          <T k="map.legend.routes" />
-        </li>
-      </ul>
     </div>
   )
 }
@@ -321,21 +307,6 @@ export function RouteMapStory({ className }: { className?: string }) {
           </div>
         </div>
       </div>
-      <ul className="ns-legend flex-wrap gap-x-8 gap-y-2 text-sm text-suave">
-        <li className="flex items-center gap-2">
-          <span aria-hidden="true" className="h-3 w-3 rounded-full border-2 border-white bg-cobalto ring-1 ring-cobalto/30" />
-          <T k="map.legend.offices" />
-        </li>
-        <li className="flex items-center gap-2">
-          {/* Mini badge neutro: mesma moldura da bandeira (anel branco + sombra), sem favorecer nenhum país. */}
-          <span aria-hidden="true" className="h-3 w-3 rounded-full bg-suave shadow-[0_0_0_1.5px_#FFFFFF,0_1px_3px_rgba(13,13,13,0.3)]" />
-          <T k="map.legend.origins" />
-        </li>
-        <li className="flex items-center gap-2">
-          <span aria-hidden="true" className="h-0.5 w-6 bg-cobalto" />
-          <T k="map.legend.routes" />
-        </li>
-      </ul>
     </div>
   )
 }
