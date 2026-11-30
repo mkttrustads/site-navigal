@@ -64,7 +64,7 @@ export const es: Translation = {
     'home.hero.proof.people': 'personas en el grupo',
     'home.imageAlt': 'Materia prima a granel cargándose en la bodega de un buque',
     'home.about.eyebrow': 'Quiénes somos',
-    'home.about.title': 'Conectamos proveedores globales con la industria latinoamericana',
+    'home.about.title': 'Suministro global, ventas en toda América Latina',
     'home.about.p1':
       'Navigal es la empresa de trading internacional de Trust Group. Conectamos proveedores globales con fabricantes y distribuidores en toda América Latina.',
     'home.about.p2': 'El socio ideal para conducir negocios internacionales con seguridad.',

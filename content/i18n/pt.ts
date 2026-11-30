@@ -63,7 +63,7 @@ export const pt: Translation = {
     'home.hero.proof.people': 'pessoas no grupo',
     'home.imageAlt': 'Matéria-prima a granel sendo carregada no porão de um navio',
     'home.about.eyebrow': 'Quem somos',
-    'home.about.title': 'Conectamos fornecedores globais à indústria latino-americana',
+    'home.about.title': 'Fornecimento global, vendas em toda a América Latina',
     'home.about.p1':
       'A Navigal é a empresa de trading internacional do Trust Group. Conectamos fornecedores globais a fabricantes e distribuidores em toda a América Latina.',
     'home.about.p2': 'O parceiro ideal para conduzir negócios internacionais com segurança.',
