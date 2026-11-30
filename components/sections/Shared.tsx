@@ -243,9 +243,11 @@ export function CertificationsSection() {
       <Reveal className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {certifications.map((item) => (
           <RevealItem key={item.id} className="rounded-card border border-linha bg-white p-7">
-            {item.badges ? (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-                {item.badges.map((badge, i) => (
+            {/* Área de selos com altura mínima única (h-16) nos três cards: os títulos ficam alinhados
+                e cada selo/logo fica centralizado verticalmente, alinhado à esquerda. */}
+            <div className="flex min-h-16 flex-wrap items-center gap-x-4 gap-y-3">
+              {item.badges ? (
+                item.badges.map((badge, i) => (
                   <Image
                     key={badge.src}
                     src={badge.src}
@@ -255,20 +257,22 @@ export function CertificationsSection() {
                     sizes="140px"
                     className={`${badge.size === 'md' ? 'h-16' : 'h-12'} w-auto max-w-full`}
                   />
-                ))}
-              </div>
-            ) : item.badge ? (
-              <Image
-                src={item.badge}
-                alt={item.badgeAlt ?? item.title}
-                width={item.badgeWidth ?? 256}
-                height={item.badgeHeight ?? 120}
-                sizes="(min-width: 1024px) 260px, 200px"
-                className="h-16 w-auto max-w-full object-contain object-left"
-              />
-            ) : (
-              <Icon name={item.icon} className="h-7 w-7 text-cobalto" />
-            )}
+                ))
+              ) : item.badge ? (
+                // A logo do Trust Group é discreta (h-9 ≈ 55% da altura anterior de h-16), sem
+                // competir com os selos de certificação; proporção e cores originais preservadas.
+                <Image
+                  src={item.badge}
+                  alt={item.badgeAlt ?? item.title}
+                  width={item.badgeWidth ?? 256}
+                  height={item.badgeHeight ?? 120}
+                  sizes="140px"
+                  className={`${item.id === 'top35' ? 'h-9' : 'h-16'} w-auto max-w-full object-contain object-left`}
+                />
+              ) : (
+                <Icon name={item.icon} className="h-7 w-7 text-cobalto" />
+              )}
+            </div>
             <h3 className="mt-5 text-lg">{item.title}</h3>
             {item.holder && <p className="mt-1 text-sm font-semibold text-cobalto">{item.holder}</p>}
             <p className="mt-2 text-base leading-relaxed text-suave">{item.description}</p>
