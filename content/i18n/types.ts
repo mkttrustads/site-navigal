@@ -68,7 +68,7 @@ export type Translation = {
     mission: string
     milestones: ById<MilestoneId, Pick2<Milestone, 'label' | 'title' | 'description'>>
     /** `paragraphs` é prosa em ordem (mesma quantidade em todos os idiomas). */
-    story: Pick2<typeof story, 'eyebrow' | 'title' | 'paragraphs' | 'closing' | 'presence'>
+    story: Pick2<typeof story, 'eyebrow' | 'title' | 'paragraphs' | 'closing'>
     principles: ById<PrincipleId, Pick2<Principle, 'title' | 'description'>>
     offices: ById<OfficeId, Pick2<Office, 'country' | 'role' | 'detail'>>
   }

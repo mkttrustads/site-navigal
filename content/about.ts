@@ -34,13 +34,11 @@ export const milestones: Milestone[] = [
 export const story = {
   eyebrow: 'Why Navigal exists',
   title: 'Born from the chemical industry',
+  // Texto institucional enxuto: um parágrafo + o fecho em negrito (renderizado como segundo parágrafo).
   paragraphs: [
-    'Before Trust Group, our founder Juliano Victorino ran a detergent powder factory in Brazil and learned first-hand how hard it is to source chemical inputs from abroad. In 2005, he founded Trust in Itajaí/SC to import those raw materials.',
-    'Two decades of importing chemicals and other products taught us every technical, regulatory and logistics requirement of the Brazilian market. In 2024, Trust Group created Navigal to take this know-how to the source, working side by side with suppliers to grow their market share in Brazil and Latin America.',
+    'Our founder ran a detergent factory in Brazil before founding Trust Group in 2005 to import the chemicals he needed.',
   ],
-  closing: 'We know the industry because we were the industry.',
-  // Mantém a informação de base: escritório nos Emirados e em Miami.
-  presence: 'Navigal operates from the United Arab Emirates, with an office in Miami.',
+  closing: 'We started on the buyer’s side, so we know what Brazilian industry needs.',
 }
 
 // Personalidade do Brand Persona traduzida em princípios de atuação.

@@ -333,11 +333,9 @@ export const es: Translation = {
       eyebrow: 'Por qué existe Navigal',
       title: 'Nacida de la industria química',
       paragraphs: [
-        'Antes de Trust Group, nuestro fundador Juliano Victorino dirigía una fábrica de detergente en polvo en Brasil y aprendió de primera mano lo difícil que es conseguir insumos químicos en el exterior. En 2005 fundó Trust en Itajaí/SC para importar esas materias primas.',
-        'Dos décadas importando productos químicos y otros artículos nos enseñaron todos los requisitos técnicos, regulatorios y logísticos del mercado brasileño. En 2024, Trust Group creó Navigal para llevar este conocimiento al origen, trabajando codo a codo con los proveedores para ampliar su participación de mercado en Brasil y América Latina.',
+        'Nuestro fundador dirigía una fábrica de detergente en Brasil antes de fundar Trust Group, en 2005, para importar los insumos químicos que necesitaba.',
       ],
-      closing: 'Conocemos la industria porque fuimos la industria.',
-      presence: 'Navigal opera desde los Emiratos Árabes Unidos, con oficina en Miami.',
+      closing: 'Empezamos desde el lado del comprador, por eso sabemos lo que necesita la industria brasileña.',
     },
     principles: {
       'global': {
