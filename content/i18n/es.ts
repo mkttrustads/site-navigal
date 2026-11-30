@@ -100,6 +100,8 @@ export const es: Translation = {
     'home.network.step3.title': 'Clientes',
     'home.network.step3.text': 'Importa con soporte completo de Trust Group.',
     'home.cta.title': 'Importe sus insumos con un socio global',
+    'home.cta.body':
+      'Envíenos la especificación técnica, el uso final y el volumen anual.\nVolveremos con un análisis y opciones de suministro.',
 
     'about.hero.title': 'Conectando el mundo con la industria latinoamericana',
     'about.hero.subtitle':
