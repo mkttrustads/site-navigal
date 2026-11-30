@@ -99,6 +99,8 @@ export const pt: Translation = {
     'home.network.step3.title': 'Indústrias e distribuidores',
     'home.network.step3.text': 'Acessam matérias-primas internacionais por meio de um processo de importação estruturado, com suporte completo do Trust Group.',
     'home.cta.title': 'Importe seus insumos com um parceiro global',
+    'home.cta.body':
+      'Envie a especificação técnica, o uso final e o volume anual.\nRetornaremos com uma análise e opções de suprimento.',
 
     'about.hero.title': 'Conectando o mundo à indústria latino-americana',
     'about.hero.subtitle':

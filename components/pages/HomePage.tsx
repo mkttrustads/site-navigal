@@ -64,7 +64,7 @@ export default function HomePage({ routeMap }: { routeMap: ReactNode }) {
         <IndustriesMarquee />
       </Section>
 
-      <CtaBand title={t('home.cta.title')} tone="blue" />
+      <CtaBand title={t('home.cta.title')} body={t('home.cta.body')} tone="blue" />
     </>
   )
 }

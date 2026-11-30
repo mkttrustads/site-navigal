@@ -274,7 +274,7 @@ export function CtaBand({
       <div className="relative mx-auto max-w-site px-6 py-24 sm:py-28">
         <div className="max-w-2xl">
           <h2 className="text-balance text-[clamp(2rem,3.4vw,3rem)]">{title ?? t('cta.title')}</h2>
-          <p className="mt-5 text-pretty text-lg leading-relaxed text-white/80">{body ?? t('cta.body')}</p>
+          <p className="mt-5 whitespace-pre-line text-pretty text-lg leading-relaxed text-white/80">{body ?? t('cta.body')}</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Button href={quoteCta.href} arrow>
               {quoteCta.label}

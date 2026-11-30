@@ -93,6 +93,8 @@ export const ui = {
   'home.network.step3.title': 'Industries and distributors',
   'home.network.step3.text': 'Access international raw materials through a structured import process, with full support from Trust Group.',
   'home.cta.title': 'Import your supplies with a global partner',
+  'home.cta.body':
+    'Send us the technical specification, end use and annual volume.\nWe will come back with an analysis and supply options.',
 
   // About
   'about.hero.title': 'Connecting the world to Latin American industry',
