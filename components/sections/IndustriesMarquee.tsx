@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
-import Button from '@/components/ui/Button'
+import { ArrowUpRight } from 'lucide-react'
 import Icon from '@/components/ui/Icon'
 import { Reveal, RevealItem } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
@@ -24,9 +23,6 @@ const SECTORS: { slug: string; icon: string; nameKey: UiKey }[] = [
   { slug: 'paints-coatings', icon: 'paintbrush', nameKey: 'home.sectors.paints' },
   { slug: 'automotive', icon: 'car', nameKey: 'home.sectors.automotive' },
 ]
-
-const ARROW_CLASS =
-  'flex h-10 w-10 items-center justify-center rounded-card border border-preto/15 text-preto transition-colors hover:border-cobalto hover:bg-cobalto hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalto'
 
 /** Velocidade da faixa em px/s: lenta e constante (~1 card a cada 6 s). */
 const AUTO_SPEED = 40
@@ -49,10 +45,9 @@ const DRAG_SLOP = 6
  * - Um único laço `requestAnimationFrame` avança `pos` com base no tempo real (`dt`), então a velocidade não
  *   depende do refresh do monitor. Pausa imediata com o mouse em cima (ou foco dentro); ao sair, a velocidade
  *   volta em ~450 ms a partir de onde parou.
- * - Setas: animam `pos` até um alvo com ease exponencial (instantâneo com `prefers-reduced-motion`).
  * - Toque/arrasto: pointer events no sentido horizontal (`touch-action: pan-y` preserva a rolagem vertical da
  *   página), com inércia ao soltar. O clique que encerra um arrasto é cancelado para não abrir o card.
- * - `prefers-reduced-motion`: sem movimento automático; setas e arrasto continuam funcionando.
+ * - `prefers-reduced-motion`: sem movimento automático; o arrasto continua funcionando.
  * - Acessibilidade: só a 1ª cópia é lida e focável; as demais são `aria-hidden` e fora da ordem de tabulação.
  */
 export function IndustriesMarquee() {
@@ -69,7 +64,6 @@ export function IndustriesMarquee() {
   const motion = useRef({
     pos: 0,
     setWidth: 0,
-    step: 0,
     target: null as number | null,
     velocity: 0, // px/ms, inércia depois do arrasto
     speedFactor: 1, // 0 = parado, 1 = velocidade cheia
@@ -91,7 +85,7 @@ export function IndustriesMarquee() {
     if (trackRef.current) trackRef.current.style.transform = `translate3d(${-m.pos}px,0,0)`
   }, [])
 
-  // Medidas: largura de uma lista, passo das setas e quantas cópias cobrem a tela (monitores largos).
+  // Medidas: largura de uma lista e quantas cópias cobrem a tela (monitores largos).
   useEffect(() => {
     const viewport = viewportRef.current
     const firstSet = firstSetRef.current
@@ -99,11 +93,6 @@ export function IndustriesMarquee() {
     const m = motion.current
     const measure = () => {
       m.setWidth = firstSet.offsetWidth
-      const first = firstSet.children[0] as HTMLElement | undefined
-      const second = firstSet.children[1] as HTMLElement | undefined
-      const pitch = first && second ? second.offsetLeft - first.offsetLeft : first?.offsetWidth ?? 0
-      const visible = pitch ? viewport.clientWidth / pitch : 1
-      m.step = pitch * Math.max(1, Math.floor(visible / 2))
       if (m.setWidth > 0) setCopies(Math.max(2, Math.ceil(viewport.clientWidth / m.setWidth) + 1))
       render()
     }
@@ -158,13 +147,6 @@ export function IndustriesMarquee() {
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
   }, [render])
-
-  function nudge(direction: 1 | -1) {
-    const m = motion.current
-    m.velocity = 0
-    m.speedFactor = 0
-    m.target = (m.target ?? m.pos) + direction * (m.step || 240)
-  }
 
   function onPointerEnter(event: ReactPointerEvent) {
     // Só o mouse "pousa" sobre o carrossel; o toque não deve deixar a faixa presa em pausa.
@@ -299,23 +281,6 @@ export function IndustriesMarquee() {
           </div>
         </RevealItem>
       </Reveal>
-
-      {/* Link centralizado abaixo dos cards; setas à direita. No mobile as setas vêm primeiro e o link abaixo. */}
-      <div className="mx-auto mt-5 flex w-full max-w-site flex-col gap-5 px-6 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-4">
-        <div className="flex items-center justify-end gap-2 sm:col-start-3 sm:row-start-1">
-          <button type="button" onClick={() => nudge(-1)} aria-label={t('home.industries.prev')} className={ARROW_CLASS}>
-            <ChevronLeft aria-hidden="true" className="h-5 w-5" />
-          </button>
-          <button type="button" onClick={() => nudge(1)} aria-label={t('home.industries.next')} className={ARROW_CLASS}>
-            <ChevronRight aria-hidden="true" className="h-5 w-5" />
-          </button>
-        </div>
-        <div className="flex justify-center sm:col-start-2 sm:row-start-1">
-          <Button href="/products" variant="link" arrow>
-            {t('home.industries.link')}
-          </Button>
-        </div>
-      </div>
     </section>
   )
 }
