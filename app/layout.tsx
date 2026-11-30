@@ -9,6 +9,7 @@ import { pageMeta } from '@/content/i18n/en'
 import { SITE_URL, company } from '@/content/site'
 import { I18nProvider } from '@/lib/i18n/I18nProvider'
 import { bootScript } from '@/lib/i18n/config'
+import { revealBootScript } from '@/lib/reveal-config'
 import './globals.css'
 
 // Figtree em todo o site; títulos em peso regular (400), definido por --heading-weight em globals.css.
@@ -50,11 +51,12 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // `lang` e o atributo de "idioma pendente" são ajustados antes da hidratação
-    // pelo script abaixo (idioma salvo do visitante), por isso o aviso é suprimido.
+    // `lang`, o atributo de "idioma pendente" e a classe `reveal-js` são ajustados antes da hidratação
+    // pelos scripts abaixo (idioma salvo do visitante; liga o scroll reveal), por isso o aviso é suprimido.
     <html lang="en" className={figtree.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
       </head>
       <body className="bg-white font-body text-lg text-preto antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />

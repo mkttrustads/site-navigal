@@ -42,7 +42,7 @@ Seletor no cabeçalho (desktop e menu mobile). A troca é feita no cliente, sem 
 
 - **A estrutura vem do inglês; a tradução só traz texto.** Quais cards existem, a ordem, ícones, imagens, selos e links ficam em `content/*.ts` e valem para os três idiomas. `pt.ts`/`es.ts` nunca criam nem removem itens.
 - **Todo item de lista tem um `id` estável** (`certifications`, `commitment`, `solutions`, `milestones`, `offices`, `taglog.hubs`, `lookingFor`, itens de público...). As traduções são objetos indexados por esse `id`, não arrays por posição: inserir ou reordenar um item não desloca o texto dos outros. O `id` também é a `key` do React.
-- **Nunca use texto traduzido (nem o índice) como `key`** em lista renderizada com `RevealItem`. O check acusa isso.
+- **Nunca use texto traduzido (nem o índice) como `key`** em lista renderizada com `Reveal`. O check acusa isso.
 - **Fallback seguro:** texto ausente ou vazio cai, campo a campo, no inglês (`lib/i18n/localize.ts`), então um card nunca some por tradução incompleta. Em desenvolvimento o fallback avisa no console (`[i18n] tradução ausente...`). Fallback é rede de segurança, não solução: o `check:i18n` falha se faltar qualquer id/campo.
 
 Para **editar um texto**: altere o EN na fonte e as duas traduções. Para **adicionar um card/item**: crie no `content/*.ts` com um `id` novo (e inclua o id no tipo `...Id`); o `tsc` e o `check:i18n` apontam onde falta a tradução em `pt.ts` e `es.ts`. Para **adicionar produto/setor**: crie no `content/*.ts` e traduza em `pt.ts` e `es.ts` pelo `slug`. Marcas, siglas regulatórias, CAS, NCM e fórmulas não se traduzem. Os valores dos selects dos formulários seguem em inglês no envio, para o e-mail ao comercial manter o formato.
@@ -51,7 +51,56 @@ O `check:i18n` confere: ids do conteúdo-fonte únicos; mesmos ids e campos pree
 
 O **teste de navegador** (`scripts/e2e-i18n.cjs`) troca o idioma ao vivo em todas as páginas (6 pares: EN↔PT, PT↔ES, EN↔ES), em desktop e mobile, e falha se algum elemento ficar invisível, se a estrutura da página divergir de um carregamento limpo no idioma de destino ou se houver erro de JavaScript; também valida refresh e navegação entre páginas. Requer `playwright` com Chromium (não é dependência do projeto): `npm run build && npm start` e, em outro terminal, `BASE_URL=http://localhost:3000 npm run test:e2e:i18n`.
 
+O **teste de motion** (`scripts/e2e-motion.cjs`, `npm run test:e2e:motion`, mesmos requisitos) cobre, em desktop/tablet/mobile × EN/PT/ES × todas as páginas: o reveal esconde e revela de verdade, termina visível e sem `transform` preso, uma vez só (rolar e voltar não reanima), sem rolagem horizontal, CLS ≈ 0 e sem erros de console; os tokens (duração, deslocamento, intervalo, curva, só opacity/transform); as capas (sequência e foto como elemento LCP); e a resiliência (sem JavaScript, bundle bloqueado, movimento reduzido, idioma salvo, fim da página, âncora `#contact-form`), além de carrossel, mapa guiado por scroll, hover, catálogo e abas continuarem funcionando.
+
 Limitação conhecida: o HTML do servidor, o JSON-LD e o sitemap são em inglês (a URL é a mesma para os três idiomas); o `<title>` e a meta description são trocados no cliente. Se o SEO em PT/ES virar prioridade, o caminho é rotas por idioma (`/pt`, `/es`), o que muda URLs e não faz parte desta correção.
+
+## Animações de entrada e scroll reveal
+
+Todas as páginas, nos três idiomas e em desktop/tablet/mobile, seguem o mesmo ritmo. Só `opacity` e `transform` (nada de `width`/`height`/`top`), então a animação nunca desloca o layout nem a rolagem.
+
+| Referência | Valor | Onde mudar |
+| --- | --- | --- |
+| Duração | 700 ms (faixa de design: 600–900) | `--motion-duration` em `app/globals.css` |
+| Deslocamento vertical | 20 px (15–25) | `--motion-distance` |
+| Curva | ease-out `cubic-bezier(0.22, 1, 0.36, 1)`, sem elástico | `--motion-ease` |
+| Intervalo entre irmãos | 90 ms (80–120), teto de 6 passos | `STEP_MS` / `MAX_STEPS` em `lib/reveal.ts` |
+| Frequência | uma vez por elemento por visita | — |
+
+**Dois mecanismos, de propósito:**
+
+1. **Capas (ao abrir a página)** — CSS puro, sem JavaScript: `.enter-up` (sobe e aparece; o escalonamento é `[--enter-delay:100ms]` por elemento) e `.enter-veil` (a foto). Em `HomeHero`, `PageHero` e `not-found`: título → subtítulo → CTAs, 100 ms entre eles. Roda na primeira pintura, sem esperar a hidratação, e continua funcionando se o JavaScript falhar.
+   - **Por que a foto usa um véu e não `opacity` na própria foto:** o Chrome ignora imagens com `opacity: 0` na disputa de LCP. Animar a foto tirava a foto do LCP (medido: o elemento LCP virava texto, ~0,9 s em rede rápida, e em rede lenta o valor deixava de refletir a espera pela foto). O `.enter-veil` é um `div bg-preto` por cima da foto que some em fade: o visual é o mesmo e a foto fica a 100% desde o primeiro quadro. Com ele o LCP ficou igual ao do site sem animação (≈0,1 s em rede rápida, ≈2,6 s em Slow 4G). Se trocar a cor de fundo de uma capa, troque a cor do véu.
+2. **Scroll reveal (durante a rolagem)** — `components/ui/Reveal.tsx` (componente) + `lib/reveal.ts` (um `IntersectionObserver` para a página toda). O CSS decide o visual; o motor só decide quando e com que atraso.
+
+**Como usar `<Reveal>`** (única primitiva; substituiu o antigo par `Reveal`/`RevealItem` baseado em framer-motion):
+
+```tsx
+<Reveal as="h2" className="...">Título</Reveal>                 // mesmo elemento, mesmas classes
+<div className="grid ...">                                      // grade: div comum + Reveal em cada card
+  {items.map((item) => <Reveal key={item.id} className="...">…</Reveal>)}
+</div>
+<Reveal variant="fade" className="relative aspect-square ...">  // só opacidade: imagens "sangradas"
+```
+
+- **Escalonamento por lote:** elementos que entram na tela juntos (a linha de cards, rótulo → título → texto) aparecem em sequência, na ordem do DOM; quem entra sozinho (card embaixo de uma lista empilhada no mobile) não espera ninguém. O `SectionHeading` já faz isso nos três blocos dele.
+- **`variant="fade"`** em imagens coladas na borda da seção, onde o deslocamento abriria uma fresta (foto de `WhatWeDo`, fotos de `/products`, rodapé).
+- **Não ponha `transform`, `opacity` nem `transition` no mesmo elemento do `Reveal`** (um hover com `translate`, por exemplo): ponha num filho (como o card de `WhatWeDo`). `transition-colors`, fundo e borda continuam funcionando (a entrada é `@keyframes`, não `transition`).
+- **Não envolva** o que já tem movimento próprio: mapa guiado por scroll (`NetworkStory`/`RouteMapStory`), cartões do carrossel de setores, passos do mapa. O carrossel inteiro entra como um bloco só.
+- **Números:** `CountUp` dentro de um `Reveal` começa a contar junto com a entrada do card (já com o atraso do escalonamento).
+- Cards de produto (`ProductCard`) usam `Reveal`: um card que reaparece depois de filtro/busca é elemento novo e entra de novo; os que permanecem não reanimam.
+
+**Garantias (e o que acontece quando falha):**
+
+- **O conteúdo nunca depende do JavaScript para existir.** O estado "escondido" só vale sob `html.reveal-js`, ligada por um script inline no `<head>` (`lib/reveal-config.ts`). Sem JavaScript o script não roda e nada é escondido. Se o JavaScript roda mas o site não sobe (bundle bloqueado, erro de hidratação), um watchdog remove a classe depois de 4 s e tudo aparece, sem animação. Sem `IntersectionObserver`, revela na hora.
+- **`prefers-reduced-motion: reduce`:** nada é escondido nem animado (nem o véu da foto); `CountUp` mostra o valor final. Impressão idem.
+- **Idioma salvo (PT/ES):** a página fica escondida até o idioma ser aplicado; as entradas só começam depois disso (a animação da capa fica pausada, o motor espera), para não serem consumidas às cegas.
+- **Fim da página e elementos pequenos:** o gatilho fica 10% acima da base da tela; um elemento que só "espia" pela borda inferior (o fim da página não permite rolar mais) é revelado em 0,7 s do mesmo jeito, e em 0,15 s se já está inteiro na tela (a barra de copyright).
+- **Saltos de rolagem (tecla End, âncora, recarga rolada):** o que ficou para cima da tela é revelado na hora, sem escalonar, para não sobrar buraco em branco ao voltar. (Um `IntersectionObserver` só avisa quando o estado muda e um salto vai de "abaixo" a "acima" sem nunca cruzar a tela, por isso o motor tem um observer extra para isso.)
+- **Teclado:** foco num link dentro de um bloco ainda escondido revela o bloco na hora.
+- **Imagens:** um `Reveal` com `<img>` ainda carregando espera por ela (até 1,2 s) para a foto não surgir "estourada" no meio do fade.
+
+**Para adicionar conteúdo novo:** use `<Reveal>` no lugar do elemento (ou `SectionHeading`, que já anima). Para uma capa nova, use `PageHero`. Teste de navegador: `npm run test:e2e:motion` (ver abaixo).
 
 ## Botão flutuante "Fale conosco"
 

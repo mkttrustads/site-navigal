@@ -7,6 +7,7 @@ import { ChevronDown, FileText, Search } from 'lucide-react'
 import { products as sourceProducts, type Product } from '@/content/products'
 import Formula from '@/components/ui/Formula'
 import Icon from '@/components/ui/Icon'
+import { Reveal } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 import { htmlLang } from '@/lib/i18n/config'
 import { cn } from '@/lib/utils'
@@ -84,7 +85,7 @@ export default function ProductCatalog() {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2.5" role="group" aria-label={t('catalog.filterLabel')}>
+      <Reveal className="flex flex-wrap gap-2.5" role="group" aria-label={t('catalog.filterLabel')}>
         {options.map((option) => {
           const selected = active === option.slug
           return (
@@ -114,10 +115,10 @@ export default function ProductCatalog() {
             </button>
           )
         })}
-      </div>
+      </Reveal>
 
       <div className="mt-10">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <label className="relative block w-full lg:max-w-sm">
             <span className="sr-only">{t('catalog.searchLabel')}</span>
             <Search aria-hidden="true" className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-suave" />
@@ -133,7 +134,7 @@ export default function ProductCatalog() {
             {t('catalog.showing')} <strong className="text-preto">{filtered.length}</strong> {t('catalog.of')} {products.length}{' '}
             {t('catalog.products')}
           </p>
-        </div>
+        </Reveal>
 
         <ul className="mt-8 grid gap-4 md:grid-cols-2">
           {filtered.map((product) => (
@@ -163,7 +164,9 @@ function ProductCard({ product }: { product: Product }) {
   const panelId = `sheet-${product.slug}`
 
   return (
-    <li className={cn('rounded-card border bg-white transition-colors', open ? 'border-cobalto md:col-span-2' : 'border-linha')}>
+    // Cards entram em sequência na 1ª exibição; um card que reaparece depois de um filtro/busca entra em fade-up de novo
+    // (é um elemento novo). Cards que permanecem na lista não são remontados, então não reanimam.
+    <Reveal as="li" className={cn('rounded-card border bg-white transition-colors', open ? 'border-cobalto md:col-span-2' : 'border-linha')}>
       <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3 className="text-xl">{product.name}</h3>
@@ -244,7 +247,7 @@ function ProductCard({ product }: { product: Product }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </li>
+    </Reveal>
   )
 }
 

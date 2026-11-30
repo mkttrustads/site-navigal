@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check:i18n": "node scripts/check-i18n.cjs",
-    "test:e2e:i18n": "node scripts/e2e-i18n.cjs"
+    "test:e2e:i18n": "node scripts/e2e-i18n.cjs",
+    "test:e2e:motion": "node scripts/e2e-motion.cjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

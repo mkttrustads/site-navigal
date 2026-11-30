@@ -7,7 +7,7 @@ import { IndustriesMarquee } from '@/components/sections/IndustriesMarquee'
 import NetworkStory from '@/components/sections/NetworkStory'
 import WhatWeDo from '@/components/sections/WhatWeDo'
 import Section, { SectionHeading } from '@/components/ui/Section'
-import { Reveal, RevealItem } from '@/components/ui/Reveal'
+import { Reveal } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
 /** `routeMap` vem da página (Server Component) para a biblioteca do mapa ficar fora do bundle do cliente. */
@@ -20,23 +20,22 @@ export default function HomePage({ routeMap }: { routeMap: ReactNode }) {
 
       <Section>
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
-          <Reveal>
-            <RevealItem>
-              <SectionHeading
-                eyebrow={t('home.about.eyebrow')}
-                title={t('home.about.title')}
-                intro={
-                  <>
-                    <p>{t('home.about.p1')}</p>
-                    <p className="mt-4">
-                      {t('home.about.p2')} <span className="font-semibold text-cobalto">{t('home.about.highlight')}</span>
-                    </p>
-                  </>
-                }
-              />
-            </RevealItem>
-          </Reveal>
-          <div className="relative mx-auto mb-6 w-full max-w-xl lg:mb-0 lg:max-w-none">
+          <div>
+            <SectionHeading
+              eyebrow={t('home.about.eyebrow')}
+              title={t('home.about.title')}
+              intro={
+                <>
+                  <p>{t('home.about.p1')}</p>
+                  <p className="mt-4">
+                    {t('home.about.p2')} <span className="font-semibold text-cobalto">{t('home.about.highlight')}</span>
+                  </p>
+                </>
+              }
+            />
+          </div>
+          {/* Foto + cartão da missão entram juntos (o cartão é filho do bloco e acompanha o movimento). */}
+          <Reveal className="relative mx-auto mb-6 w-full max-w-xl lg:mb-0 lg:max-w-none">
             <div className="relative aspect-square overflow-hidden rounded-card">
               <Image
                 src="/images/bulk-vessel-loading.jpg"
@@ -50,7 +49,7 @@ export default function HomePage({ routeMap }: { routeMap: ReactNode }) {
               <p className="eyebrow text-cobalto-claro">{t('common.ourMission')}</p>
               <p className="mt-3 text-base leading-relaxed text-white/85">{t('home.about.mission')}</p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </Section>
 

@@ -4,6 +4,7 @@ import { Suspense } from 'react'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import PageHero from '@/components/ui/PageHero'
 import Section from '@/components/ui/Section'
+import { Reveal } from '@/components/ui/Reveal'
 import ContactTabs from '@/components/forms/ContactTabs'
 import { CONTACT_FORM_ANCHOR } from '@/components/layout/ContactFab'
 import { useI18n } from '@/lib/i18n/I18nProvider'
@@ -30,11 +31,15 @@ export default function ContactPage() {
         <div className="grid gap-14 lg:grid-cols-[0.7fr_1.4fr] lg:gap-20">
           <aside className="space-y-10">
             <div>
-              <p className="eyebrow text-cobalto">{t('contact.getInTouch')}</p>
-              <h2 className="mt-4 text-[clamp(1.8rem,2.6vw,2.4rem)]">{t('contact.help')}</h2>
+              <Reveal as="p" className="eyebrow text-cobalto">
+                {t('contact.getInTouch')}
+              </Reveal>
+              <Reveal as="h2" className="mt-4 text-[clamp(1.8rem,2.6vw,2.4rem)]">
+                {t('contact.help')}
+              </Reveal>
             </div>
             <ul className="space-y-8 text-base">
-              <li className="flex gap-4">
+              <Reveal as="li" className="flex gap-4">
                 <Mail aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-cobalto" />
                 <div>
                   <p className="font-semibold">{t('contact.email')}</p>
@@ -42,8 +47,8 @@ export default function ContactPage() {
                     {company.email}
                   </a>
                 </div>
-              </li>
-              <li className="flex gap-4">
+              </Reveal>
+              <Reveal as="li" className="flex gap-4">
                 <Phone aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-cobalto" />
                 <div>
                   <p className="font-semibold">{t('contact.phone')}</p>
@@ -57,8 +62,8 @@ export default function ContactPage() {
                     ))}
                   </ul>
                 </div>
-              </li>
-              <li className="flex gap-4">
+              </Reveal>
+              <Reveal as="li" className="flex gap-4">
                 <MapPin aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-cobalto" />
                 <div>
                   <p className="font-semibold">{t('contact.hq')}</p>
@@ -70,14 +75,14 @@ export default function ContactPage() {
                     ))}
                   </address>
                 </div>
-              </li>
+              </Reveal>
             </ul>
           </aside>
-          <div id={CONTACT_FORM_ANCHOR} className="scroll-mt-24 rounded-card border border-linha bg-white p-6 shadow-sm sm:p-10">
+          <Reveal id={CONTACT_FORM_ANCHOR} className="scroll-mt-24 rounded-card border border-linha bg-white p-6 shadow-sm sm:p-10">
             <Suspense fallback={null}>
               <ContactTabs />
             </Suspense>
-          </div>
+          </Reveal>
         </div>
       </Section>
     </>

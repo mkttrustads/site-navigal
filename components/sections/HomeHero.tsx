@@ -2,6 +2,8 @@
 
 import Image from 'next/image'
 import Button from '@/components/ui/Button'
+import CountUp from '@/components/ui/CountUp'
+import { Reveal } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 import type { UiKey } from '@/lib/i18n/translate'
 
@@ -9,8 +11,11 @@ import type { UiKey } from '@/lib/i18n/translate'
  * Hero da Home — "editorial industrial": tipografia grande, respiro, linhas finas como divisores.
  *
  * Ordem: H1 (o modelo em uma frase) → subtítulo → dois CTAs de mesmo peso (fornecedor / comprador)
- * → faixa de prova na base. Sem animação de entrada nem parallax: o texto pinta junto com a imagem (LCP) e
- * não há deslocamento de layout. Todo texto vem de `home.hero.*` (content/i18n/{en,pt,es}.ts).
+ * → faixa de prova na base. Todo texto vem de `home.hero.*` (content/i18n/{en,pt,es}.ts).
+ *
+ * Entrada (CSS puro, sem JavaScript, ver app/globals.css): a foto surge em fade (véu que some, `.enter-veil`) e
+ * título, subtítulo e CTAs sobem em sequência (100 ms entre eles). Só `opacity`/`transform`: não há deslocamento de layout, e o texto continua
+ * visível se o JavaScript falhar. A faixa de prova (abaixo da capa) usa o scroll reveal e conta os números.
  *
  * Os números da faixa NÃO são digitados aqui: vêm de `bigNumbers` (content/site.ts), a mesma fonte da
  * página About, então não divergem. Só os rótulos curtos são específicos do hero.
@@ -45,7 +50,7 @@ export default function HomeHero() {
 
   const proof = PROOF.flatMap(({ id, label }) => {
     const n = bigNumbers.find((b) => b.id === id)
-    return n ? [{ id, value: `${n.prefix}${n.count}${n.suffix}`, label: t(label) }] : []
+    return n ? [{ id, prefix: n.prefix, count: n.count, suffix: n.suffix, label: t(label) }] : []
   })
 
   // Capa: 80svh de altura mínima no desktop; em celular cresce com o conteúdo (CTAs empilhados) e fica acima da
@@ -65,6 +70,9 @@ export default function HomeHero() {
           // estreitas o recorte acompanha a carga e a traseira do caminhão; de lg para cima aparece quase toda.
           className="-z-20 object-cover object-[78%_center] md:object-[72%_center] lg:object-center"
         />
+        {/* Véu da cor do fundo que some em fade (entre a foto e os overlays): a foto "surge" sem perder a
+            elegibilidade a LCP, que um fade direto na opacidade da foto faria perder (ver globals.css). */}
+        <div aria-hidden="true" className="enter-veil absolute inset-0 -z-[15] bg-preto" />
         {/* Overlay azul-marinho (#071A33) local do hero: véu uniforme + degradê horizontal (texto à esquerda,
             caminhão à direita). Calibrado para texto branco ≥ 4,5:1
             (AA) em qualquer ponto sob o texto. Não usa CoverOverlay: aquele é compartilhado e mais claro no topo. */}
@@ -80,14 +88,14 @@ export default function HomeHero() {
               CTAs para fora da dobra). */}
           <div className="grid flex-1 grid-cols-1 items-center gap-x-12 gap-y-8 pb-14 pt-10 sm:pb-20 sm:pt-14 lg:grid-cols-[65fr_35fr]">
             <div className="flex min-w-0 flex-col justify-center">
-              <h1 className="hero-title-home max-w-[16em] text-balance">{t('home.hero.title')}</h1>
+              <h1 className="enter-up hero-title-home max-w-[16em] text-balance">{t('home.hero.title')}</h1>
 
-              <p className="mt-6 max-w-[66rem] text-pretty text-base leading-relaxed text-white/90 sm:mt-8 sm:text-lg">
+              <p className="enter-up mt-6 max-w-[66rem] text-pretty text-base leading-relaxed text-white/90 [--enter-delay:100ms] sm:mt-8 sm:text-lg">
                 {t('home.hero.subtitle')}
               </p>
 
               {/* Mesma altura, mesma largura mínima e mesma borda: um é cheio e o outro vazado, nenhum "maior". */}
-              <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:gap-4">
+              <div className="enter-up mt-8 flex flex-col gap-3 [--enter-delay:200ms] sm:mt-10 sm:flex-row sm:gap-4">
                 <Button
                   href="/suppliers"
                   data-cta="hero-supplier"
@@ -107,7 +115,7 @@ export default function HomeHero() {
             </div>
 
             {/* Logo completa da Navigal, arquivo original sem alterações (sem filtro, sombra ou recolor). */}
-            <div className="order-first flex justify-start lg:order-none lg:justify-center">
+            <div className="enter-up order-first flex justify-start [--enter-delay:100ms] lg:order-none lg:justify-center">
               <Image
                 src="/brand/navigal-logo-white.png"
                 alt="Navigal Trading Solutions Limited"
@@ -131,16 +139,19 @@ export default function HomeHero() {
               className="grid grid-cols-2 gap-x-6 gap-y-8 lg:flex lg:gap-x-0"
             >
               {proof.map((item) => (
-                <li key={item.id} className="border-l border-white/25 pl-5 lg:pr-10">
-                  <span className="block text-3xl font-semibold leading-none tracking-tight tabular-nums sm:text-4xl lg:text-[2.5rem]">
-                    {item.value}
-                  </span>
+                <Reveal as="li" key={item.id} className="border-l border-white/25 pl-5 lg:pr-10">
+                  <CountUp
+                    to={item.count}
+                    prefix={item.prefix}
+                    suffix={item.suffix}
+                    className="block text-3xl font-semibold leading-none tracking-tight tabular-nums sm:text-4xl lg:text-[2.5rem]"
+                  />
                   <span className="mt-3 block max-w-[13rem] text-sm leading-snug text-white/85">{item.label}</span>
-                </li>
+                </Reveal>
               ))}
             </ul>
 
-            <div className="flex flex-col gap-3 lg:items-end">
+            <Reveal className="flex flex-col gap-3 lg:items-end">
               <p className="text-sm text-white/85">{t('home.about.backedBy')}</p>
               <Image
                 src="/brand/trust-group-horizontal-white.png"
@@ -152,10 +163,12 @@ export default function HomeHero() {
                 loading="eager"
                 className="h-8 w-auto self-start sm:h-9 lg:self-end"
               />
-            </div>
+            </Reveal>
           </div>
 
-          <p className="mt-8 max-w-3xl text-xs leading-relaxed text-white/75">{rankingFootnote}</p>
+          <Reveal as="p" className="mt-8 max-w-3xl text-xs leading-relaxed text-white/75">
+            {rankingFootnote}
+          </Reveal>
         </div>
       </div>
     </>

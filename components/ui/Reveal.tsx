@@ -1,45 +1,41 @@
 'use client'
 
-import { useRef, type ReactNode } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { revealUp, revealViewport, staggerContainer, staticReveal } from '@/lib/motion-variants'
+import { useCallback, type ComponentPropsWithoutRef, type ElementType } from 'react'
+import { observeReveal } from '@/lib/reveal'
 
-/**
- * Container que revela os filhos `RevealItem` em sequência ao entrar na tela.
- *
- * O estado "revelado" é DERIVADO de um booleano (`inView`) e passado como `animate`,
- * em vez de depender do `whileInView` do framer-motion. Motivo: com `whileInView`, a
- * propagação do rótulo `visible` para os filhos só acontece no instante em que o
- * container entra na tela. Um `RevealItem` que monta DEPOIS disso (por exemplo, quando
- * a lista é re-renderizada na troca de idioma, ou chega por dados assíncronos) nascia
- * em `hidden` (opacity 0) e nunca recebia o `visible`: o card sumia. Com `animate`
- * controlado, todo filho que monta herda o rótulo atual do pai e anima até ele.
- */
-export function Reveal({ children, className, stagger = 0.08 }: { children: ReactNode; className?: string; stagger?: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, revealViewport)
-  return (
-    <motion.div
-      ref={ref}
-      initial="hidden"
-      animate={inView ? 'visible' : 'hidden'}
-      variants={staggerContainer(stagger)}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  )
+type RevealOwnProps = {
+  /**
+   * `up` (padrão): fade-in com deslocamento vertical de baixo para cima.
+   * `fade`: só opacidade. Use em imagens "sangradas" (coladas na borda da seção), onde o deslocamento
+   * abriria uma fresta, e em blocos que não devem se mover.
+   */
+  variant?: 'up' | 'fade'
+  /** Atraso extra em ms, somado ao escalonamento automático (use raramente, para coreografias pontuais). */
+  delay?: number
 }
 
+type RevealProps<T extends ElementType> = RevealOwnProps & { as?: T } & Omit<ComponentPropsWithoutRef<T>, keyof RevealOwnProps | 'as'>
+
 /**
- * Filho de `Reveal`. Use sempre uma `key` ESTÁVEL (id do item, nunca o texto traduzido):
- * trocar o idioma então só atualiza o texto no lugar, sem remontar nem reanimar o card.
+ * Elemento que aparece suavemente (opacity + transform) quando entra na área visível, uma única vez.
+ * É a única primitiva de animação de entrada do site: títulos, textos, imagens, cards, botões, logos, rodapé.
+ *
+ * - Renderiza o próprio elemento (`as`, padrão `div`): a classe, o layout e a semântica são os de sempre.
+ *   `<Reveal as="h2" className="...">` no lugar de `<h2 className="...">`.
+ * - Cards em grade: use um `div` comum como contêiner e `<Reveal key={item.id}>` em cada card. Cards que entram na
+ *   tela juntos aparecem em sequência (escalonamento por lote, ver lib/reveal.ts).
+ * - Use sempre uma `key` ESTÁVEL em listas (o `id` do item, nunca texto traduzido nem índice): a troca de idioma
+ *   atualiza o texto no lugar, sem remontar nem reanimar. O `check:i18n` acusa key por índice.
+ * - O estado "escondido" é CSS e só existe com o motor de pé (classe `reveal-js` no <html>, ver app/globals.css):
+ *   sem JavaScript, ou se o JavaScript falhar, o conteúdo aparece normalmente. Com `prefers-reduced-motion`
+ *   nada é escondido nem animado.
+ * - Não ponha `transform`/`opacity`/`transition` próprios no mesmo elemento (um hover com `translate`, por
+ *   exemplo): ponha-os num filho. Cor, fundo e borda com `transition-colors` continuam funcionando.
+ * - A animação nunca altera o layout: só opacity e transform.
  */
-export function RevealItem({ children, className }: { children: ReactNode; className?: string }) {
-  const reduce = useReducedMotion()
-  return (
-    <motion.div variants={reduce ? staticReveal : revealUp} className={className}>
-      {children}
-    </motion.div>
-  )
+export function Reveal<T extends ElementType = 'div'>({ as, variant = 'up', delay, ...rest }: RevealProps<T>) {
+  const Tag: ElementType = as ?? 'div'
+  // Ref estável: o React só reexecuta o ref (e o cleanup) se o elemento for remontado.
+  const ref = useCallback((el: HTMLElement | null) => (el ? observeReveal(el) : undefined), [])
+  return <Tag ref={ref} data-reveal={variant} data-reveal-delay={delay} {...rest} />
 }

@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import Button from '@/components/ui/Button'
+import { Reveal } from '@/components/ui/Reveal'
 import Footer from '@/components/layout/Footer'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 import type { UiKey } from '@/lib/i18n/translate'
@@ -46,11 +47,14 @@ function CtaSection({ title, body }: { title: UiKey; body?: UiKey }) {
       <div aria-hidden="true" className="cta-sky" />
       <div className="cta-center relative mx-auto max-w-site px-6 pb-32 pt-16 sm:pb-40 sm:pt-20 lg:pb-48">
         <div className="mx-auto max-w-2xl">
-          <h2 id="cta-title" className="text-balance text-[clamp(2rem,3.4vw,3rem)]">
+          {/* Só o conteúdo entra em cena; a camada do degradê (`.cta-sky`) é fixa e nunca anima. */}
+          <Reveal as="h2" id="cta-title" className="text-balance text-[clamp(2rem,3.4vw,3rem)]">
             {t(title)}
-          </h2>
-          <p className="mt-5 whitespace-pre-line text-pretty text-lg leading-relaxed text-marinho/80">{t(body ?? 'cta.body')}</p>
-          <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4">
+          </Reveal>
+          <Reveal as="p" className="mt-5 whitespace-pre-line text-pretty text-lg leading-relaxed text-marinho/80">
+            {t(body ?? 'cta.body')}
+          </Reveal>
+          <Reveal className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4">
             <Button href={quoteCta.href} arrow>
               {quoteCta.label}
             </Button>
@@ -58,7 +62,7 @@ function CtaSection({ title, body }: { title: UiKey; body?: UiKey }) {
             <Button href="/products" variant="outline" className="border-marinho/50 text-marinho hover:bg-marinho/5">
               {t('common.viewProducts')}
             </Button>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
