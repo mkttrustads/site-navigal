@@ -100,7 +100,7 @@
      Muitas paradas em curva suave (sem "degraus") evitam faixa visível. A cor final é a mesma do contêiner
      (bg-marinho), então não há costura embaixo. */
   .cta-sky {
-    --sky-tail: 11rem;
+    --sky-tail: 14rem;
     --seam: calc(100% - var(--sky-tail));
     position: absolute;
     inset: 0 0 auto 0;
@@ -110,19 +110,19 @@
     background-image: linear-gradient(
       to bottom,
       #ffffff 0%,
-      #ffffff calc(var(--seam) - 26rem),
-      #f6f8fc calc(var(--seam) - 22rem),
-      #e9eff7 calc(var(--seam) - 17rem),
-      #d6e1f0 calc(var(--seam) - 13rem),
-      #bfd0e8 calc(var(--seam) - 9.5rem),
-      #9db8dd calc(var(--seam) - 6.5rem),
-      #6e93cb calc(var(--seam) - 4rem),
-      #3f70b2 calc(var(--seam) - 1.75rem),
+      #ffffff calc(var(--seam) - 32rem),
+      #f6f8fc calc(var(--seam) - 27rem),
+      #e9eff7 calc(var(--seam) - 21rem),
+      #d6e1f0 calc(var(--seam) - 16rem),
+      #bfd0e8 calc(var(--seam) - 11.75rem),
+      #9db8dd calc(var(--seam) - 8rem),
+      #6e93cb calc(var(--seam) - 5rem),
+      #3f70b2 calc(var(--seam) - 2.15rem),
       #2b5ea7 calc(var(--seam) + 0.5rem),
-      #1f4d8d calc(var(--seam) + 2.5rem),
-      #153a6b calc(var(--seam) + 5rem),
-      #0d2a4f calc(var(--seam) + 7.5rem),
-      #091f3d calc(var(--seam) + 9.5rem),
+      #1f4d8d calc(var(--seam) + 3rem),
+      #153a6b calc(var(--seam) + 5.5rem),
+      #0d2a4f calc(var(--seam) + 8.5rem),
+      #091f3d calc(var(--seam) + 11rem),
       #071a33 100%
     );
   }

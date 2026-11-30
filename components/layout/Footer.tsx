@@ -26,7 +26,9 @@ export default function Footer() {
 
   return (
     <footer className="relative text-white [&_a:focus-visible]:outline-white">
-      <div className="mx-auto max-w-site px-6 pb-10 pt-16 sm:pt-20">
+      {/* Respiro vertical do conteúdo — topo: 80px (celular/tablet) e 96px (≥ lg); base, até a linha do
+          copyright: 64px, 80px e 96px. Largura do contêiner e alinhamento das colunas não mudam. */}
+      <div className="mx-auto max-w-site px-6 pb-16 pt-20 sm:pb-20 lg:pb-24 lg:pt-24">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           <div className="flex max-w-sm flex-col gap-5">
             <Link href="/" aria-label={t('footer.homeLabel')} className="w-fit">
@@ -109,7 +111,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-site flex-col gap-2 px-6 py-5 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-site flex-col gap-2 px-6 py-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between sm:py-7">
           <p>
             © {year} {company.legalName}. {t('footer.rights')}
           </p>
