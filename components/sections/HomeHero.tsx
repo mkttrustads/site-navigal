@@ -75,32 +75,50 @@ export default function HomeHero() {
         />
 
         <div className="mx-auto flex w-full max-w-site flex-1 flex-col px-6 pt-28 sm:pt-32">
-          <div className="flex flex-1 flex-col justify-center pb-14 pt-10 sm:pb-20 sm:pt-14">
-            <p className="eyebrow text-white/85">{t('home.hero.eyebrow')}</p>
+          {/* Desktop (lg+): duas colunas, ~65% texto / ~35% logo, logo centralizada na vertical em relação ao bloco de
+              texto. Abaixo de lg: coluna única, logo menor acima do texto (sem competir com o título nem empurrar os
+              CTAs para fora da dobra). */}
+          <div className="grid flex-1 grid-cols-1 items-center gap-x-12 gap-y-8 pb-14 pt-10 sm:pb-20 sm:pt-14 lg:grid-cols-[65fr_35fr]">
+            <div className="flex min-w-0 flex-col justify-center">
+              <p className="eyebrow text-white/85">{t('home.hero.eyebrow')}</p>
 
-            <h1 className="hero-title-home mt-5 max-w-[16em] text-balance sm:mt-6">{t('home.hero.title')}</h1>
+              <h1 className="hero-title-home mt-5 max-w-[16em] text-balance sm:mt-6">{t('home.hero.title')}</h1>
 
-            <p className="mt-6 max-w-[66rem] text-pretty text-base leading-relaxed text-white/90 sm:mt-8 sm:text-lg">
-              {t('home.hero.subtitle')}
-            </p>
+              <p className="mt-6 max-w-[66rem] text-pretty text-base leading-relaxed text-white/90 sm:mt-8 sm:text-lg">
+                {t('home.hero.subtitle')}
+              </p>
 
-            {/* Mesma altura, mesma largura mínima e mesma borda: um é cheio e o outro vazado, nenhum "maior". */}
-            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:gap-4">
-              <Button
-                href="/suppliers"
-                data-cta="hero-supplier"
-                className={`w-full border border-cobalto sm:w-auto sm:min-w-[14rem] ${focusRing}`}
-              >
-                {t('home.hero.cta.supplier')}
-              </Button>
-              <Button
-                href="/contact?type=quote#contact-form"
-                variant="outline"
-                data-cta="hero-import"
-                className={`w-full sm:w-auto sm:min-w-[14rem] ${focusRing}`}
-              >
-                {t('home.hero.cta.import')}
-              </Button>
+              {/* Mesma altura, mesma largura mínima e mesma borda: um é cheio e o outro vazado, nenhum "maior". */}
+              <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:gap-4">
+                <Button
+                  href="/suppliers"
+                  data-cta="hero-supplier"
+                  className={`w-full border border-cobalto sm:w-auto sm:min-w-[14rem] ${focusRing}`}
+                >
+                  {t('home.hero.cta.supplier')}
+                </Button>
+                <Button
+                  href="/contact?type=quote#contact-form"
+                  variant="outline"
+                  data-cta="hero-import"
+                  className={`w-full sm:w-auto sm:min-w-[14rem] ${focusRing}`}
+                >
+                  {t('home.hero.cta.import')}
+                </Button>
+              </div>
+            </div>
+
+            {/* Logo completa da Navigal, arquivo original sem alterações (sem filtro, sombra ou recolor). */}
+            <div className="order-first flex justify-start lg:order-none lg:justify-center">
+              <Image
+                src="/brand/navigal-logo-white.png"
+                alt="Navigal Trading Solutions Limited"
+                width={809}
+                height={520}
+                priority
+                sizes="(min-width: 1024px) 18rem, (min-width: 640px) 9rem, 7rem"
+                className="h-auto w-28 sm:w-36 lg:w-full lg:max-w-[18rem]"
+              />
             </div>
           </div>
         </div>
