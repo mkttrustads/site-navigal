@@ -98,7 +98,7 @@ export default function NetworkStory({ map }: { map: ReactNode }) {
 
   return (
     <Section
-      tone="muted"
+      tone="brand"
       // overflow-clip (não hidden): o mapa fixo (sticky) não funciona dentro de um contêiner de rolagem.
       // `network-story` + `data-step` ficam na seção inteira, porque o mapa (fundo) é descendente dela.
       className="network-story overflow-clip [container-type:inline-size]"
@@ -110,9 +110,10 @@ export default function NetworkStory({ map }: { map: ReactNode }) {
       <div className="ns-stage relative">
         <div ref={headRef} className="ns-head lg:pointer-events-auto">
           <SectionHeading
+            tone="brand"
             eyebrow={t('home.network.eyebrow')}
             title={t('home.network.title')}
-            intro={<p className="font-semibold text-cobalto">{t('home.network.subtitle')}</p>}
+            intro={<p className="font-semibold text-white">{t('home.network.subtitle')}</p>}
           />
         </div>
         <div ref={rootRef} className="ns-grid mt-6 grid">
@@ -126,16 +127,16 @@ export default function NetworkStory({ map }: { map: ReactNode }) {
               >
                 <span
                   aria-hidden="true"
-                  className="stat-numeral w-[0.62em] shrink-0 text-[4.5rem] font-normal leading-none text-linha transition-[color,font-weight] duration-300 motion-reduce:transition-none group-data-[active=true]:font-semibold group-data-[active=true]:text-cobalto md:text-[5.5rem] xl:text-[7rem]"
+                  className="stat-numeral w-[0.62em] shrink-0 text-[4.5rem] font-normal leading-none text-white/30 transition-[color,font-weight] duration-300 motion-reduce:transition-none group-data-[active=true]:font-semibold group-data-[active=true]:text-white md:text-[5.5rem] xl:text-[7rem]"
                 >
                   {index + 1}
                 </span>
-                {/* Inativo: opacidade 0,6 sobre texto preto (≈5:1 no off-white), acima dos 4,5:1. */}
-                <div className="min-w-0 text-preto opacity-60 transition-opacity duration-300 motion-reduce:transition-none group-data-[active=true]:opacity-100">
+                {/* Inativo: opacidade 0,6 sobre texto preto (≈4,6:1 no azul), acima dos 4,5:1. */}
+                <div className="min-w-0 text-white opacity-75 transition-opacity duration-300 motion-reduce:transition-none group-data-[active=true]:opacity-100">
                   <h3 className="text-2xl font-normal leading-tight transition-[font-weight] duration-300 motion-reduce:transition-none group-data-[active=true]:font-semibold md:text-3xl">
                     {t(`home.network.${step}.title` as UiKey)}
                   </h3>
-                  <p className="mt-2 text-base leading-relaxed group-data-[active=true]:text-suave">{t(`home.network.${step}.text` as UiKey)}</p>
+                  <p className="mt-2 text-base leading-relaxed group-data-[active=true]:text-white/90">{t(`home.network.${step}.text` as UiKey)}</p>
                 </div>
               </li>
             ))}

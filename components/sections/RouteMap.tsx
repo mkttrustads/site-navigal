@@ -47,6 +47,8 @@ const map = new DottedMap({ height: 64, grid: 'diagonal', region: { lat: { min: 
 const baseSvg = map.getSVG({ radius: 0.24, color: '#3A3F47', shape: 'circle', backgroundColor: 'transparent' })
 // Variante para fundo cinza-claro (Home, mesmo off-white de "O que fazemos"): pontos em cinza médio.
 const baseSvgLight = map.getSVG({ radius: 0.24, color: '#9AA1AB', shape: 'circle', backgroundColor: 'transparent' })
+// Variante para a seção azul (Home, "Rede Global"): pontos em azul claro sobre o cobalto.
+const baseSvgOnBlue = map.getSVG({ radius: 0.24, color: '#8FB0E0', shape: 'circle', backgroundColor: 'transparent' })
 const { width, height } = map.image
 
 const points = Object.fromEntries(places.map((place) => [place.name, { ...place, ...map.getPin(place) }]))
@@ -201,7 +203,7 @@ export function RouteMapStory({ className }: { className?: string }) {
   const brazil = points[DESTINATION.name]
   const miami = points[MIAMI.name]
   const origins = ORIGIN_NAMES.map((name) => ({ point: points[name], bend: originRoutes.find((route) => route.from === name)?.bend ?? 0.1 }))
-  const routeBase = '#2B5EA7'
+  const routeBase = '#FFFFFF' // rotas e marcadores brancos: o cobalto some sobre o fundo azul
   const dot = (x: number, y: number) => ({ cx: x, cy: y })
   return (
     <div className={className}>
@@ -211,14 +213,14 @@ export function RouteMapStory({ className }: { className?: string }) {
           <div
             className="ns-dots [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
             // SVG gerado pela própria aplicação no build, sem entrada do usuário.
-            dangerouslySetInnerHTML={{ __html: baseSvgLight }}
+            dangerouslySetInnerHTML={{ __html: baseSvgOnBlue }}
           />
           <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full">
             {/* Miami → Brasil: tracejada e discreta, igual nos 4 estados. */}
             <g data-group="miami">
               <path d={`M${miami.x} ${miami.y} L${brazil.x} ${brazil.y}`} fill="none" stroke={routeBase} strokeOpacity={0.7} strokeWidth={0.18} strokeDasharray="1 1.1" />
               <circle {...dot(miami.x, miami.y)} r={1.6} fill={routeBase} fillOpacity={0.2} />
-              <circle {...dot(miami.x, miami.y)} r={0.8} fill={routeBase} stroke="#FFFFFF" strokeWidth={0.25} />
+              <circle {...dot(miami.x, miami.y)} r={0.8} fill={routeBase} stroke="#2B5EA7" strokeWidth={0.25} />
             </g>
             {/* Passo 1: origens de suprimento. */}
             <g data-group="origins">
@@ -252,7 +254,7 @@ export function RouteMapStory({ className }: { className?: string }) {
             </g>
             <g data-group="br">
               <circle {...dot(brazil.x, brazil.y)} r={1.6} fill={routeBase} fillOpacity={0.2} />
-              <circle {...dot(brazil.x, brazil.y)} r={0.8} fill={routeBase} stroke="#FFFFFF" strokeWidth={0.25} />
+              <circle {...dot(brazil.x, brazil.y)} r={0.8} fill={routeBase} stroke="#2B5EA7" strokeWidth={0.25} />
             </g>
           </svg>
           <div className="pointer-events-none absolute inset-0">
@@ -275,7 +277,7 @@ export function RouteMapStory({ className }: { className?: string }) {
               <span className="ns-hub">
                 <svg viewBox={`0 0 ${GLOBE_VIEWBOX.width} ${GLOBE_VIEWBOX.height}`} focusable="false" className="ns-hub-mark">
                   {GLOBE_BANDS.map((band, index) => (
-                    <path key={index} d={band.d} fill={band.accent ? routeBase : '#0D0D0D'} />
+                    <path key={index} d={band.d} fill={band.accent ? '#2B5EA7' : '#0D0D0D'} />
                   ))}
                 </svg>
               </span>
