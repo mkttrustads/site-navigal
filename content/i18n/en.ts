@@ -201,19 +201,9 @@ export const ui = {
 
   // Seções compartilhadas
   'trust.eyebrow': 'Part of Trust Group',
-  'trust.title': 'Global reach, backed by a full-service group on the ground',
-  'trust.p1':
-    'Navigal is part of Trust Group, one of Brazil’s leading foreign trade groups. Every operation can be integrated with the group’s companies: customs brokerage, international freight forwarding, warehousing and national distribution.',
-  'trust.p2': 'One partner from the supplier’s gate to your plant.',
-  'trust.visit': 'Visit trust.group',
   'trust.imageAlt': 'Aerial view of a Trust Group logistics center in Brazil',
   'trust.imageAlt2': 'Reach stacker lifting a shipping container at a port terminal',
   'trust.imageAlt3': 'Warehouse operator with a tablet next to a forklift and pallet racking',
-  'trust.carouselLabel': 'About Navigal and Trust Group',
-  'trust.slideLabel': 'Slide {current} of {total}',
-  'trust.prev': 'Previous slide',
-  'trust.next': 'Next slide',
-  'trust.goTo': 'Go to slide {n}',
   'cta.title': 'Step out of local distributors’ hands and import your own product line',
   'cta.body':
     'Send us the technical specification, end use and annual volume. We will come back with an analysis and supply options.',
