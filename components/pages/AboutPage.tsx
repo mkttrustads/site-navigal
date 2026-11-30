@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { MapPin } from 'lucide-react'
 import PageHero from '@/components/ui/PageHero'
 import Section, { SectionHeading } from '@/components/ui/Section'
@@ -96,37 +95,25 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Section>
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-card">
-            <Image
-              src="/images/latam-rio.jpg"
-              alt={t('about.imageAlt')}
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div>
-            <SectionHeading
-              eyebrow={t('about.presence.eyebrow')}
-              title={t('about.presence.title')}
-              intro={t('about.presence.intro')}
-            />
-            <ul className="mt-10 grid gap-6 sm:grid-cols-2">
-              {offices.map((office) => (
-                <li key={office.id} className="border-t-2 border-preto pt-5">
-                  <p className="flex items-center gap-2 text-lg font-bold">
-                    <MapPin aria-hidden="true" className="h-5 w-5 text-cobalto" />
-                    {office.country}
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-cobalto">{office.role}</p>
-                  <p className="mt-2 text-base leading-relaxed text-suave">{office.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+      <Section className="py-14 sm:py-16">
+        <SectionHeading
+          align="center"
+          eyebrow={t('about.presence.eyebrow')}
+          title={t('about.presence.title')}
+          intro={t('about.presence.intro')}
+        />
+        <ul className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {offices.map((office) => (
+            <li key={office.id} className="border-t-2 border-preto pt-5">
+              <p className="flex items-center gap-2 text-lg font-bold">
+                <MapPin aria-hidden="true" className="h-5 w-5 text-cobalto" />
+                {office.country}
+              </p>
+              <p className="mt-1 text-sm font-semibold text-cobalto">{office.role}</p>
+              <p className="mt-2 text-base leading-relaxed text-suave">{office.detail}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <CommitmentSection />

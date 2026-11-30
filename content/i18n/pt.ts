@@ -106,7 +106,6 @@ export const pt: Translation = {
     'about.hero.subtitle':
       'Estruturamos cadeias de suprimento internacionais e negociamos matérias-primas estratégicas, conectando os principais polos comerciais do mundo a uma execução prática e segura.',
     'about.story.trustLink': 'Conheça o Trust Group',
-    'about.imageAlt': 'Baía do Rio de Janeiro com o Pão de Açúcar',
     'about.presence.eyebrow': 'Presença global',
     'about.presence.title': 'Presentes onde o comércio acontece',
     'about.presence.intro':

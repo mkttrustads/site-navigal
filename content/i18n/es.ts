@@ -107,7 +107,6 @@ export const es: Translation = {
     'about.hero.subtitle':
       'Estructuramos cadenas de suministro internacionales y comercializamos materias primas estratégicas, conectando los principales centros comerciales del mundo con una ejecución práctica y segura.',
     'about.story.trustLink': 'Conoce Trust Group',
-    'about.imageAlt': 'Bahía de Río de Janeiro con el Pan de Azúcar',
     'about.presence.eyebrow': 'Presencia global',
     'about.presence.title': 'Presentes donde ocurre el comercio',
     'about.presence.intro':
