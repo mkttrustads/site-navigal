@@ -8,7 +8,7 @@ import type { UiKey } from '@/lib/i18n/translate'
 /**
  * Hero da Home — "editorial industrial": tipografia grande, respiro, linhas finas como divisores.
  *
- * Ordem: eyebrow → H1 (o modelo em uma frase) → subtítulo → dois CTAs de mesmo peso (fornecedor / comprador)
+ * Ordem: H1 (o modelo em uma frase) → subtítulo → dois CTAs de mesmo peso (fornecedor / comprador)
  * → faixa de prova na base. Sem animação de entrada nem parallax: o texto pinta junto com a imagem (LCP) e
  * não há deslocamento de layout. Todo texto vem de `home.hero.*` (content/i18n/{en,pt,es}.ts).
  *
@@ -80,9 +80,7 @@ export default function HomeHero() {
               CTAs para fora da dobra). */}
           <div className="grid flex-1 grid-cols-1 items-center gap-x-12 gap-y-8 pb-14 pt-10 sm:pb-20 sm:pt-14 lg:grid-cols-[65fr_35fr]">
             <div className="flex min-w-0 flex-col justify-center">
-              <p className="eyebrow text-white/85">{t('home.hero.eyebrow')}</p>
-
-              <h1 className="hero-title-home mt-5 max-w-[16em] text-balance sm:mt-6">{t('home.hero.title')}</h1>
+              <h1 className="hero-title-home max-w-[16em] text-balance">{t('home.hero.title')}</h1>
 
               <p className="mt-6 max-w-[66rem] text-pretty text-base leading-relaxed text-white/90 sm:mt-8 sm:text-lg">
                 {t('home.hero.subtitle')}
