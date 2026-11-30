@@ -5,7 +5,6 @@ import { Check } from 'lucide-react'
 import Section, { SectionHeading } from '@/components/ui/Section'
 import Button from '@/components/ui/Button'
 import CountUp from '@/components/ui/CountUp'
-import CoverOverlay from '@/components/ui/CoverOverlay'
 import Icon from '@/components/ui/Icon'
 import { Reveal, RevealItem } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
@@ -184,50 +183,6 @@ export function TrustGroupBlock({ className }: { className?: string }) {
         </div>
       </div>
     </div>
-  )
-}
-
-export function CtaBand({
-  title,
-  body,
-  image = '/images/handshake-dark.jpg',
-  imageClassName = 'object-cover',
-  tone = 'photo',
-}: {
-  title?: string
-  body?: string
-  image?: string
-  imageClassName?: string
-  /** `photo` (padrão): foto + overlay azul (`CoverOverlay variant="band"`). `blue`: fundo azul institucional sólido (#071A33, mesmo azul das capas), sem foto. */
-  tone?: 'photo' | 'blue'
-}) {
-  const {
-    t,
-    content: { quoteCta },
-  } = useI18n()
-  return (
-    <section className={cn('relative isolate overflow-hidden text-white', tone === 'blue' ? 'bg-[#071A33]' : 'bg-preto')}>
-      {tone === 'photo' && (
-        <>
-          <Image src={image} alt="" aria-hidden="true" fill sizes="100vw" className={imageClassName} />
-          <CoverOverlay variant="band" />
-        </>
-      )}
-      <div className="relative mx-auto max-w-site px-6 py-24 sm:py-28">
-        <div className="max-w-2xl">
-          <h2 className="text-balance text-[clamp(2rem,3.4vw,3rem)]">{title ?? t('cta.title')}</h2>
-          <p className="mt-5 whitespace-pre-line text-pretty text-lg leading-relaxed text-white/80">{body ?? t('cta.body')}</p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Button href={quoteCta.href} arrow>
-              {quoteCta.label}
-            </Button>
-            <Button href="/products" variant="outline">
-              {t('common.viewProducts')}
-            </Button>
-          </div>
-        </div>
-      </div>
-    </section>
   )
 }
 

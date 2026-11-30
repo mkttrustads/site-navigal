@@ -3,7 +3,6 @@
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import HomeHero from '@/components/sections/HomeHero'
-import { CtaBand } from '@/components/sections/Shared'
 import { IndustriesMarquee } from '@/components/sections/IndustriesMarquee'
 import NetworkStory from '@/components/sections/NetworkStory'
 import WhatWeDo from '@/components/sections/WhatWeDo'
@@ -63,8 +62,6 @@ export default function HomePage({ routeMap }: { routeMap: ReactNode }) {
       <Section tone="muted" className="py-8 sm:py-10" containerClassName="!max-w-none !px-0">
         <IndustriesMarquee />
       </Section>
-
-      <CtaBand title={t('home.cta.title')} body={t('home.cta.body')} tone="blue" />
     </>
   )
 }

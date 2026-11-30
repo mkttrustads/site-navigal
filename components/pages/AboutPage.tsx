@@ -6,7 +6,7 @@ import Section, { SectionHeading } from '@/components/ui/Section'
 import Button from '@/components/ui/Button'
 import Icon from '@/components/ui/Icon'
 import { Reveal, RevealItem } from '@/components/ui/Reveal'
-import { BigNumbersBlock, CertificationsSection, CommitmentSection, CtaBand, TrustGroupBlock } from '@/components/sections/Shared'
+import { BigNumbersBlock, CertificationsSection, CommitmentSection, TrustGroupBlock } from '@/components/sections/Shared'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
 export default function AboutPage() {
@@ -100,8 +100,6 @@ export default function AboutPage() {
       <CommitmentSection />
 
       <CertificationsSection />
-
-      <CtaBand title={t('about.cta.title')} tone="blue" />
     </>
   )
 }

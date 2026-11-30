@@ -90,6 +90,56 @@
     }
   }
 
+  /* Transição CTA → rodapé (components/layout/CtaFooter.tsx): uma única camada de degradê vertical que nasce
+     no topo do CTA (branco puro) e termina no azul-marinho do rodapé (#071A33), passando por azul claro
+     (tint do cobalto) e pelo azul institucional (#2B5EA7).
+     A camada é filha do CTA e invade o rodapé por --sky-tail; assim, `calc(100% - var(--sky-tail))` é sempre a
+     emenda CTA/rodapé, em qualquer largura de tela ou idioma (a altura do CTA muda, o desenho não). As paradas
+     seguem a emenda: texto e botões ficam sobre o claro, o cobalto fica na emenda e o marinho já está firme
+     quando a logo do rodapé aparece (o símbolo azul da logo negativa some sobre #2B5EA7: precisa de fundo escuro).
+     Muitas paradas em curva suave (sem "degraus") evitam faixa visível. A cor final é a mesma do contêiner
+     (bg-marinho), então não há costura embaixo. */
+  .cta-sky {
+    --sky-tail: 11rem;
+    --seam: calc(100% - var(--sky-tail));
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: calc(100% + var(--sky-tail));
+    pointer-events: none;
+    background-color: #071a33;
+    background-image: linear-gradient(
+      to bottom,
+      #ffffff 0%,
+      #ffffff calc(var(--seam) - 26rem),
+      #f6f8fc calc(var(--seam) - 22rem),
+      #e9eff7 calc(var(--seam) - 17rem),
+      #d6e1f0 calc(var(--seam) - 13rem),
+      #bfd0e8 calc(var(--seam) - 9.5rem),
+      #9db8dd calc(var(--seam) - 6.5rem),
+      #6e93cb calc(var(--seam) - 4rem),
+      #3f70b2 calc(var(--seam) - 1.75rem),
+      #2b5ea7 calc(var(--seam) + 0.5rem),
+      #1f4d8d calc(var(--seam) + 2.5rem),
+      #153a6b calc(var(--seam) + 5rem),
+      #0d2a4f calc(var(--seam) + 7.5rem),
+      #091f3d calc(var(--seam) + 9.5rem),
+      #071a33 100%
+    );
+  }
+
+  /* CTA centralizado também no celular: no site, h2 e blocos `.text-center` voltam para a esquerda abaixo de
+     640px (regra mais abaixo); este bloco é a exceção pedida para o CTA final. A classe própria (e não
+     `.text-center`) evita as regras genéricas, e o seletor `.cta-center h2` vence o `h2` global (!important). */
+  .cta-center {
+    text-align: center;
+  }
+  @media (max-width: 639px) {
+    .cta-center,
+    .cta-center h2 {
+      text-align: center !important;
+    }
+  }
+
   /* Numerais de dado alinhados e com largura fixa. */
   .stat-numeral {
     font-variant-numeric: lining-nums tabular-nums;
