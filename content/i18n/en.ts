@@ -44,7 +44,6 @@ export const ui = {
   'footer.rights': 'All rights reserved.',
 
   // Home
-  'home.hero.eyebrow': 'Navigal Trading Solutions · A Trust Group company',
   'home.hero.title': 'We connect global suppliers to Latin American industry',
   'home.hero.subtitle':
     'Navigal is the trading company of Trust Group. We buy from you, develop demand with manufacturers and distributors in Brazil and LATAM, and Trust Group handles the import.',

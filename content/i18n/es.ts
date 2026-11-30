@@ -51,7 +51,6 @@ export const es: Translation = {
     'footer.contact': 'Contacto',
     'footer.rights': 'Todos los derechos reservados.',
 
-    'home.hero.eyebrow': 'Navigal Trading Solutions · Una empresa de Trust Group',
     'home.hero.title': 'Conectamos proveedores globales con la industria latinoamericana',
     'home.hero.subtitle':
       'Navigal es la empresa de trading de Trust Group. Le compramos a usted, desarrollamos demanda con fabricantes y distribuidores en Brasil y LATAM, y Trust Group se encarga de la importación.',
