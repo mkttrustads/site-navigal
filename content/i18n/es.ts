@@ -90,7 +90,7 @@ export const es: Translation = {
     'home.sectors.paints': 'Pinturas',
     'home.sectors.automotive': 'Automotriz',
     'home.network.eyebrow': 'Red global',
-    'home.network.title': 'Un socio confiable para vender en Brasil',
+    'home.network.title': 'Un socio confiable para el comercio internacional con Brasil',
     'home.network.subtitle':
       'Navigal conecta a proveedores globales con la industria brasileña. Trust Group apoya la importación.',
     'home.network.step1.title': 'Proveedores globales',

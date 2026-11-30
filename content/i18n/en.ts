@@ -83,7 +83,7 @@ export const ui = {
   'home.sectors.paints': 'Paints',
   'home.sectors.automotive': 'Automotive',
   'home.network.eyebrow': 'Global network',
-  'home.network.title': 'A reliable partner to sell in Brazil',
+  'home.network.title': 'A reliable partner for international trade with Brazil',
   'home.network.subtitle':
     'Navigal connects global suppliers to Brazilian industry. Trust Group supports the import.',
   'home.network.step1.title': 'Global suppliers',
