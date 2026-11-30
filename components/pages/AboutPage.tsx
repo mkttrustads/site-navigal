@@ -77,18 +77,18 @@ export default function AboutPage() {
 
       <BigNumbersSection />
 
-      <section className="relative isolate overflow-hidden bg-preto text-white">
+      <section className="relative isolate overflow-hidden bg-cobalto text-white">
         <div className="relative mx-auto grid max-w-site gap-12 px-6 py-24 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:py-28">
           <div>
-            <p className="eyebrow text-cobalto-claro">{t('common.ourMission')}</p>
+            <p className="eyebrow text-white/85">{t('common.ourMission')}</p>
             <p className="mt-6 text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] leading-snug">{mission}</p>
           </div>
-          <Reveal className="grid gap-px overflow-hidden rounded-card bg-white/10 sm:grid-cols-3">
+          <Reveal className="grid gap-px overflow-hidden rounded-card bg-white/25 sm:grid-cols-3">
             {principles.map((principle) => (
-              <RevealItem key={principle.id} className="bg-preto p-7">
-                <Icon name={principle.icon} className="h-7 w-7 text-cobalto-claro" />
+              <RevealItem key={principle.id} className="bg-cobalto p-7">
+                <Icon name={principle.icon} className="h-7 w-7 text-white" />
                 <h3 className="mt-5 text-lg">{principle.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{principle.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-white/85">{principle.description}</p>
               </RevealItem>
             ))}
           </Reveal>
