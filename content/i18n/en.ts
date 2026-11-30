@@ -244,9 +244,6 @@ export const ui = {
   'map.place.Taiwan': 'Taiwan',
   'map.place.Vietnam': 'Vietnam',
   'map.place.Malaysia': 'Malaysia',
-  'map.legend.offices': 'Navigal offices',
-  'map.legend.origins': 'Main sourcing origins',
-  'map.legend.routes': 'Supply routes to Latin America',
 
   // 404
   'notFound.eyebrow': 'Error 404',
