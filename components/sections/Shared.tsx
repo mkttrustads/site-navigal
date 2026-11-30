@@ -4,7 +4,6 @@ import Image from 'next/image'
 import { Check } from 'lucide-react'
 import Section, { SectionHeading } from '@/components/ui/Section'
 import Button from '@/components/ui/Button'
-import Carousel from '@/components/ui/Carousel'
 import CountUp from '@/components/ui/CountUp'
 import CoverOverlay from '@/components/ui/CoverOverlay'
 import Icon from '@/components/ui/Icon'
@@ -135,17 +134,12 @@ export function BigNumbersSection() {
   )
 }
 
-/** Rótulo de seção no mesmo padrão do `SectionHeading` (usado nos slides sem título principal). */
-function SlideEyebrow({ children }: { children: string }) {
-  return (
-    <p className="eyebrow text-cobalto">{children}</p>
-  )
-}
-
 /**
- * "Parte do Trust Group": carrossel de 2 slides (contexto, empresas; os números ficam nos Big Numbers)
- * à esquerda e montagem de 3 fotos à direita (1 grande + 2 menores).
- * Mobile/tablet: carrossel primeiro, montagem depois.
+ * "Parte do Trust Group" (About, logo abaixo de "Por que a Navigal existe"): conteúdo único, sem carrossel.
+ * Esquerda: label, título e as 5 empresas do grupo (`trustGroupLines`), centralizados verticalmente em relação
+ * às fotos. Direita: montagem de 3 fotos (1 larga com a logo do Trust Group + 2 menores).
+ * Desktop: a altura da seção vem do conteúdo (a montagem preenche a linha, com altura mínima para não achatar
+ * as fotos). Mobile/tablet: texto primeiro, montagem depois.
  */
 export function TrustGroupSection() {
   const {
@@ -153,56 +147,24 @@ export function TrustGroupSection() {
     content: { trustGroupLines },
   } = useI18n()
 
-  const slides = [
-    // 1. Contexto institucional
-    <div key="context">
-      <SectionHeading
-        eyebrow={t('trust.eyebrow')}
-        title={t('trust.title')}
-        intro={
-          <>
-            <p>{t('trust.p1')}</p>
-            <p className="mt-5 border-l-2 border-cobalto pl-4 font-semibold text-preto">{t('trust.p2')}</p>
-          </>
-        }
-      />
-    </div>,
-
-    // 2. Ecossistema de empresas
-    <div key="lines">
-      <SlideEyebrow>{t('trust.eyebrow')}</SlideEyebrow>
-      <h3 className="mt-4 text-lg leading-snug">{trustGroupLines.title}</h3>
-      <ul className="mt-4 divide-y divide-preto/10 border-y border-preto/10">
-        {trustGroupLines.items.map((line) => (
-          <li key={line.id} className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:gap-6">
-            <span className="text-base font-semibold sm:w-48 sm:shrink-0">{line.name}</span>
-            <span className="text-[0.9375rem] leading-snug text-suave">{line.description}</span>
-          </li>
-        ))}
-      </ul>
-      <Button href="https://trust.group" variant="link" arrow className="mt-5">
-        {t('trust.visit')}
-      </Button>
-    </div>,
-  ]
-
   return (
     <Section tone="muted">
       <div className="grid gap-12 lg:grid-cols-2 lg:items-stretch lg:gap-16">
-        <Carousel
-          className="mx-auto w-full max-w-2xl lg:max-w-none"
-          label={t('trust.carouselLabel')}
-          slides={slides}
-          labels={{
-            prev: t('trust.prev'),
-            next: t('trust.next'),
-            slide: (current, total) => t('trust.slideLabel', { current, total }),
-            goTo: (n) => t('trust.goTo', { n }),
-          }}
-        />
+        <div className="mx-auto flex w-full max-w-2xl flex-col justify-center lg:max-w-none">
+          <p className="eyebrow text-cobalto">{t('trust.eyebrow')}</p>
+          <h2 className="mt-4 text-lg leading-snug">{trustGroupLines.title}</h2>
+          <ul className="mt-4 divide-y divide-preto/10 border-y border-preto/10">
+            {trustGroupLines.items.map((line) => (
+              <li key={line.id} className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:gap-6">
+                <span className="text-base font-semibold sm:w-48 sm:shrink-0">{line.name}</span>
+                <span className="text-[0.9375rem] leading-snug text-suave">{line.description}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {/* Montagem: foto larga em cima, duas menores lado a lado. Mesmos cantos e espaçamento. */}
-        <div className="mx-auto grid w-full max-w-2xl grid-cols-2 gap-3 sm:gap-4 lg:max-w-none lg:grid-rows-[3fr_2fr]">
+        <div className="mx-auto grid w-full max-w-2xl grid-cols-2 gap-3 sm:gap-4 lg:min-h-[24rem] lg:max-w-none lg:grid-rows-[3fr_2fr]">
           <div className="relative col-span-2 aspect-[2.2/1] overflow-hidden lg:aspect-auto rounded-card">
             <Image
               src="/images/trust-group-warehouse-aerial.jpg"

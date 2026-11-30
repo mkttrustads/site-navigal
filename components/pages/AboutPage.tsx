@@ -74,6 +74,8 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      <TrustGroupSection />
+
       <BigNumbersSection />
 
       <section className="relative isolate overflow-hidden bg-preto text-white">
@@ -126,8 +128,6 @@ export default function AboutPage() {
           </div>
         </div>
       </Section>
-
-      <TrustGroupSection />
 
       <CommitmentSection />
 

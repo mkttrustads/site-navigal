@@ -203,19 +203,9 @@ export const pt: Translation = {
     'form.error': 'Não foi possível enviar a sua mensagem agora. Tente novamente ou escreva para',
 
     'trust.eyebrow': 'Parte do Trust Group',
-    'trust.title': 'Alcance global, sustentado por um grupo de serviço completo em campo',
-    'trust.p1':
-      'A Navigal faz parte do Trust Group, um dos principais grupos de comércio exterior do Brasil. Cada operação pode ser integrada às empresas do grupo: despacho aduaneiro, agenciamento de carga internacional, armazenagem e distribuição nacional.',
-    'trust.p2': 'Um único parceiro, do portão do fornecedor até a sua fábrica.',
-    'trust.visit': 'Visite trust.group',
     'trust.imageAlt': 'Vista aérea de um centro logístico do Trust Group no Brasil',
     'trust.imageAlt2': 'Empilhadeira de contêineres movimentando um contêiner em terminal portuário',
     'trust.imageAlt3': 'Operador de armazém com tablet ao lado de empilhadeira e porta-paletes',
-    'trust.carouselLabel': 'Sobre a Navigal e o Trust Group',
-    'trust.slideLabel': 'Slide {current} de {total}',
-    'trust.prev': 'Slide anterior',
-    'trust.next': 'Próximo slide',
-    'trust.goTo': 'Ir para o slide {n}',
     'cta.title': 'Saia das mãos dos distribuidores locais e importe a sua própria linha de produtos',
     'cta.body':
       'Envie a especificação técnica, o uso final e o volume anual. Retornaremos com uma análise e opções de suprimento.',
