@@ -83,15 +83,15 @@ export const ui = {
   'home.sectors.paints': 'Paints',
   'home.sectors.automotive': 'Automotive',
   'home.network.eyebrow': 'Global network',
-  'home.network.title': 'A reliable partner to sell in Brazil',
+  'home.network.title': 'A reliable partner for international trade with Brazil',
   'home.network.subtitle':
-    'Navigal buys from you and sells to Brazilian industry. Trust Group supports the import.',
-  'home.network.step1.title': 'Global supplier',
-  'home.network.step1.text': 'Sell and ship to one counterpart.',
+    'Navigal connects global suppliers to Brazilian industry. Trust Group supports the import.',
+  'home.network.step1.title': 'Global suppliers',
+  'home.network.step1.text': 'Supply raw materials and industrial inputs under international trade terms.',
   'home.network.step2.title': 'Navigal',
-  'home.network.step2.text': 'Buys from you and sells in Brazil and LATAM.',
-  'home.network.step3.title': 'Customers',
-  'home.network.step3.text': 'Imports with full support from Trust Group.',
+  'home.network.step2.text': 'Connects international suppliers with industries and distributors in Brazil and Latin America, managing commercial operations and supply relationships.',
+  'home.network.step3.title': 'Industries and distributors',
+  'home.network.step3.text': 'Access international raw materials through a structured import process, with full support from Trust Group.',
   'home.cta.title': 'Import your supplies with a global partner',
 
   // About

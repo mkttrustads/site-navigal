@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, 
 import { useI18n } from '@/lib/i18n/I18nProvider'
 import type { UiKey } from '@/lib/i18n/translate'
 import Section, { SectionHeading } from '@/components/ui/Section'
-import { NETWORK_STEPS, ORIGIN_NAMES, STEP_BAND, STORY_MOBILE_QUERY, STORY_STATIC_QUERY, STORY_STICKY_QUERY } from '@/lib/network-story'
+import { NETWORK_STEPS, STEP_BAND, STORY_MOBILE_QUERY, STORY_STATIC_QUERY, STORY_STICKY_QUERY } from '@/lib/network-story'
 
 function useMediaQuery(query: string) {
   return useSyncExternalStore(
@@ -136,9 +136,6 @@ export default function NetworkStory({ map }: { map: ReactNode }) {
                     {t(`home.network.${step}.title` as UiKey)}
                   </h3>
                   <p className="mt-2 text-base leading-relaxed group-data-[active=true]:text-suave">{t(`home.network.${step}.text` as UiKey)}</p>
-                  {index === 0 && (
-                    <p className="mt-3 text-sm leading-relaxed tracking-wide">{ORIGIN_NAMES.map((name) => t(`map.place.${name}` as UiKey)).join(' · ')}</p>
-                  )}
                 </div>
               </li>
             ))}
