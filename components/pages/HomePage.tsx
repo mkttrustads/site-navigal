@@ -37,16 +37,6 @@ export default function HomePage({ routeMap }: { routeMap: ReactNode }) {
                 }
               />
             </RevealItem>
-            <RevealItem className="mt-10 flex flex-col gap-3">
-              <p className="text-sm font-semibold text-suave">{t('home.about.backedBy')}</p>
-              <Image
-                src="/brand/trust-group-horizontal.png"
-                alt="Trust Group"
-                width={1134}
-                height={294}
-                className="h-8 w-auto self-start sm:h-9"
-              />
-            </RevealItem>
             <RevealItem className="mt-10">
               <Button href="https://trust.group" variant="link" arrow>
                 {t('home.about.link')}
