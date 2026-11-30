@@ -78,58 +78,35 @@ export function AudienceSplit() {
   )
 }
 
-/** Logo vertical do Trust Group (recortada nas bordas): primeiro bloco da faixa de Big Numbers. */
-const TRUST_GROUP_LOGO = {
-  src: '/brand/trust-group-vertical.png',
-  width: 799,
-  height: 606,
-  className: 'h-14 w-auto sm:h-16 lg:h-[4.5rem]',
-}
-
 /**
- * Big Numbers (About, logo abaixo de "Por que a Navigal existe"): sem título nem texto de apoio; logo do
- * Trust Group centralizada no topo e, abaixo, os 7 indicadores (só número e descrição, sem ícone, card,
- * borda ou sombra). Os indicadores vêm de `bigNumbers`, a única fonte desses números no site.
- * Grade de 8 colunas em ≥768px: cada indicador ocupa 2, então a 1ª linha tem 4 e a 2ª tem 3, centralizada
- * (o 5º item começa na coluna 2). Mobile: 2 colunas; o 7º indicador ocupa a linha inteira, para não sobrar
- * um item solto. Em <640px o CSS global (`.text-center` → esquerda, app/globals.css) alinha os indicadores
- * à esquerda, como nos demais blocos do site; a logo é um flex centralizado (não depende de `text-align`).
- * A nota do ranking, centralizada abaixo, é a mesma da seção de certificações.
+ * Big Numbers (About): continuação sutil de "Parte do Trust Group", logo abaixo dela (mesmo fundo, espaço
+ * vertical mínimo entre as duas, para ler como um só bloco institucional). Sem logo, título, ícone, card, borda
+ * ou sombra: só número (azul, pequeno) e descrição (neutra, miúda), alinhados à esquerda como o resto da página.
+ * Os indicadores vêm de `bigNumbers`, a única fonte desses números no site.
+ * Desktop (≥1024px): os 7 em uma única linha. Tablet (≥640px): 4 + 3. Mobile: 2 colunas.
+ * A nota do ranking fica logo abaixo dos números, em tamanho e contraste menores; é a mesma da seção de
+ * certificações.
  */
 export function BigNumbersSection() {
   const {
     content: { bigNumbers, rankingFootnote },
   } = useI18n()
   return (
-    <Section tone="muted" className="py-10 sm:py-12">
-      <Reveal className="grid grid-cols-2 items-start gap-x-6 gap-y-8 md:grid-cols-8 md:gap-y-10 lg:gap-x-8">
-        <RevealItem className="col-span-2 flex items-center justify-center md:col-span-8">
-          <Image
-            src={TRUST_GROUP_LOGO.src}
-            alt="Trust Group"
-            width={TRUST_GROUP_LOGO.width}
-            height={TRUST_GROUP_LOGO.height}
-            className={TRUST_GROUP_LOGO.className}
-          />
-        </RevealItem>
-        {bigNumbers.map((item, index) => (
-          <RevealItem
-            key={item.id}
-            className={`flex flex-col items-center text-center md:col-span-2 ${index === 4 ? 'md:col-start-2' : ''} ${
-              index === bigNumbers.length - 1 ? 'col-span-2' : ''
-            }`}
-          >
+    <Section tone="muted" className="pb-14 pt-0 sm:pb-16 sm:pt-0">
+      <Reveal className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:grid-cols-7 lg:gap-x-5">
+        {bigNumbers.map((item) => (
+          <RevealItem key={item.id} className="flex flex-col">
             <CountUp
               to={item.count}
               prefix={item.prefix}
               suffix={item.suffix}
-              className="stat-numeral block whitespace-nowrap text-[clamp(1.75rem,3.4vw,3rem)] font-bold leading-none tracking-tight text-cobalto lg:text-[clamp(1.75rem,2.9vw,2.5rem)]"
+              className="stat-numeral block whitespace-nowrap text-2xl font-semibold leading-none tracking-tight text-cobalto"
             />
-            <p className="mt-2 max-w-[16rem] text-pretty text-sm leading-snug text-suave sm:text-base">{item.label}</p>
+            <p className="mt-1.5 max-w-[11rem] text-pretty text-xs leading-snug text-suave">{item.label}</p>
           </RevealItem>
         ))}
       </Reveal>
-      <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-suave">{rankingFootnote}</p>
+      <p className="mt-4 max-w-3xl text-[0.6875rem] leading-relaxed text-suave/70">{rankingFootnote}</p>
     </Section>
   )
 }
@@ -148,7 +125,7 @@ export function TrustGroupSection() {
   } = useI18n()
 
   return (
-    <Section tone="muted">
+    <Section tone="muted" className="pb-10 sm:pb-12">
       <div className="grid gap-12 lg:grid-cols-2 lg:items-stretch lg:gap-16">
         <div className="mx-auto flex w-full max-w-2xl flex-col justify-center lg:max-w-none">
           <p className="eyebrow text-cobalto">{t('trust.eyebrow')}</p>

@@ -73,7 +73,7 @@ export const bigNumbers: BigNumber[] = [
   { id: 'routes', icon: 'route', prefix: '', count: 65, suffix: '+', label: 'International routes' },
   { id: 'certifications', icon: 'badgeCheck', prefix: '', count: 10, suffix: '+', label: 'Certifications and seals' },
   { id: 'ranking', icon: 'trophy', prefix: 'Top ', count: 35, suffix: '', label: 'Chemical importers in Brazil*', footnote: true },
-  { id: 'revenue', icon: 'barChart', prefix: 'US$ ', count: 100, suffix: 'M+', label: 'Trust Group revenue in 2024' },
+  { id: 'revenue', icon: 'barChart', prefix: '$', count: 180, suffix: 'M+', label: 'Trust Group revenue in 2024' },
 ]
 
 // Slide 4: "Five companies working together so every operation runs end to end".
