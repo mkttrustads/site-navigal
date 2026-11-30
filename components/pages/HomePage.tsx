@@ -8,7 +8,6 @@ import { IndustriesMarquee } from '@/components/sections/IndustriesMarquee'
 import NetworkStory from '@/components/sections/NetworkStory'
 import WhatWeDo from '@/components/sections/WhatWeDo'
 import Section, { SectionHeading } from '@/components/ui/Section'
-import Button from '@/components/ui/Button'
 import { Reveal, RevealItem } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
@@ -36,11 +35,6 @@ export default function HomePage({ routeMap }: { routeMap: ReactNode }) {
                   </>
                 }
               />
-            </RevealItem>
-            <RevealItem className="mt-10">
-              <Button href="https://trust.group" variant="link" arrow>
-                {t('home.about.link')}
-              </Button>
             </RevealItem>
           </Reveal>
           <div className="relative mx-auto mb-6 w-full max-w-xl lg:mb-0 lg:max-w-none">
