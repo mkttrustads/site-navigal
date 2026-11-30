@@ -6,7 +6,7 @@ import Section, { SectionHeading } from '@/components/ui/Section'
 import Button from '@/components/ui/Button'
 import Icon from '@/components/ui/Icon'
 import { Reveal, RevealItem } from '@/components/ui/Reveal'
-import { BigNumbersSection, CertificationsSection, CommitmentSection, CtaBand, TrustGroupSection } from '@/components/sections/Shared'
+import { BigNumbersBlock, CertificationsSection, CommitmentSection, CtaBand, TrustGroupBlock } from '@/components/sections/Shared'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
 export default function AboutPage() {
@@ -28,54 +28,58 @@ export default function AboutPage() {
         ]}
       />
 
-      <Section>
-        <div className="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
-          <SectionHeading
-            eyebrow={story.eyebrow}
-            title={story.title}
-            intro={
-              <>
-                {story.paragraphs.map((paragraph, index) => (
-                  <p key={index} className={index > 0 ? 'mt-4' : undefined}>
-                    {paragraph}
+      {/* Seção institucional única (fundo branco): origem da Navigal → Trust Group → big numbers.
+          Espaço entre os blocos de 48px (mobile) a 64px (desktop). As duas grades de 2 colunas usam o
+          mesmo gap (`lg:gap-16`), então as colunas ficam alinhadas de um bloco para o outro. */}
+      <Section className="py-16 sm:py-20">
+        <div className="flex flex-col gap-12 lg:gap-16">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+            <SectionHeading
+              eyebrow={story.eyebrow}
+              title={story.title}
+              intro={
+                <>
+                  {story.paragraphs.map((paragraph, index) => (
+                    <p key={index} className={index > 0 ? 'mt-4' : undefined}>
+                      {paragraph}
+                    </p>
+                  ))}
+                  <p className="mt-4 font-semibold text-preto">{story.closing}</p>
+                  <p className="mt-6">
+                    <Button href="https://trust.group/" variant="link" arrow>
+                      {t('about.story.trustLink')}
+                    </Button>
                   </p>
-                ))}
-                <p className="mt-4 font-semibold text-preto">{story.closing}</p>
-                <p className="mt-4">{story.presence}</p>
-                <p className="mt-8">
-                  <Button href="https://trust.group/" variant="link" arrow>
-                    {t('about.story.trustLink')}
-                  </Button>
-                </p>
-              </>
-            }
-          />
-          {/* Sem `border-l` no contêiner: o traço é desenhado por marco (ponto + segmento até o próximo
-              ponto), então vai do primeiro ao último marco, sem prolongar além deles. */}
-          <Reveal className="relative pl-8 sm:pl-10">
-            {milestones.map((milestone, index) => (
-              <RevealItem key={milestone.id} className="relative pb-10 last:pb-0">
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[2.35rem] top-1 flex flex-col items-center sm:-left-[2.85rem] ${
-                    index < milestones.length - 1 ? '-bottom-1' : ''
-                  }`}
-                >
-                  <span className="h-3 w-3 shrink-0 rounded-full border-2 border-white bg-cobalto ring-1 ring-cobalto" />
-                  {index < milestones.length - 1 && <span className="w-px flex-1 bg-linha" />}
-                </span>
-                <p className="eyebrow text-cobalto">{milestone.label}</p>
-                <h3 className="mt-2 text-xl">{milestone.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-suave">{milestone.description}</p>
-              </RevealItem>
-            ))}
-          </Reveal>
+                </>
+              }
+            />
+            {/* Sem `border-l` no contêiner: o traço é desenhado por marco (ponto + segmento até o próximo
+                ponto), então vai do primeiro ao último marco, sem prolongar além deles. */}
+            <Reveal className="relative pl-8 sm:pl-10">
+              {milestones.map((milestone, index) => (
+                <RevealItem key={milestone.id} className="relative pb-10 last:pb-0">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[2.35rem] top-1 flex flex-col items-center sm:-left-[2.85rem] ${
+                      index < milestones.length - 1 ? '-bottom-1' : ''
+                    }`}
+                  >
+                    <span className="h-3 w-3 shrink-0 rounded-full border-2 border-white bg-cobalto ring-1 ring-cobalto" />
+                    {index < milestones.length - 1 && <span className="w-px flex-1 bg-linha" />}
+                  </span>
+                  <p className="eyebrow text-cobalto">{milestone.label}</p>
+                  <h3 className="mt-2 text-xl">{milestone.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-suave">{milestone.description}</p>
+                </RevealItem>
+              ))}
+            </Reveal>
+          </div>
+
+          <TrustGroupBlock />
+
+          <BigNumbersBlock />
         </div>
       </Section>
-
-      <TrustGroupSection />
-
-      <BigNumbersSection />
 
       <section className="relative isolate overflow-hidden bg-cobalto text-white">
         <div className="relative mx-auto grid max-w-site gap-12 px-6 py-24 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:py-28">

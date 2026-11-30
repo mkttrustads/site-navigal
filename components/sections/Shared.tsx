@@ -79,20 +79,21 @@ export function AudienceSplit() {
 }
 
 /**
- * Big Numbers (About): continuação sutil de "Parte do Trust Group", logo abaixo dela (mesmo fundo, espaço
- * vertical mínimo entre as duas, para ler como um só bloco institucional). Sem logo, título, ícone, card, borda
- * ou sombra: só número (azul, pequeno) e descrição (neutra, miúda), alinhados à esquerda como o resto da página.
+ * Big Numbers (About): parte final do bloco institucional único (história + Trust Group). Não tem `Section`
+ * própria: herda o fundo branco e o container da seção que a contém (ver `AboutPage`). Sem logo, título, ícone,
+ * card, borda ou sombra: só número (azul, pequeno) e descrição (neutra, miúda), alinhados à esquerda como o
+ * resto da página.
  * Os indicadores vêm de `bigNumbers`, a única fonte desses números no site.
  * Desktop (≥1024px): os 7 em uma única linha. Tablet (≥640px): 4 + 3. Mobile: 2 colunas.
  * A nota do ranking fica logo abaixo dos números, em tamanho e contraste menores; é a mesma da seção de
  * certificações.
  */
-export function BigNumbersSection() {
+export function BigNumbersBlock({ className }: { className?: string }) {
   const {
     content: { bigNumbers, rankingFootnote },
   } = useI18n()
   return (
-    <Section tone="muted" className="pb-14 pt-0 sm:pb-16 sm:pt-0">
+    <div className={className}>
       <Reveal className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:grid-cols-7 lg:gap-x-5">
         {bigNumbers.map((item) => (
           <RevealItem key={item.id} className="flex flex-col">
@@ -107,7 +108,7 @@ export function BigNumbersSection() {
         ))}
       </Reveal>
       <p className="mt-4 max-w-3xl text-[0.6875rem] leading-relaxed text-suave/70">{rankingFootnote}</p>
-    </Section>
+    </div>
   )
 }
 
@@ -115,17 +116,19 @@ export function BigNumbersSection() {
  * "Parte do Trust Group" (About, logo abaixo de "Por que a Navigal existe"): conteúdo único, sem carrossel.
  * Esquerda: label, título e as 5 empresas do grupo (`trustGroupLines`), centralizados verticalmente em relação
  * às fotos. Direita: montagem de 3 fotos (1 larga com a logo do Trust Group + 2 menores).
- * Desktop: a altura da seção vem do conteúdo (a montagem preenche a linha, com altura mínima para não achatar
+ * Sem `Section` própria (fundo branco e container vêm da seção que a contém). A grade usa o mesmo
+ * `lg:gap-16` do bloco da história, para as colunas ficarem alinhadas entre os dois blocos.
+ * Desktop: a altura vem do conteúdo (a montagem preenche a linha, com altura mínima para não achatar
  * as fotos). Mobile/tablet: texto primeiro, montagem depois.
  */
-export function TrustGroupSection() {
+export function TrustGroupBlock({ className }: { className?: string }) {
   const {
     t,
     content: { trustGroupLines },
   } = useI18n()
 
   return (
-    <Section tone="muted" className="pb-10 sm:pb-12">
+    <div className={className}>
       <div className="grid gap-12 lg:grid-cols-2 lg:items-stretch lg:gap-16">
         <div className="mx-auto flex w-full max-w-2xl flex-col justify-center lg:max-w-none">
           <p className="eyebrow text-cobalto">{t('trust.eyebrow')}</p>
@@ -180,7 +183,7 @@ export function TrustGroupSection() {
           </div>
         </div>
       </div>
-    </Section>
+    </div>
   )
 }
 
