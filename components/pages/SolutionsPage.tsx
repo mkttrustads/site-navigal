@@ -3,7 +3,7 @@
 import PageHero from '@/components/ui/PageHero'
 import Section, { SectionHeading } from '@/components/ui/Section'
 import Icon from '@/components/ui/Icon'
-import { Reveal, RevealItem } from '@/components/ui/Reveal'
+import { Reveal } from '@/components/ui/Reveal'
 import { AudienceSplit, SolutionsGrid } from '@/components/sections/Shared'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
@@ -46,13 +46,13 @@ export default function SolutionsPage() {
         {/* Mobile: lista vertical com linha conectora à esquerda.
             Tablet (sm): grade 2x2, conector horizontal na coluna esquerda.
             Desktop (lg): 4 colunas proporcionais ocupando toda a largura. */}
-        <Reveal className="mt-16 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
+        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
           {processSteps.map((step, index) => {
             const isLast = index === processSteps.length - 1
             // Em 2 colunas, só a coluna esquerda conecta com a direita; em 4 colunas, todas menos a última.
             const tabletVisibility = index % 2 === 0 ? 'sm:block' : 'sm:hidden lg:block'
             return (
-              <RevealItem key={step.id} className="relative flex gap-5 pb-10 last:pb-0 sm:block sm:pb-0">
+              <Reveal key={step.id} className="relative flex gap-5 pb-10 last:pb-0 sm:block sm:pb-0">
                 <div className="flex flex-col items-center sm:flex-row sm:gap-4">
                   <span className="stat-numeral flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-cobalto-claro text-base font-bold text-cobalto-claro">
                     {index + 1}
@@ -68,10 +68,10 @@ export default function SolutionsPage() {
                   <h3 className="pt-2.5 text-lg sm:pt-0">{step.title}</h3>
                   <p className="mt-2 text-base leading-relaxed text-white/70">{step.description}</p>
                 </div>
-              </RevealItem>
+              </Reveal>
             )
           })}
-        </Reveal>
+        </div>
       </Section>
 
       <Section tone="muted">
@@ -81,15 +81,15 @@ export default function SolutionsPage() {
             title={t('solutions.risk.title')}
             intro={t('solutions.risk.intro')}
           />
-          <Reveal className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             {riskPillars.map((pillar) => (
-              <RevealItem key={pillar.id} className="rounded-card border border-linha bg-white p-7">
+              <Reveal key={pillar.id} className="rounded-card border border-linha bg-white p-7">
                 <Icon name={pillar.icon} className="h-7 w-7 text-cobalto" />
                 <h3 className="mt-5 text-lg">{pillar.title}</h3>
                 <p className="mt-2 text-base leading-relaxed text-suave">{pillar.description}</p>
-              </RevealItem>
+              </Reveal>
             ))}
-          </Reveal>
+          </div>
         </div>
       </Section>
 

@@ -6,7 +6,7 @@ import Section, { SectionHeading } from '@/components/ui/Section'
 import Button from '@/components/ui/Button'
 import CountUp from '@/components/ui/CountUp'
 import Icon from '@/components/ui/Icon'
-import { Reveal, RevealItem } from '@/components/ui/Reveal'
+import { Reveal } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 import { cn } from '@/lib/utils'
 
@@ -18,9 +18,9 @@ export function SolutionsGrid({ limit }: { limit?: number }) {
   } = useI18n()
   const items = limit ? solutions.slice(0, limit) : solutions
   return (
-    <Reveal className="grid gap-px overflow-hidden rounded-card border border-linha bg-linha sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-px overflow-hidden rounded-card border border-linha bg-linha sm:grid-cols-2 lg:grid-cols-3">
       {items.map((solution, index) => (
-        <RevealItem key={solution.id} className="group relative flex flex-col bg-white p-8 transition-colors hover:bg-off-white">
+        <Reveal key={solution.id} className="group relative flex flex-col bg-white p-8 transition-colors hover:bg-off-white">
           <span className="stat-numeral absolute right-8 top-8 text-sm font-semibold text-preto/25">
             {String(index + 1).padStart(2, '0')}
           </span>
@@ -29,9 +29,9 @@ export function SolutionsGrid({ limit }: { limit?: number }) {
           </span>
           <h3 className="mt-6 text-xl">{solution.title}</h3>
           <p className="mt-3 text-base leading-relaxed text-suave">{solution.description}</p>
-        </RevealItem>
+        </Reveal>
       ))}
-    </Reveal>
+    </div>
   )
 }
 
@@ -46,7 +46,7 @@ export function AudienceSplit() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       {blocks.map((block, index) => (
-        <div
+        <Reveal
           key={block.key}
           className={cn(
             'relative flex flex-col overflow-hidden rounded-card p-8 sm:p-12',
@@ -71,7 +71,7 @@ export function AudienceSplit() {
           >
             {block.cta.label}
           </Button>
-        </div>
+        </Reveal>
       ))}
     </div>
   )
@@ -93,9 +93,9 @@ export function BigNumbersBlock({ className }: { className?: string }) {
   } = useI18n()
   return (
     <div className={className}>
-      <Reveal className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:grid-cols-7 lg:gap-x-5">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:grid-cols-7 lg:gap-x-5">
         {bigNumbers.map((item) => (
-          <RevealItem key={item.id} className="flex flex-col">
+          <Reveal key={item.id} className="flex flex-col">
             <CountUp
               to={item.count}
               prefix={item.prefix}
@@ -103,10 +103,12 @@ export function BigNumbersBlock({ className }: { className?: string }) {
               className="stat-numeral block whitespace-nowrap text-2xl font-semibold leading-none tracking-tight text-cobalto"
             />
             <p className="mt-1.5 max-w-[11rem] text-pretty text-xs leading-snug text-suave">{item.label}</p>
-          </RevealItem>
+          </Reveal>
         ))}
+      </div>
+      <Reveal as="p" className="mt-4 max-w-3xl text-[0.6875rem] leading-relaxed text-suave/70">
+        {rankingFootnote}
       </Reveal>
-      <p className="mt-4 max-w-3xl text-[0.6875rem] leading-relaxed text-suave/70">{rankingFootnote}</p>
     </div>
   )
 }
@@ -130,21 +132,25 @@ export function TrustGroupBlock({ className }: { className?: string }) {
     <div className={className}>
       <div className="grid gap-12 lg:grid-cols-2 lg:items-stretch lg:gap-16">
         <div className="mx-auto flex w-full max-w-2xl flex-col justify-center lg:max-w-none">
-          <p className="eyebrow text-cobalto">{t('trust.eyebrow')}</p>
-          <h2 className="mt-4 text-lg leading-snug">{trustGroupLines.title}</h2>
+          <Reveal as="p" className="eyebrow text-cobalto">
+            {t('trust.eyebrow')}
+          </Reveal>
+          <Reveal as="h2" className="mt-4 text-lg leading-snug">
+            {trustGroupLines.title}
+          </Reveal>
           <ul className="mt-4 divide-y divide-preto/10 border-y border-preto/10">
             {trustGroupLines.items.map((line) => (
-              <li key={line.id} className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:gap-6">
+              <Reveal as="li" key={line.id} className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:gap-6">
                 <span className="text-base font-semibold sm:w-48 sm:shrink-0">{line.name}</span>
                 <span className="text-[0.9375rem] leading-snug text-suave">{line.description}</span>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
 
         {/* Montagem: foto larga em cima, duas menores lado a lado. Mesmos cantos e espaçamento. */}
         <div className="mx-auto grid w-full max-w-2xl grid-cols-2 gap-3 sm:gap-4 lg:min-h-[24rem] lg:max-w-none lg:grid-rows-[3fr_2fr]">
-          <div className="relative col-span-2 aspect-[2.2/1] overflow-hidden lg:aspect-auto rounded-card">
+          <Reveal className="relative col-span-2 aspect-[2.2/1] overflow-hidden lg:aspect-auto rounded-card">
             <Image
               src="/images/trust-group-warehouse-aerial.jpg"
               alt={t('trust.imageAlt')}
@@ -161,8 +167,8 @@ export function TrustGroupBlock({ className }: { className?: string }) {
                 className="h-6 w-auto sm:h-7"
               />
             </div>
-          </div>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-card lg:aspect-auto">
+          </Reveal>
+          <Reveal className="relative aspect-[16/10] overflow-hidden rounded-card lg:aspect-auto">
             <Image
               src="/images/trust-group-container-handling.webp"
               alt={t('trust.imageAlt2')}
@@ -170,8 +176,8 @@ export function TrustGroupBlock({ className }: { className?: string }) {
               sizes="(min-width: 1024px) 264px, (min-width: 672px) 330px, 50vw"
               className="object-cover object-[38%_50%]"
             />
-          </div>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-card lg:aspect-auto">
+          </Reveal>
+          <Reveal className="relative aspect-[16/10] overflow-hidden rounded-card lg:aspect-auto">
             <Image
               src="/images/trust-group-warehouse-operation.webp"
               alt={t('trust.imageAlt3')}
@@ -179,7 +185,7 @@ export function TrustGroupBlock({ className }: { className?: string }) {
               sizes="(min-width: 1024px) 264px, (min-width: 672px) 330px, 50vw"
               className="object-cover object-[45%_40%]"
             />
-          </div>
+          </Reveal>
         </div>
       </div>
     </div>
@@ -195,9 +201,9 @@ export function CertificationsSection() {
   return (
     <Section tone="muted">
       <SectionHeading eyebrow={t('certs.eyebrow')} title={t('certs.title')} align="center" />
-      <Reveal className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {certifications.map((item) => (
-          <RevealItem key={item.id} className="rounded-card border border-linha bg-white p-7">
+          <Reveal key={item.id} className="rounded-card border border-linha bg-white p-7">
             {/* Área de selos com altura mínima única (h-16) nos três cards: os títulos ficam alinhados
                 e cada selo/logo fica centralizado verticalmente, alinhado à esquerda. */}
             <div className="flex min-h-16 flex-wrap items-center gap-x-4 gap-y-3">
@@ -231,10 +237,12 @@ export function CertificationsSection() {
             <h3 className="mt-5 text-lg">{item.title}</h3>
             {item.holder && <p className="mt-1 text-sm font-semibold text-cobalto">{item.holder}</p>}
             <p className="mt-2 text-base leading-relaxed text-suave">{item.description}</p>
-          </RevealItem>
+          </Reveal>
         ))}
+      </div>
+      <Reveal as="p" className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-suave">
+        {certificationsFootnote}
       </Reveal>
-      <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-suave">{certificationsFootnote}</p>
     </Section>
   )
 }
@@ -252,19 +260,19 @@ export function TaglogSection() {
         title={t('taglog.title')}
         intro={taglog.licensed}
       />
-      <Reveal className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {taglog.hubs.map((hub) => (
-          <RevealItem key={hub.id} className="rounded-card border border-linha bg-white p-7">
+          <Reveal key={hub.id} className="rounded-card border border-linha bg-white p-7">
             <h3 className="text-lg">{hub.site}</h3>
             <p className="stat-numeral mt-4 text-2xl font-bold">{hub.area}</p>
             <p className="mt-1 text-base text-suave">{hub.pallets}</p>
             <p className="mt-4 border-t border-linha pt-4 text-sm text-suave">{hub.access}</p>
-          </RevealItem>
+          </Reveal>
         ))}
-      </Reveal>
-      <p className="mt-8 text-lg font-bold">
+      </div>
+      <Reveal as="p" className="mt-8 text-lg font-bold">
         {t('taglog.total')} <span className="stat-numeral">{taglog.total.area}</span> · <span className="stat-numeral">{taglog.total.pallets}</span>
-      </p>
+      </Reveal>
     </Section>
   )
 }
@@ -287,9 +295,9 @@ export function CommitmentSection() {
         <div className="lg:col-start-1 lg:row-start-1">
           <SectionHeading eyebrow={t('commitment.eyebrow')} title={t('commitment.title')} />
 
-          <Reveal className="mt-10 divide-y divide-linha border-y border-linha">
+          <div className="mt-10 divide-y divide-linha border-y border-linha">
             {commitment.map((item) => (
-              <RevealItem key={item.id} className="grid gap-4 py-6 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6">
+              <Reveal key={item.id} className="grid gap-4 py-6 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6">
                 <span className="flex h-12 w-12 items-center justify-center rounded-card bg-cobalto/10 text-cobalto">
                   <Icon name={item.icon} className="h-6 w-6" />
                 </span>
@@ -301,16 +309,18 @@ export function CommitmentSection() {
                     ))}
                   </div>
                 </div>
-              </RevealItem>
+              </Reveal>
             ))}
-          </Reveal>
+          </div>
           <div className="mt-10 lg:flex lg:flex-wrap lg:items-center lg:gap-x-8 lg:gap-y-4">
-            <p className="eyebrow shrink-0 text-suave">{t('commitment.sealsTitle')}</p>
+            <Reveal as="p" className="eyebrow shrink-0 text-suave">
+              {t('commitment.sealsTitle')}
+            </Reveal>
             {/* Selos 30% menores que o original (4.5/5.25/5.75rem x 0,7) e agrupados à esquerda,
                 logo ao lado do rótulo, em vez de distribuídos pela largura da seção. */}
             <ul className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-5 [--seal-size:3.15rem] sm:gap-x-5 sm:[--seal-size:3.675rem] lg:mt-0 lg:[--seal-size:4.025rem]">
               {commitmentSeals.map((seal) => (
-                <li key={seal.id} className="flex items-center">
+                <Reveal as="li" key={seal.id} className="flex items-center">
                   <Image
                     src={seal.src}
                     alt={seal.alt}
@@ -319,13 +329,13 @@ export function CommitmentSection() {
                     sizes="(min-width: 1024px) 180px, 140px"
                     style={{ height: `calc(var(--seal-size) * ${seal.scale})`, width: 'auto' }}
                   />
-                </li>
+                </Reveal>
               ))}
             </ul>
           </div>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-card sm:aspect-[5/4] sm:max-w-lg lg:col-start-2 lg:row-start-1 lg:mx-0 lg:aspect-square lg:max-w-none">
+        <Reveal className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-card sm:aspect-[5/4] sm:max-w-lg lg:col-start-2 lg:row-start-1 lg:mx-0 lg:aspect-square lg:max-w-none">
           <Image
             src="/images/instituto-trust-criancas.webp"
             alt={t('commitment.imageAlt')}
@@ -333,7 +343,7 @@ export function CommitmentSection() {
             sizes="(min-width: 1280px) 416px, (min-width: 1024px) 352px, (min-width: 640px) 512px, 100vw"
             className="object-cover object-[50%_32%]"
           />
-        </div>
+        </Reveal>
       </div>
     </Section>
   )

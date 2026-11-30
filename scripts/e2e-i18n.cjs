@@ -39,6 +39,9 @@ async function scrollThrough(page) {
       window.scrollTo(0, y)
       await new Promise((r) => setTimeout(r, 120))
     }
+    // Quem chega ao fim da página fica um instante lá: o último elemento (barra de copyright) é revelado pelo motor de
+    // scroll reveal (lib/reveal.ts) assim que está inteiro na tela. Sair em 120 ms não é comportamento de visitante.
+    await new Promise((r) => setTimeout(r, 1000))
     window.scrollTo(0, 0)
     await new Promise((r) => setTimeout(r, 900))
   })

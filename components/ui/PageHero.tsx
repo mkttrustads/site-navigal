@@ -4,7 +4,6 @@ import { useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { revealUp, staggerContainer, staticReveal } from '@/lib/motion-variants'
 import CoverOverlay from '@/components/ui/CoverOverlay'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 import { cn } from '@/lib/utils'
@@ -14,6 +13,10 @@ type Crumb = { name: string; path: string }
 /**
  * Banner das páginas internas (foto, breadcrumb, H1 e subtítulo). Overlay azul (mesmo tom da Home)
  * em degradê horizontal reforçado sob o texto — ver `CoverOverlay variant="text"`.
+ *
+ * Entrada: a foto surge em fade (véu que some, ver `.enter-veil`) e breadcrumb, título e subtítulo sobem em
+ * sequência (100 ms entre eles). É CSS puro (app/globals.css): roda na primeira pintura, sem esperar a hidratação,
+ * e o texto está sempre visível se o JavaScript falhar. O leve zoom da foto ao rolar (parallax) é independente.
  */
 export default function PageHero({
   image,
@@ -40,23 +43,19 @@ export default function PageHero({
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const scale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.1])
-  const item = reduce ? staticReveal : revealUp
 
   return (
     <section ref={ref} className="relative isolate overflow-hidden bg-preto">
       <motion.div style={{ scale }} className="absolute inset-0">
         <Image src={image} alt="" aria-hidden="true" fill priority sizes="100vw" className={imageClassName} />
+        {/* Véu da cor do fundo que some em fade: a foto "surge" sem perder a elegibilidade a LCP (ver globals.css). */}
+        <div aria-hidden="true" className="enter-veil absolute inset-0 bg-preto" />
       </motion.div>
       <CoverOverlay variant="text" />
 
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={staggerContainer(0.1)}
-        className="relative mx-auto flex min-h-[24rem] max-w-site flex-col justify-end px-6 pb-16 pt-36 sm:min-h-[28rem] lg:min-h-[30rem]"
-      >
+      <div className="relative mx-auto flex min-h-[24rem] max-w-site flex-col justify-end px-6 pb-16 pt-36 sm:min-h-[28rem] lg:min-h-[30rem]">
         {/* Mesmo ritmo vertical da Hero da Home: breadcrumb → título (mt-7/8) < título → subtítulo (mt-8/10). */}
-        <motion.nav variants={item} aria-label={t('a11y.breadcrumb')}>
+        <nav aria-label={t('a11y.breadcrumb')} className="enter-up">
           <ol className="eyebrow flex flex-wrap items-center gap-x-2 gap-y-1 text-cobalto-claro">
             {breadcrumb.map((crumb, index) => {
               const last = index === breadcrumb.length - 1
@@ -78,15 +77,19 @@ export default function PageHero({
               )
             })}
           </ol>
-        </motion.nav>
-        <motion.h1 variants={item} className={cn('hero-title mt-7 text-balance text-white sm:mt-8', titleClassName)}>
+        </nav>
+        <h1 className={cn('enter-up hero-title mt-7 text-balance text-white [--enter-delay:100ms] sm:mt-8', titleClassName)}>
           {title}
-        </motion.h1>
-        <motion.p variants={item} className={cn('mt-8 text-pretty text-lg leading-relaxed text-white/80 sm:mt-10 sm:text-xl', subtitleClassName)}
+        </h1>
+        <p
+          className={cn(
+            'enter-up mt-8 text-pretty text-lg leading-relaxed text-white/80 [--enter-delay:200ms] sm:mt-10 sm:text-xl',
+            subtitleClassName
+          )}
         >
           {subtitle}
-        </motion.p>
-      </motion.div>
+        </p>
+      </div>
     </section>
   )
 }

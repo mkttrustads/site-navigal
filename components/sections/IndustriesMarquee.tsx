@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPoi
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import Icon from '@/components/ui/Icon'
-import { Reveal, RevealItem } from '@/components/ui/Reveal'
+import { Reveal } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 import type { UiKey } from '@/lib/i18n/translate'
 
@@ -206,80 +206,78 @@ export function IndustriesMarquee() {
   return (
     <section aria-roledescription="carousel" aria-label={t('home.industries.carouselLabel')}>
       <Reveal>
-        <RevealItem>
-          <div
-            ref={viewportRef}
-            onPointerEnter={onPointerEnter}
-            onPointerLeave={onPointerLeave}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
-            onFocusCapture={() => {
-              motion.current.focus = true
-            }}
-            onBlurCapture={() => {
-              motion.current.focus = false
-            }}
-            // Cancela o clique que encerra um arrasto (senão o card sob o dedo/mouse seria aberto).
-            onClickCapture={(event) => {
-              if (drag.current.moved) {
-                event.preventDefault()
-                event.stopPropagation()
-                drag.current.moved = false
-              }
-            }}
-            onDragStart={(event) => event.preventDefault()}
-            // `py-1.5`: folga para o contorno de foco não ser cortado pelo overflow. `touch-pan-y`: o gesto
-            // horizontal é do carrossel, o vertical continua rolando a página.
-            className="w-full touch-pan-y select-none overflow-hidden py-1.5"
-          >
-            <div ref={trackRef} className="flex w-max will-change-transform">
-              {Array.from({ length: copies }, (_, copy) => (
-                <ul
-                  key={copy}
-                  ref={copy === 0 ? firstSetRef : undefined}
-                  aria-hidden={copy > 0 ? true : undefined}
-                  // `--gap` também vira o padding final de cada lista: a largura de uma cópia é exatamente
-                  // n × (card + gap), o que torna a emenda do loop invisível.
-                  className="flex shrink-0 gap-3 pr-3 [--gap:0.75rem] xl:gap-4 xl:pr-4"
-                >
-                  {SECTORS.map((sector, index) => (
-                    <li
-                      key={sector.slug}
-                      role={copy === 0 ? 'group' : undefined}
-                      aria-roledescription={copy === 0 ? 'slide' : undefined}
-                      aria-label={
-                        copy === 0
-                          ? t('home.industries.slideLabel', { current: index + 1, total: SECTORS.length })
-                          : undefined
-                      }
-                      className="flex w-48 shrink-0 sm:w-52 lg:w-56"
+        <div
+          ref={viewportRef}
+          onPointerEnter={onPointerEnter}
+          onPointerLeave={onPointerLeave}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onFocusCapture={() => {
+            motion.current.focus = true
+          }}
+          onBlurCapture={() => {
+            motion.current.focus = false
+          }}
+          // Cancela o clique que encerra um arrasto (senão o card sob o dedo/mouse seria aberto).
+          onClickCapture={(event) => {
+            if (drag.current.moved) {
+              event.preventDefault()
+              event.stopPropagation()
+              drag.current.moved = false
+            }
+          }}
+          onDragStart={(event) => event.preventDefault()}
+          // `py-1.5`: folga para o contorno de foco não ser cortado pelo overflow. `touch-pan-y`: o gesto
+          // horizontal é do carrossel, o vertical continua rolando a página.
+          className="w-full touch-pan-y select-none overflow-hidden py-1.5"
+        >
+          <div ref={trackRef} className="flex w-max will-change-transform">
+            {Array.from({ length: copies }, (_, copy) => (
+              <ul
+                key={copy}
+                ref={copy === 0 ? firstSetRef : undefined}
+                aria-hidden={copy > 0 ? true : undefined}
+                // `--gap` também vira o padding final de cada lista: a largura de uma cópia é exatamente
+                // n × (card + gap), o que torna a emenda do loop invisível.
+                className="flex shrink-0 gap-3 pr-3 [--gap:0.75rem] xl:gap-4 xl:pr-4"
+              >
+                {SECTORS.map((sector, index) => (
+                  <li
+                    key={sector.slug}
+                    role={copy === 0 ? 'group' : undefined}
+                    aria-roledescription={copy === 0 ? 'slide' : undefined}
+                    aria-label={
+                      copy === 0
+                        ? t('home.industries.slideLabel', { current: index + 1, total: SECTORS.length })
+                        : undefined
+                    }
+                    className="flex w-48 shrink-0 sm:w-52 lg:w-56"
+                  >
+                    <Link
+                      href={`/products?industry=${sector.slug}`}
+                      draggable={false}
+                      tabIndex={copy === 0 ? undefined : -1}
+                      className="group flex h-full min-h-[11rem] w-full flex-col gap-6 rounded-card border border-linha bg-white p-6 transition-colors hover:border-cobalto hover:bg-cobalto hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalto lg:min-h-[12rem] lg:p-4 xl:p-5"
                     >
-                      <Link
-                        href={`/products?industry=${sector.slug}`}
-                        draggable={false}
-                        tabIndex={copy === 0 ? undefined : -1}
-                        className="group flex h-full min-h-[11rem] w-full flex-col gap-6 rounded-card border border-linha bg-white p-6 transition-colors hover:border-cobalto hover:bg-cobalto hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalto lg:min-h-[12rem] lg:p-4 xl:p-5"
-                      >
-                        <div className="flex items-start justify-between">
-                          <Icon name={sector.icon} className="h-8 w-8 text-cobalto transition-colors group-hover:text-white" />
-                          <ArrowUpRight aria-hidden="true" className="h-5 w-5 opacity-0 transition-opacity group-hover:opacity-100" />
-                        </div>
-                        <div className="flex flex-1 flex-col">
-                          <h3 className="flex-1 text-balance text-lg leading-snug lg:text-base xl:text-lg">{t(sector.nameKey)}</h3>
-                          <p className="mt-2 text-sm text-suave transition-colors group-hover:text-white/80">
-                            {t('common.productCount', { count: productsForIndustry(sector.slug).length })}
-                          </p>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
+                      <div className="flex items-start justify-between">
+                        <Icon name={sector.icon} className="h-8 w-8 text-cobalto transition-colors group-hover:text-white" />
+                        <ArrowUpRight aria-hidden="true" className="h-5 w-5 opacity-0 transition-opacity group-hover:opacity-100" />
+                      </div>
+                      <div className="flex flex-1 flex-col">
+                        <h3 className="flex-1 text-balance text-lg leading-snug lg:text-base xl:text-lg">{t(sector.nameKey)}</h3>
+                        <p className="mt-2 text-sm text-suave transition-colors group-hover:text-white/80">
+                          {t('common.productCount', { count: productsForIndustry(sector.slug).length })}
+                        </p>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ))}
           </div>
-        </RevealItem>
+        </div>
       </Reveal>
     </section>
   )

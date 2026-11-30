@@ -5,7 +5,7 @@ import { Check } from 'lucide-react'
 import PageHero from '@/components/ui/PageHero'
 import Section, { SectionHeading } from '@/components/ui/Section'
 import Icon from '@/components/ui/Icon'
-import { Reveal, RevealItem } from '@/components/ui/Reveal'
+import { Reveal } from '@/components/ui/Reveal'
 import ContactForm from '@/components/forms/ContactForm'
 import { CertificationsSection, TaglogSection } from '@/components/sections/Shared'
 import { useI18n } from '@/lib/i18n/I18nProvider'
@@ -38,12 +38,12 @@ export default function SuppliersPage({ routeMap }: { routeMap: ReactNode }) {
           />
           <ul className="space-y-5 self-center">
             {[...audiences.suppliers.items, { id: 'local-sales-force', text: t('suppliers.extraItem') }].map((item) => (
-              <li key={item.id} className="flex gap-4 border-b border-linha pb-5 text-lg leading-relaxed">
+              <Reveal as="li" key={item.id} className="flex gap-4 border-b border-linha pb-5 text-lg leading-relaxed">
                 <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cobalto text-white">
                   <Check aria-hidden="true" className="h-4 w-4" />
                 </span>
                 {item.text}
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -51,15 +51,15 @@ export default function SuppliersPage({ routeMap }: { routeMap: ReactNode }) {
 
       <Section>
         <SectionHeading eyebrow={t('suppliers.look.eyebrow')} title={t('suppliers.look.title')} align="center" />
-        <Reveal className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {lookingFor.map((item) => (
-            <RevealItem key={item.id} className="rounded-card border border-linha bg-white p-7">
+            <Reveal key={item.id} className="rounded-card border border-linha bg-white p-7">
               <Icon name={item.icon} className="h-7 w-7 text-cobalto" />
               <h3 className="mt-5 text-lg">{item.title}</h3>
               <p className="mt-2 text-base leading-relaxed text-suave">{item.description}</p>
-            </RevealItem>
+            </Reveal>
           ))}
-        </Reveal>
+        </div>
       </Section>
 
       <Section tone="muted">
@@ -69,7 +69,8 @@ export default function SuppliersPage({ routeMap }: { routeMap: ReactNode }) {
             title={t('suppliers.gateway.title')}
             intro={t('suppliers.gateway.intro')}
           />
-          {routeMap}
+          {/* Só fade: as rotas do mapa têm animação própria (fluxo contínuo) e seguem rodando por dentro. */}
+          <Reveal variant="fade">{routeMap}</Reveal>
         </div>
       </Section>
 
@@ -84,9 +85,9 @@ export default function SuppliersPage({ routeMap }: { routeMap: ReactNode }) {
             title={t('suppliers.register.title')}
             intro={t('suppliers.register.intro')}
           />
-          <div className="rounded-card border border-linha bg-white p-6 shadow-sm sm:p-10">
+          <Reveal className="rounded-card border border-linha bg-white p-6 shadow-sm sm:p-10">
             <ContactForm type="supplier" />
-          </div>
+          </Reveal>
         </div>
       </Section>
     </>

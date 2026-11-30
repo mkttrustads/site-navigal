@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { animate, useInView, useReducedMotion } from 'framer-motion'
+import { animate, useReducedMotion } from 'framer-motion'
+import { observeReveal, onReveal } from '@/lib/reveal'
 
 // useLayoutEffect avisa no SSR; no servidor usamos useEffect (o efeito só roda no cliente de qualquer forma).
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -13,6 +14,9 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
  *   `prefers-reduced-motion` ou em leitores de tela o número correto está sempre na página.
  * - No cliente, antes da primeira pintura o texto volta a 0 e só então espera o gatilho de
  *   visibilidade (useLayoutEffect evita o "piscar" do valor final).
+ * - Gatilho: se o número está dentro de um `<Reveal>`, a contagem começa junto com a entrada dele, já com o atraso
+ *   do escalonamento (o número não "nasce" no meio da contagem). Fora de um `<Reveal>`, usa o próprio motor
+ *   de reveal sobre o número.
  * - Só o miolo numérico é animado; `prefix`/`suffix` (ex.: "US$ " e "M+") ficam fixos, então a
  *   largura quase não muda e a troca de idioma não reinicia a contagem (nada depende do idioma).
  */
@@ -31,7 +35,6 @@ export default function CountUp({
 }) {
   const ref = useRef<HTMLSpanElement>(null)
   const reduce = useReducedMotion()
-  const inView = useInView(ref, { once: true, amount: 'some' })
   const [value, setValue] = useState(to)
   const [armed, setArmed] = useState(false)
 
@@ -43,15 +46,27 @@ export default function CountUp({
   }, [reduce])
 
   useEffect(() => {
-    if (!armed || !inView) return
-    const controls = animate(0, to, {
-      duration,
-      ease: [0.33, 1, 0.68, 1], // ease-out cúbico: desacelera no fim sem concentrar a contagem no início
-      onUpdate: (latest) => setValue(Math.round(latest)),
-      onComplete: () => setValue(to),
-    })
-    return () => controls.stop()
-  }, [armed, inView, to, duration])
+    const el = ref.current
+    if (!armed || !el) return
+    let controls: ReturnType<typeof animate> | undefined
+    const run = (delayMs: number) => {
+      controls = animate(0, to, {
+        duration,
+        delay: delayMs / 1000,
+        ease: [0.33, 1, 0.68, 1], // ease-out cúbico: desacelera no fim sem concentrar a contagem no início
+        onUpdate: (latest) => setValue(Math.round(latest)),
+        onComplete: () => setValue(to),
+      })
+    }
+    const host = el.closest<HTMLElement>('[data-reveal]')
+    const releaseObserver = host ? undefined : observeReveal(el)
+    const stopListening = onReveal(host ?? el, run)
+    return () => {
+      releaseObserver?.()
+      stopListening()
+      controls?.stop()
+    }
+  }, [armed, to, duration])
 
   return (
     <span ref={ref} className={className}>

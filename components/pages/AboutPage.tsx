@@ -5,7 +5,7 @@ import PageHero from '@/components/ui/PageHero'
 import Section, { SectionHeading } from '@/components/ui/Section'
 import Button from '@/components/ui/Button'
 import Icon from '@/components/ui/Icon'
-import { Reveal, RevealItem } from '@/components/ui/Reveal'
+import { Reveal } from '@/components/ui/Reveal'
 import { BigNumbersBlock, CertificationsSection, CommitmentSection, TrustGroupBlock } from '@/components/sections/Shared'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
@@ -64,15 +64,15 @@ export default function AboutPage() {
         {/* Princípios: 3 colunas iguais de `md` para cima, com divisórias verticais sutis;
             empilhados no mobile, com divisórias horizontais. */}
         <div className="relative mx-auto max-w-site px-6 py-8 lg:py-10">
-          <Reveal className="grid grid-cols-1 divide-y divide-white/25 md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-white/25 md:grid-cols-3 md:divide-x md:divide-y-0">
             {principles.map((principle) => (
-              <RevealItem key={principle.id} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
+              <Reveal key={principle.id} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
                 <Icon name={principle.icon} className="h-6 w-6 text-white" />
                 <h3 className="mt-3 text-lg">{principle.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-white/85">{principle.description}</p>
-              </RevealItem>
+              </Reveal>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -85,14 +85,14 @@ export default function AboutPage() {
         />
         <ul className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
           {offices.map((office) => (
-            <li key={office.id} className="border-t-2 border-preto pt-5">
+            <Reveal as="li" key={office.id} className="border-t-2 border-preto pt-5">
               <p className="flex items-center gap-2 text-lg font-bold">
                 <MapPin aria-hidden="true" className="h-5 w-5 text-cobalto" />
                 {office.country}
               </p>
               <p className="mt-1 text-sm font-semibold text-cobalto">{office.role}</p>
               <p className="mt-2 text-base leading-relaxed text-suave">{office.detail}</p>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </Section>

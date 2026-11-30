@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { Reveal } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
 /**
@@ -13,6 +14,9 @@ import { useI18n } from '@/lib/i18n/I18nProvider'
  * degradê do CTA termina. Por isso o rodapé é `relative` (fica acima da camada do degradê, que invade
  * os primeiros rem dele) e não tem borda superior (nenhuma linha na emenda). O anel de foco dos links é
  * branco: o cobalto padrão do site tem só ~2,4:1 sobre o marinho.
+ *
+ * Entrada: a marca e cada coluna de links surgem em sequência quando o rodapé chega à tela, e a barra de copyright
+ * por último (scroll reveal, ver `Reveal`). Só o conteúdo anima; o fundo e a emenda com o CTA ficam fixos.
  */
 export default function Footer() {
   const {
@@ -30,7 +34,7 @@ export default function Footer() {
           copyright: 64px, 80px e 96px. Largura do contêiner e alinhamento das colunas não mudam. */}
       <div className="mx-auto max-w-site px-6 pb-16 pt-20 sm:pb-20 lg:pb-24 lg:pt-24">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
-          <div className="flex max-w-sm flex-col gap-5">
+          <Reveal className="flex max-w-sm flex-col gap-5">
             <Link href="/" aria-label={t('footer.homeLabel')} className="w-fit">
               <Image
                 src="/brand/navigal-logo-white.png"
@@ -56,10 +60,10 @@ export default function Footer() {
                 className="h-7 w-auto"
               />
             </a>
-          </div>
+          </Reveal>
 
           <div className="grid gap-10 sm:grid-cols-3 lg:grid-cols-[repeat(3,auto)] lg:gap-14">
-            <div>
+            <Reveal>
               <h3 className={heading}>Navigal</h3>
               <ul className="space-y-3">
                 {primaryNav.map((item) => (
@@ -70,8 +74,8 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div>
+            </Reveal>
+            <Reveal>
               <h3 className={heading}>{t('common.industries')}</h3>
               <ul className="space-y-3">
                 {industries.slice(0, 6).map((industry) => (
@@ -82,8 +86,8 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div>
+            </Reveal>
+            <Reveal>
               <h3 className={heading}>{t('footer.contact')}</h3>
               <ul className="space-y-3 text-base text-white/75">
                 <li>
@@ -106,17 +110,20 @@ export default function Footer() {
                   ))}
                 </li>
               </ul>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-site flex-col gap-2 px-6 py-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between sm:py-7">
+        <Reveal
+          variant="fade"
+          className="mx-auto flex max-w-site flex-col gap-2 px-6 py-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between sm:py-7"
+        >
           <p>
             © {year} {company.legalName}. {t('footer.rights')}
           </p>
           <p className="tracking-[0.14em]">TRADING SOLUTIONS LIMITED</p>
-        </div>
+        </Reveal>
       </div>
     </footer>
   )

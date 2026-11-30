@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import { Reveal } from '@/components/ui/Reveal'
 import { cn } from '@/lib/utils'
 
 type SectionProps = Omit<ComponentPropsWithoutRef<'section'>, 'className' | 'children'> & {
@@ -38,13 +39,18 @@ type SectionHeadingProps = {
   className?: string
 }
 
+/**
+ * Cabeçalho de seção. Rótulo, título e introdução aparecem em sequência (ver `Reveal`), o que dá a todas as seções
+ * do site a mesma entrada, sem que cada página precise cuidar disso.
+ */
 export function SectionHeading({ eyebrow, title, intro, align = 'left', tone = 'light', className }: SectionHeadingProps) {
   const dark = tone === 'dark'
   const brand = tone === 'brand'
   return (
     <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center', className)}>
       {eyebrow && (
-        <p
+        <Reveal
+          as="p"
           className={cn(
             'eyebrow mb-4',
             // Sobre o fundo azul o cobalto-claro não contrasta (~2,6:1): label em branco.
@@ -52,18 +58,20 @@ export function SectionHeading({ eyebrow, title, intro, align = 'left', tone = '
           )}
         >
           {eyebrow}
-        </p>
+        </Reveal>
       )}
-      <h2 className="text-balance text-[clamp(2rem,3.4vw,3rem)]">{title}</h2>
+      <Reveal as="h2" className="text-balance text-[clamp(2rem,3.4vw,3rem)]">
+        {title}
+      </Reveal>
       {intro && (
-        <div
+        <Reveal
           className={cn(
             'mt-5 text-pretty text-lg leading-relaxed',
             brand ? 'text-white/90' : dark ? 'text-white/75' : 'text-suave'
           )}
         >
           {intro}
-        </div>
+        </Reveal>
       )}
     </div>
   )

@@ -300,12 +300,12 @@ console.log('\nChaves de React (components/ e app/)')
     ['components/forms/ContactForm.tsx', /key=\{field\.name\}/],
     ['components/sections/RouteMap.tsx', /key=\{point\.name\}/],
   ]
-  const INDEX_ON_REVEAL = /<RevealItem[^>]*\bkey=\{\s*(?:index|i|idx)\s*\}/
+  const INDEX_ON_REVEAL = /<Reveal\b[^>]*\bkey=\{\s*(?:index|i|idx)\s*\}/
   for (const file of files) {
     fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
       const where = `${path.relative(root, file)}:${i + 1}`
       if (TEXT_KEY.test(line) && !KEY_ALLOWED.some(([f, re]) => f === path.relative(root, file) && re.test(line))) fail('keys', `${where}: key baseada em texto traduzível → use o \`id\`/slug estável: ${line.trim().slice(0, 90)}`)
-      if (INDEX_ON_REVEAL.test(line)) fail('keys', `${where}: RevealItem com key por índice → use o \`id\` do item: ${line.trim().slice(0, 90)}`)
+      if (INDEX_ON_REVEAL.test(line)) fail('keys', `${where}: Reveal com key por índice → use o \`id\` do item: ${line.trim().slice(0, 90)}`)
     })
   }
 }

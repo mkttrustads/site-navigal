@@ -189,6 +189,107 @@
   }
 }
 
+/* ==========================================================================
+   Motion: animações de entrada (capas) e scroll reveal. Tudo só com `opacity` e `transform`.
+   Componente: components/ui/Reveal.tsx. Motor (IntersectionObserver): lib/reveal.ts. Script de
+   segurança no <head>: lib/reveal-config.ts. Para mudar o ritmo do site inteiro, altere só os tokens abaixo.
+   ========================================================================== */
+:root {
+  --motion-duration: 700ms; /* referência do design: 600–900 ms */
+  --motion-distance: 20px; /* deslocamento vertical: 15–25 px */
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out: arranque firme e pouso suave, sem elástico */
+}
+
+/* Capas (Home, páginas internas, 404): CSS puro, sem JavaScript. Rodam já na primeira pintura, sem esperar a
+   hidratação, e continuam funcionando se o JavaScript falhar. O escalonamento é definido por elemento com
+   `--enter-delay` (ex.: `[--enter-delay:100ms]`). `backwards` segura o estado inicial durante o atraso e, no fim,
+   devolve o elemento aos estilos normais dele (nenhum `transform` fica preso, então hovers continuam valendo). */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-distance), 0);
+  }
+}
+/* Foto das capas: em vez de animar a opacidade da própria foto, um véu da cor do fundo (`bg-preto`, a mesma da capa)
+   por cima dela some em fade. Visualmente é o mesmo "a foto surge suavemente", mas a foto fica a 100% de opacidade
+   desde o primeiro quadro. Isso importa para o LCP: animar a opacidade da própria foto a tirava da disputa (medido na
+   Home e nas internas: o elemento LCP passava a ser texto, ~0,9 s em rede rápida, e em rede lenta o número deixava de
+   refletir a espera real pela foto). Com o véu, o elemento LCP continua sendo a foto e o valor fica igual ao do site
+   sem animação (medido: ~0,1 s em rede rápida e ~2,6 s em Slow 4G). O véu fica entre a foto e os overlays de texto. */
+@keyframes enter-veil {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .enter-up {
+    animation: enter-up var(--motion-duration) var(--motion-ease) var(--enter-delay, 0ms) backwards;
+  }
+  .enter-veil {
+    animation: enter-veil var(--motion-duration) var(--motion-ease) var(--enter-delay, 0ms) both;
+  }
+  /* Visitante com idioma salvo: a página fica escondida até o idioma ser aplicado (regra abaixo). A entrada só
+     começa quando ela aparece, senão seria consumida às cegas. */
+  html[data-i18n-pending] .enter-up,
+  html[data-i18n-pending] .enter-veil {
+    animation-play-state: paused;
+  }
+}
+/* Sem animação (movimento reduzido ou impressão) o véu não existe: a foto aparece direto. */
+@media (prefers-reduced-motion: reduce) {
+  .enter-veil {
+    display: none;
+  }
+}
+
+/* Scroll reveal (`<Reveal>`). O estado escondido só vale com o motor de pé (`html.reveal-js`, ligada pelo script
+   do <head> e desligada pelo watchdog se o JavaScript falhar) e sem `prefers-reduced-motion`. O motor marca o
+   elemento com `data-reveal-in` ao entrar na tela: a regra de "escondido" deixa de valer e a animação parte do
+   mesmo estado, sem piscar. É `animation` (e não `transition`) para não disputar com os `transition-*` do Tailwind
+   que o elemento já tenha. `--reveal-delay` vem do motor (escalonamento). */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-distance), 0);
+  }
+}
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-js [data-reveal]:not([data-reveal-in]) {
+    opacity: 0;
+  }
+  html.reveal-js [data-reveal='up']:not([data-reveal-in]) {
+    transform: translate3d(0, var(--motion-distance), 0);
+  }
+  html.reveal-js [data-reveal][data-reveal-in] {
+    animation: reveal-fade var(--motion-duration) var(--motion-ease) var(--reveal-delay, 0ms) backwards;
+  }
+  html.reveal-js [data-reveal='up'][data-reveal-in] {
+    animation-name: reveal-up;
+  }
+}
+
+/* Impressão e leitores de página: nada fica escondido (o motor não roda ao imprimir). */
+@media print {
+  [data-reveal],
+  .enter-up {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .enter-veil {
+    display: none;
+  }
+}
+
 /* Visitante com PT/ES salvo: o servidor entrega o HTML em inglês, então a página
    fica oculta até o idioma salvo ser aplicado (ver lib/i18n/config.ts). */
 html[data-i18n-pending] body {
