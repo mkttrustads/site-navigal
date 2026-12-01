@@ -64,9 +64,10 @@ export default function SuppliersPage({ routeMap }: { routeMap: ReactNode }) {
         </div>
       </Section>
 
-      <Section tone="muted">
+      <Section tone="brand">
         <div className="grid gap-14 lg:grid-cols-[0.8fr_1.6fr] lg:items-center">
           <SectionHeading
+            tone="brand"
             eyebrow={t('suppliers.gateway.eyebrow')}
             title={t('suppliers.gateway.title')}
             intro={t('suppliers.gateway.intro')}
