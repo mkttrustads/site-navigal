@@ -95,7 +95,7 @@ export default function ProductCatalog() {
               onClick={() => selectIndustry(option.slug)}
               aria-pressed={selected}
               className={cn(
-                'inline-flex items-center gap-2 rounded-full border py-2 pl-3.5 pr-2.5 text-left text-sm font-semibold leading-snug transition-colors sm:gap-2.5 sm:py-2.5 sm:pl-4 sm:pr-3 sm:text-base',
+                'inline-flex min-h-11 items-center gap-2 rounded-full border py-2 pl-3.5 pr-2.5 text-left text-sm font-semibold leading-snug transition-colors sm:gap-2.5 sm:py-2.5 sm:pl-4 sm:pr-3 sm:text-base',
                 selected
                   ? 'border-cobalto bg-cobalto text-white'
                   : 'border-linha bg-white text-preto/85 hover:border-cobalto hover:text-cobalto'
@@ -189,7 +189,7 @@ function ProductCard({ product }: { product: Product }) {
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls={panelId}
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-card border border-linha px-4 py-2 text-sm font-semibold text-cobalto transition hover:border-cobalto"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-card border border-linha px-4 py-2 text-sm font-semibold text-cobalto transition hover:border-cobalto"
           >
             <FileText aria-hidden="true" className="h-4 w-4" />
             {t('catalog.technicalData')}

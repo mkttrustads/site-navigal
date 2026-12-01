@@ -54,7 +54,7 @@ function CtaSection({ title, body }: { title: UiKey; body?: UiKey }) {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(7,26,51,0.84)_0%,rgba(7,26,51,0.6)_40%,rgba(7,26,51,0.36)_100%)]"
       />
-      <div className="cta-center relative mx-auto max-w-site px-6 pb-32 pt-16 sm:pb-40 sm:pt-20 lg:pb-48">
+      <div className="cta-center relative mx-auto max-w-site px-6 pb-20 pt-14 sm:pb-32 sm:pt-20 lg:pb-48">
         <div className="mx-auto max-w-2xl">
                     <Reveal as="h2" id="cta-title" className="text-balance text-[clamp(2rem,3.4vw,3rem)]">
             {t(title)}

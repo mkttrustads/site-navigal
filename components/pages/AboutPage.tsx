@@ -79,7 +79,7 @@ export default function AboutPage() {
       {/* Missão: seção própria, só a mensagem. O globo da marca entra como marca d'água quase invisível. */}
       <Section
         tone="brand"
-        className="py-20 sm:py-28 lg:py-32"
+        className="py-14 sm:py-24 lg:py-32"
         aria-labelledby="mission-title"
         background={
           <GlobeMark

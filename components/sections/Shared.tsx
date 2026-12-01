@@ -106,7 +106,7 @@ export function BigNumbersBlock({ className }: { className?: string }) {
           </Reveal>
         ))}
       </div>
-      <Reveal as="p" className="mt-4 max-w-3xl text-[0.6875rem] leading-relaxed text-suave/70">
+      <Reveal as="p" className="mt-4 max-w-3xl text-xs leading-relaxed text-suave">
         {rankingFootnote}
       </Reveal>
     </div>

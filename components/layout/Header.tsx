@@ -62,7 +62,7 @@ export default function Header() {
         {/* Só a esfera, como o monograma no cabeçalho do site Trust Group; a
             logo completa fica na Hero da Home. Vetor, para ficar nítido no
             tamanho pequeno, com a faixa de destaque em Azul Marítimo. */}
-        <Link href="/" className="shrink-0" aria-label={t('header.homeLabel')}>
+        <Link href="/" className="flex min-h-11 min-w-11 shrink-0 items-center" aria-label={t('header.homeLabel')}>
           <GlobeMark tone="dark" className="h-[2.4rem] w-auto sm:h-[2.8rem]" />
         </Link>
 
@@ -97,20 +97,20 @@ export default function Header() {
           onClick={() => setMobileOpen((open) => !open)}
           aria-label={mobileOpen ? t('a11y.closeMenu') : t('a11y.openMenu')}
           aria-expanded={mobileOpen}
-          className="text-white xl:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center text-white xl:hidden"
         >
           {mobileOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="mt-3 max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-white/10 bg-preto px-6 pb-8 pt-2 xl:hidden">
+        <div className="mt-3 max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/10 bg-preto px-6 pb-8 pt-2 xl:hidden">
           <nav aria-label={t('a11y.mainNav')} className="flex flex-col">
             {headerNav.map((item) => (
               <Link
                 key={item.id}
                 href={item.href}
-                className="border-b border-white/10 py-4 text-lg font-medium text-white"
+                className="flex min-h-14 items-center border-b border-white/10 py-3 text-lg font-medium text-white"
               >
                 {item.label}
               </Link>

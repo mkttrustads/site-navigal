@@ -25,7 +25,7 @@ const variantClasses: Record<NonNullable<BaseProps['variant']>, string> = {
 }
 
 const baseClasses =
-  'group inline-flex items-center justify-center gap-2 rounded-card px-7 py-3.5 font-body text-base font-semibold transition-colors duration-200'
+  'group inline-flex min-h-11 items-center justify-center gap-2 rounded-card px-6 py-3.5 sm:px-7 font-body text-base font-semibold transition-colors duration-200'
 
 export default function Button({ children, variant = 'primary', arrow, className, href, 'data-cta': dataCta, ...rest }: ButtonProps) {
   const classes = cn(baseClasses, variantClasses[variant], className)

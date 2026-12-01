@@ -101,7 +101,7 @@ export default function ContactFab() {
             }}
             aria-label={t('contactFab.close')}
             title={t('contactFab.close')}
-            className="-mr-1.5 -mt-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-suave transition-colors hover:bg-off-white hover:text-preto"
+            className="-mr-3 -mt-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-suave transition-colors hover:bg-off-white hover:text-preto"
           >
             <X aria-hidden="true" className="h-4 w-4" />
           </button>
