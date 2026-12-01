@@ -837,8 +837,7 @@ export const pt: Translation = {
         message: { label: 'Informações adicionais' },
       },
       supplier: {
-        firstName: { label: 'Nome' },
-        lastName: { label: 'Sobrenome' },
+        name: { label: 'Nome' },
         company: { label: 'Empresa' },
         country: { label: 'País' },
         email: { label: 'E-mail corporativo' },

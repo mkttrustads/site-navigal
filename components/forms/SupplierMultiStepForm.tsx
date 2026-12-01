@@ -15,7 +15,7 @@ const inputClass =
   'w-full rounded-card border border-linha bg-white px-4 py-3 text-base text-preto outline-none transition focus:border-cobalto focus:ring-2 focus:ring-cobalto/20 aria-[invalid=true]:border-red-600 aria-[invalid=true]:focus:ring-red-600/20'
 
 const STEPS = [
-  { labelKey: 'form.stepContact', titleKey: 'form.step1.title', fields: ['firstName', 'lastName', 'email', 'phone'] },
+  { labelKey: 'form.stepContact', titleKey: 'form.step1.title', fields: ['name', 'email', 'phone'] },
   { labelKey: 'form.stepCompany', titleKey: 'form.step2.title', fields: ['company', 'country', 'businessType', 'certifications', 'message'] },
   { labelKey: 'form.stepProducts', titleKey: 'form.step3.title', fields: ['product', 'specification', 'capacity'] },
 ] as const
@@ -29,8 +29,7 @@ const AUTOCOMPLETE: Record<string, string> = {
   email: 'email',
   phone: 'tel',
   company: 'organization',
-  firstName: 'given-name',
-  lastName: 'family-name',
+  name: 'name',
   country: 'country-name',
 }
 
