@@ -252,11 +252,10 @@ export const ui = {
 
   // Mapa de rotas
   'map.aria':
-    "Map of Navigal's network: Navigal's base in the United Arab Emirates, offices in Miami and Brazil, and sourcing routes from Italy, Turkey, Oman, China, Taiwan, Vietnam and Malaysia converging on Navigal, with a single route from Navigal to Brazil and Latin America.",
+    "Map of Navigal's network: Navigal's base in the United Arab Emirates, an office in Brazil, and sourcing routes from Italy, Turkey, Oman, China, Taiwan, Vietnam and Malaysia converging on Navigal, with a single route from Navigal to Brazil and Latin America.",
   'map.place.Navigal': 'Navigal',
   'map.place.NavigalHub': 'Navigal · UAE',
   'map.place.BrazilLatam': 'Brazil / LATAM',
-  'map.place.Miami': 'Miami',
   'map.place.Brazil': 'Brazil',
   'map.place.Italy': 'Italy',
   'map.place.Turkey': 'Turkey',

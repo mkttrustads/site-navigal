@@ -542,11 +542,6 @@ html[data-i18n-pending] body {
   transition: opacity 0.5s var(--ns-ease);
 }
 
-/* Miami: discreto e constante. */
-.network-story [data-group='miami'] {
-  opacity: 0.8;
-}
-
 /* hub e br: esmaecidos até o seu passo. */
 .network-story [data-group='hub'],
 .network-story [data-group='br'] {
