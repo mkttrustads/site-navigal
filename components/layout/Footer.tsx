@@ -24,7 +24,7 @@ export default function Footer() {
     locale,
     content: { company, primaryNav, industries },
   } = useI18n()
-  // Cada idioma baixa a própria versão dos documentos legais (PDFs em /public/documents).
+  // Cada idioma baixa a própria versão dos documentos legais (PDFs em /public/documents, abertos numa nova aba para leitura no navegador).
   const docSuffix = locale === 'pt' ? 'pt-br' : locale
   const privacyPolicyFile = `/documents/privacy-policy-${docSuffix}.pdf`
   const termsFile = `/documents/terms-of-use-${docSuffix}.pdf`
@@ -129,11 +129,13 @@ export default function Footer() {
             © {year} {company.legalName}. {t('footer.rights')}
           </p>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
-            <a href={termsFile} download className={legalLink}>
+            <a href={termsFile} target="_blank" rel="noopener noreferrer" className={legalLink}>
               {t('footer.termsOfUse')}
+              <span className="sr-only"> ({t('footer.opensInNewTab')})</span>
             </a>
-            <a href={privacyPolicyFile} download className={legalLink}>
+            <a href={privacyPolicyFile} target="_blank" rel="noopener noreferrer" className={legalLink}>
               {t('footer.privacyPolicy')}
+              <span className="sr-only"> ({t('footer.opensInNewTab')})</span>
             </a>
           </div>
         </Reveal>

@@ -51,6 +51,7 @@ export const pt: Translation = {
     'footer.rights': 'Todos os direitos reservados.',
     'footer.privacyPolicy': 'Política de Privacidade',
     'footer.termsOfUse': 'Termos de Uso',
+    'footer.opensInNewTab': 'PDF, abre em nova aba',
 
     'home.hero.title': 'Conectamos fornecedores globais à indústria latino-americana',
     'home.hero.subtitle':

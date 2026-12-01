@@ -44,6 +44,7 @@ export const ui = {
   'footer.rights': 'All rights reserved.',
   'footer.privacyPolicy': 'Privacy Policy',
   'footer.termsOfUse': 'Terms of Use',
+  'footer.opensInNewTab': 'PDF, opens in a new tab',
 
   // Home
   'home.hero.title': 'We connect global suppliers to Latin American industry',
