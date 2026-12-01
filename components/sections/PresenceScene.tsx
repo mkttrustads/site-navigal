@@ -264,7 +264,7 @@ export default function PresenceScene({ offices }: { offices: Office[] }) {
   return (
     <div data-presence="" data-armed={armed || undefined} data-shown={shown || undefined} className="mt-10">
       <div ref={ref} className="mx-auto w-full max-w-5xl">
-        <svg viewBox="0 0 1380 290" aria-hidden="true" focusable="false" className="hidden h-auto w-full overflow-visible sm:block">
+        <svg viewBox="0 0 1380 290" aria-hidden="true" focusable="false" className="hidden h-auto w-full overflow-visible lg:block">
           {/* nuvens à deriva */}
           <path className="gp-cloud gp-cloudA" d="M560 60a14 14 0 0 1 26-6a11 11 0 0 1 19 8h-45z" />
           <path className="gp-cloud gp-cloudB" d="M1236 30a16 16 0 0 1 30-7a12 12 0 0 1 21 9h-51z" />
@@ -278,16 +278,16 @@ export default function PresenceScene({ offices }: { offices: Office[] }) {
         </svg>
       </div>
 
-      {/* Celular: um país por linha, cada um com seu recorte da cena (escala maior, pins legíveis). A rota entre os
+      {/* Celular e tablet (<1024px): um país por linha, cada um com seu recorte da cena (escala maior, pins legíveis; no tablet o UAE encolhe a 71% para ter a mesma escala do Brasil). A rota entre os
           países só existe na versão larga. */}
-      <div className="mx-auto flex w-full max-w-md flex-col gap-4 sm:hidden">
+      <div className="mx-auto flex w-full max-w-md flex-col gap-4 md:max-w-lg lg:hidden">
         {list.map((o) => (
           <svg
             key={o.id}
             viewBox={MOBILE_VIEWBOX[o.id]}
             aria-hidden="true"
             focusable="false"
-            className="block h-auto w-full"
+            className={`block h-auto ${o.id === 'uae' ? 'w-full md:w-[71%] md:self-center' : 'w-full'}`}
           >
             {countryGroup(o)}
             <path className="gp-ground" d={`M0 ${GROUND}H1380`} />
