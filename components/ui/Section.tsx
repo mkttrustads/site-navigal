@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 type SectionProps = Omit<ComponentPropsWithoutRef<'section'>, 'className' | 'children'> & {
   children: ReactNode
-  tone?: 'light' | 'muted' | 'dark' | 'brand'
+  tone?: 'light' | 'muted' | 'dark' | 'brand' | 'sky'
   className?: string
   id?: string
   background?: ReactNode
@@ -18,6 +18,8 @@ const toneClasses: Record<NonNullable<SectionProps['tone']>, string> = {
   dark: 'bg-preto text-white',
   // Azul institucional da Navigal (cobalto) como fundo sólido.
   brand: 'bg-cobalto text-white',
+  // Azul claro do site (cobalto-claro) como fundo: texto escuro para manter o contraste (~8:1).
+  sky: 'bg-cobalto-claro text-preto',
 }
 
 /** Mesmo ritmo vertical do site Trust Group, com container um pouco mais largo. */
@@ -35,7 +37,7 @@ type SectionHeadingProps = {
   title: string
   intro?: ReactNode
   align?: 'left' | 'center'
-  tone?: 'light' | 'dark' | 'brand'
+  tone?: 'light' | 'dark' | 'brand' | 'sky'
   className?: string
 }
 
@@ -46,6 +48,7 @@ type SectionHeadingProps = {
 export function SectionHeading({ eyebrow, title, intro, align = 'left', tone = 'light', className }: SectionHeadingProps) {
   const dark = tone === 'dark'
   const brand = tone === 'brand'
+  const sky = tone === 'sky'
   return (
     <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center', className)}>
       {eyebrow && (
@@ -54,7 +57,7 @@ export function SectionHeading({ eyebrow, title, intro, align = 'left', tone = '
           className={cn(
             'eyebrow mb-4',
             // Sobre o fundo azul o cobalto-claro não contrasta (~2,6:1): label em branco.
-            brand ? 'text-white' : dark ? 'text-cobalto-claro' : 'text-cobalto'
+            brand ? 'text-white' : sky ? 'text-marinho' : dark ? 'text-cobalto-claro' : 'text-cobalto'
           )}
         >
           {eyebrow}
@@ -67,7 +70,7 @@ export function SectionHeading({ eyebrow, title, intro, align = 'left', tone = '
         <Reveal
           className={cn(
             'mt-5 text-pretty text-lg leading-relaxed',
-            brand ? 'text-white/90' : dark ? 'text-white/75' : 'text-suave'
+            brand ? 'text-white/90' : sky ? 'text-preto/80' : dark ? 'text-white/75' : 'text-suave'
           )}
         >
           {intro}

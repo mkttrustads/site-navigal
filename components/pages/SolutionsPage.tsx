@@ -36,9 +36,9 @@ export default function SolutionsPage() {
         </div>
       </Section>
 
-      <Section tone="dark">
+      <Section tone="sky">
         <SectionHeading
-          tone="dark"
+          tone="sky"
           eyebrow={t('solutions.how.eyebrow')}
           title={t('solutions.how.title')}
           intro={t('solutions.how.intro')}
@@ -54,19 +54,19 @@ export default function SolutionsPage() {
             return (
               <Reveal key={step.id} className="relative flex gap-5 pb-10 last:pb-0 sm:block sm:pb-0">
                 <div className="flex flex-col items-center sm:flex-row sm:gap-4">
-                  <span className="stat-numeral flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-cobalto-claro text-base font-bold text-cobalto-claro">
+                  <span className="stat-numeral flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-marinho text-base font-bold text-marinho">
                     {index + 1}
                   </span>
                   {!isLast && (
                     <span
                       aria-hidden="true"
-                      className={`my-2 w-px flex-1 bg-gradient-to-b from-cobalto to-transparent sm:my-0 sm:-mr-3 sm:h-px sm:w-auto sm:bg-gradient-to-r ${tabletVisibility}`}
+                      className={`my-2 w-px flex-1 bg-gradient-to-b from-marinho/60 to-transparent sm:my-0 sm:-mr-3 sm:h-px sm:w-auto sm:bg-gradient-to-r ${tabletVisibility}`}
                     />
                   )}
                 </div>
                 <div className="min-w-0 sm:mt-6">
                   <h3 className="pt-2.5 text-lg sm:pt-0">{step.title}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-white/70">{step.description}</p>
+                  <p className="mt-2 text-base leading-relaxed text-preto/80">{step.description}</p>
                 </div>
               </Reveal>
             )
