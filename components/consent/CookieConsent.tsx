@@ -28,13 +28,15 @@ export default function CookieConsent() {
   const consent = useConsent()
   const pathname = usePathname()
   const [dialogOpen, setDialogOpen] = useState(false)
+  // Banner reaberto pelo link "Preferências de cookies" do rodapé (quando já existe uma decisão salva).
+  const [bannerReopened, setBannerReopened] = useState(false)
 
   useEffect(() => {
     initConsent()
   }, [])
 
   useEffect(() => {
-    const open = () => setDialogOpen(true)
+    const open = () => setBannerReopened(true)
     window.addEventListener(OPEN_PREFERENCES_EVENT, open)
     return () => window.removeEventListener(OPEN_PREFERENCES_EVENT, open)
   }, [])
@@ -57,11 +59,18 @@ export default function CookieConsent() {
   const decide = useCallback((analytics: boolean) => {
     saveConsent(analytics)
     setDialogOpen(false)
+    setBannerReopened(false)
   }, [])
 
   return (
     <>
-      {consent.status === 'pending' && !dialogOpen && <Banner onDecide={decide} onCustomize={() => setDialogOpen(true)} />}
+      {(consent.status === 'pending' || (consent.status === 'decided' && bannerReopened)) && !dialogOpen && (
+        <Banner
+          onDecide={decide}
+          onCustomize={() => setDialogOpen(true)}
+          onClose={consent.status === 'decided' ? () => setBannerReopened(false) : undefined}
+        />
+      )}
       {dialogOpen && <PreferencesDialog initialAnalytics={consent.analytics} onDecide={decide} onClose={() => setDialogOpen(false)} />}
     </>
   )
@@ -72,7 +81,15 @@ function usePolicyHref() {
   return `/documents/privacy-policy-${locale === 'pt' ? 'pt-br' : locale}.pdf`
 }
 
-function Banner({ onDecide, onCustomize }: { onDecide: (analytics: boolean) => void; onCustomize: () => void }) {
+function Banner({
+  onDecide,
+  onCustomize,
+  onClose,
+}: {
+  onDecide: (analytics: boolean) => void
+  onCustomize: () => void
+  onClose?: () => void
+}) {
   const { t } = useI18n()
   const policyHref = usePolicyHref()
   const titleId = useId()
@@ -84,6 +101,17 @@ function Banner({ onDecide, onCustomize }: { onDecide: (analytics: boolean) => v
       // z-[60]: acima do cabeçalho (z-50), do voltar ao topo e do botão de contato (z-40).
       className="fixed inset-x-0 bottom-0 z-[60] border-t border-linha bg-white font-body shadow-[0_-12px_40px_-12px_rgba(13,13,13,0.25)]"
     >
+      {onClose && (
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={t('cookies.dialog.close')}
+          title={t('cookies.dialog.close')}
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-suave transition-colors hover:bg-off-white hover:text-preto"
+        >
+          <X aria-hidden="true" className="h-5 w-5" />
+        </button>
+      )}
       <div className="mx-auto flex max-w-site flex-col gap-5 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <div className="max-w-3xl">
           <h2 id={titleId} className="text-lg font-semibold leading-snug text-preto" style={{ fontWeight: 600 }}>
