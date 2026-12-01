@@ -22,7 +22,8 @@ Conteúdo editável fica em `content/` (textos, produtos, setores, números, cre
 
 `components/layout/CtaFooter.tsx` (montado em `app/layout.tsx`, no lugar do antigo `Footer`) é um contêiner único (`bg-marinho`, `#071A33`) que envolve o CTA final da página e o rodapé. A transição é **uma camada de degradê só** (`.cta-sky`, em `app/globals.css`): branco puro no topo do CTA → azul claro (tint do cobalto) → azul institucional `#2B5EA7` → azul-marinho do rodapé. As paradas são medidas a partir da emenda CTA/rodapé (`calc(100% - var(--sky-tail))`), então o desenho se mantém em qualquer largura de tela e idioma. O símbolo azul da logo negativa da Navigal some sobre `#2B5EA7`, por isso o marinho precisa estar firme antes da logo: ao mexer nas paradas, confira a logo.
 
-- **Quais páginas têm CTA:** `CTA_BY_ROUTE` em `CtaFooter.tsx` (hoje `/` e `/about`). Cada rota aponta para chaves de `content/i18n/*` (`title` e, opcionalmente, `body`; sem `body` usa `cta.body`). Páginas fora do mapa (Solutions, Products, Suppliers, Contact, 404) recebem só o rodapé, em marinho sólido.
+- **Quais páginas têm CTA com degradê:** `CTA_BY_ROUTE` em `CtaFooter.tsx` (hoje só `/about`). Cada rota aponta para chaves de `content/i18n/*` (`title` e, opcionalmente, `body`; sem `body` usa `cta.body`). Páginas fora do mapa (Home, Solutions, Products, Suppliers, Contact, 404) recebem só o rodapé, em marinho sólido.
+- **Home:** o CTA é a seção `components/sections/HomeCta.tsx` (fundo branco: título, subtítulo, carrossel de setores e botões), sem degradê até o rodapé.
 - **CTA centralizado inclusive no celular:** exceção deliberada à regra global "títulos voltam para a esquerda abaixo de 640px" (classe `.cta-center`).
 - **Rodapé:** fundo transparente sobre o contêiner, logos negativas (`navigal-logo-white.png`, `trust-group-horizontal-white.png`), títulos em branco, textos secundários em branco com opacidade reduzida, divisórias `white/10–15`.
 
