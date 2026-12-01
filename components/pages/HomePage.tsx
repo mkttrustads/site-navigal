@@ -1,59 +1,18 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import Image from 'next/image'
 import HomeHero from '@/components/sections/HomeHero'
 import HomeCta from '@/components/sections/HomeCta'
 import NetworkStory from '@/components/sections/NetworkStory'
 import WhatWeDo from '@/components/sections/WhatWeDo'
-import Section, { SectionHeading } from '@/components/ui/Section'
-import { Reveal } from '@/components/ui/Reveal'
-import { useI18n } from '@/lib/i18n/I18nProvider'
 
 /** `routeMap` vem da página (Server Component) para a biblioteca do mapa ficar fora do bundle do cliente. */
 export default function HomePage({ routeMap }: { routeMap: ReactNode }) {
-  const { t } = useI18n()
-
   return (
     <>
       <HomeHero />
 
       <NetworkStory map={routeMap} />
-
-      <Section>
-        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
-          <div>
-            <SectionHeading
-              eyebrow={t('home.about.eyebrow')}
-              title={t('home.about.title')}
-              intro={
-                <>
-                  <p>{t('home.about.p1')}</p>
-                  <p className="mt-4">
-                    {t('home.about.p2')} <span className="font-semibold text-cobalto">{t('home.about.highlight')}</span>
-                  </p>
-                </>
-              }
-            />
-          </div>
-          {/* Foto + cartão da missão entram juntos (o cartão é filho do bloco e acompanha o movimento). */}
-          <Reveal className="relative mx-auto mb-6 w-full max-w-xl lg:mb-0 lg:max-w-none">
-            <div className="relative aspect-square overflow-hidden rounded-card">
-              <Image
-                src="/images/bulk-vessel-loading.jpg"
-                alt={t('home.imageAlt')}
-                fill
-                sizes="(min-width: 1024px) 45vw, (min-width: 640px) 576px, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-6 left-6 right-6 rounded-card bg-preto p-6 text-white shadow-2xl sm:left-auto sm:right-8 sm:w-72">
-              <p className="eyebrow text-cobalto-claro">{t('common.ourMission')}</p>
-              <p className="mt-3 text-base leading-relaxed text-white/85">{t('home.about.mission')}</p>
-            </div>
-          </Reveal>
-        </div>
-      </Section>
 
       <WhatWeDo />
 

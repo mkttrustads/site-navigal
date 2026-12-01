@@ -88,16 +88,8 @@ export const ui = {
   'home.hero.proof.years': 'years in the market (Trust Group)',
   'home.hero.proof.warehousing': 'of warehousing across Brazil',
   'home.hero.proof.people': 'people across the group',
-  'home.imageAlt': "Bulk raw material being loaded into a vessel's hold",
-  'home.about.eyebrow': 'Who we are',
-  'home.about.title': 'Global sourcing, sales across Latin America',
-  'home.about.p1':
-    'Navigal is the international trading company of Trust Group. We connect global suppliers to manufacturers and distributors across Latin America.',
-  'home.about.p2': 'The ideal partner to conduct international business with confidence.',
-  'home.about.highlight': 'From strategy to delivery.',
   'home.about.backedBy': 'Backed by',
   'home.about.link': 'Discover Trust Group',
-  'home.about.mission': "To find the best possible combination of quality, price and capability for each client’s business.",
   'home.what.eyebrow': 'What we do',
   'home.what.title': 'We handle the hard parts',
   'home.what.item1': 'Supply of strategic industrial inputs.',
@@ -130,9 +122,10 @@ export const ui = {
     'Send us the technical specification, end use and annual volume.\nWe will come back with an analysis and supply options.',
 
   // About
-  'about.hero.title': 'Connecting the world to Latin American industry',
+  'about.hero.title': 'Global sourcing, sales across Latin America',
   'about.hero.subtitle':
     'We structure international supply chains and trade strategic raw materials, connecting the world’s key trade hubs to practical, secure execution.',
+  'about.mission.text': "To find the best possible combination of quality, price and capability for each client’s business.",
   'about.story.trustLink': 'Discover Trust Group',
   'about.presence.eyebrow': 'Global presence',
   'about.presence.title': 'Present where trade happens',
@@ -208,9 +201,8 @@ export const ui = {
     'Tell us about your products and capacity. Our team will review your profile and contact you to discuss the next steps.',
 
   // Contact
-  'contact.hero.title': 'How can we help?',
-  'contact.hero.subtitle':
-    'Let us know the details of your requirement and we will quickly send you an offer for your analysis.',
+  'contact.hero.title': 'From strategy to delivery.',
+  'contact.hero.subtitle': 'The ideal partner to conduct international business with confidence.',
   'contact.getInTouch': 'Get in touch',
   'contact.help': 'Whatever you need, we are here to help',
   'contact.email': 'Email',
