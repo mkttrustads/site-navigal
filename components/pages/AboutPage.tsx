@@ -5,6 +5,7 @@ import { MapPin } from 'lucide-react'
 import PageHero from '@/components/ui/PageHero'
 import Section, { SectionHeading } from '@/components/ui/Section'
 import Button from '@/components/ui/Button'
+import Flag from '@/components/ui/Flag'
 import GlobeMark from '@/components/ui/GlobeMark'
 import { Reveal } from '@/components/ui/Reveal'
 import { BigNumbersBlock, CertificationsSection, CommitmentSection, TrustGroupBlock } from '@/components/sections/Shared'
@@ -124,6 +125,10 @@ export default function AboutPage() {
               <p className="mt-5 flex items-center gap-2 text-lg font-bold">
                 <MapPin aria-hidden="true" className="h-5 w-5 text-cobalto" />
                 {office.country}
+                <Flag
+                  country={office.id === 'uae' ? 'UAE' : 'Brazil'}
+                  className="h-5 w-5 shrink-0 rounded-full ring-1 ring-black/10"
+                />
               </p>
               <p className="mt-1 text-sm font-semibold text-cobalto">{office.role}</p>
               <p className="mt-2 text-base leading-relaxed text-suave">{office.detail}</p>

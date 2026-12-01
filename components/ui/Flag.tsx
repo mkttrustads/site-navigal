@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from 'react'
 // (`.ns-flag`), então os detalhes ficam longe das bordas. Simplificadas de propósito: o marcador é pequeno
 // (14–20px), emblemas minúsculos só virariam ruído.
 
-export type FlagCountry = 'China' | 'Taiwan' | 'Vietnam' | 'Malaysia' | 'Oman' | 'Turkey' | 'Italy'
+export type FlagCountry = 'China' | 'Taiwan' | 'Vietnam' | 'Malaysia' | 'Oman' | 'Turkey' | 'Italy' | 'UAE' | 'Brazil'
 
 /** Polígono de estrela com `points` pontas; `angle` em graus (0 = ponta à direita, -90 = para cima). */
 function star(cx: number, cy: number, outer: number, inner: number, points: number, angle = -90) {
@@ -112,6 +112,28 @@ function italyFlag() {
   )
 }
 
+function uaeFlag() {
+  return (
+    <>
+      <rect width="24" height="8" fill="#00732F" />
+      <rect y="8" width="24" height="8" fill="#FFFFFF" />
+      <rect y="16" width="24" height="8" fill="#000000" />
+      <rect width="7" height="24" fill="#FF0000" />
+    </>
+  )
+}
+
+function brazilFlag() {
+  return (
+    <>
+      <rect width="24" height="24" fill="#009C3B" />
+      <polygon points="12,3.5 22,12 12,20.5 2,12" fill="#FFDF00" />
+      <circle cx="12" cy="12" r="4.6" fill="#002776" />
+      <path d="M7.6 11 Q12 9.6 16.4 12.6" stroke="#FFFFFF" strokeWidth="0.9" fill="none" />
+    </>
+  )
+}
+
 const flags: Record<FlagCountry, () => ReactNode> = {
   China: chinaFlag,
   Taiwan: taiwanFlag,
@@ -120,6 +142,8 @@ const flags: Record<FlagCountry, () => ReactNode> = {
   Oman: omanFlag,
   Turkey: turkeyFlag,
   Italy: italyFlag,
+  UAE: uaeFlag,
+  Brazil: brazilFlag,
 }
 
 export function hasFlag(name: string): name is FlagCountry {
