@@ -50,6 +50,7 @@ export const pt: Translation = {
     'footer.contact': 'Contato',
     'footer.rights': 'Todos os direitos reservados.',
     'footer.privacyPolicy': 'Política de Privacidade',
+    'footer.termsOfUse': 'Termos de Uso',
 
     'home.hero.title': 'Conectamos fornecedores globais à indústria latino-americana',
     'home.hero.subtitle':

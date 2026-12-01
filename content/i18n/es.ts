@@ -51,6 +51,7 @@ export const es: Translation = {
     'footer.contact': 'Contacto',
     'footer.rights': 'Todos los derechos reservados.',
     'footer.privacyPolicy': 'Política de Privacidad',
+    'footer.termsOfUse': 'Términos de Uso',
 
     'home.hero.title': 'Conectamos proveedores globales con la industria latinoamericana',
     'home.hero.subtitle':

@@ -24,8 +24,11 @@ export default function Footer() {
     locale,
     content: { company, primaryNav, industries },
   } = useI18n()
-  // Português baixa a versão em português; inglês e espanhol baixam a versão em inglês.
-  const privacyPolicyFile = locale === 'pt' ? '/documents/privacy-policy-pt-br.pdf' : '/documents/privacy-policy-en.pdf'
+  // Cada idioma baixa a própria versão dos documentos legais (PDFs em /public/documents).
+  const docSuffix = locale === 'pt' ? 'pt-br' : locale
+  const privacyPolicyFile = `/documents/privacy-policy-${docSuffix}.pdf`
+  const termsFile = `/documents/terms-of-use-${docSuffix}.pdf`
+  const legalLink = 'underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:text-white'
   const year = new Date().getFullYear()
 
   const heading = 'eyebrow mb-5 border-b border-white/15 pb-3 text-white'
@@ -120,18 +123,19 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <Reveal
           variant="fade"
-          className="mx-auto flex max-w-site flex-col gap-2 px-6 py-6 text-sm text-white/65 max-sm:pb-24 sm:flex-row sm:items-center sm:justify-between sm:py-7"
+          className="mx-auto flex max-w-site flex-col gap-2 px-6 pb-28 pt-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between sm:pt-7"
         >
           <p>
             © {year} {company.legalName}. {t('footer.rights')}
           </p>
-          <a
-            href={privacyPolicyFile}
-            download
-            className="w-fit underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:text-white"
-          >
-            {t('footer.privacyPolicy')}
-          </a>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+            <a href={termsFile} download className={legalLink}>
+              {t('footer.termsOfUse')}
+            </a>
+            <a href={privacyPolicyFile} download className={legalLink}>
+              {t('footer.privacyPolicy')}
+            </a>
+          </div>
         </Reveal>
       </div>
     </footer>

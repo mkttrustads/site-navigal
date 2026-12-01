@@ -43,6 +43,7 @@ export const ui = {
   'footer.contact': 'Contact',
   'footer.rights': 'All rights reserved.',
   'footer.privacyPolicy': 'Privacy Policy',
+  'footer.termsOfUse': 'Terms of Use',
 
   // Home
   'home.hero.title': 'We connect global suppliers to Latin American industry',
