@@ -116,7 +116,6 @@ const idLists = (tr) => [
   ['site.bigNumbers', en.site.bigNumbers, tr.site.bigNumbers, null],
   ['site.trustGroupLines.items', en.site.trustGroupLines.items, tr.site.trustGroupLines.items, ['name', 'description']],
   ['about.milestones', en.about.milestones, tr.about.milestones, ['label', 'title', 'description']],
-  ['about.principles', en.about.principles, tr.about.principles, ['title', 'description']],
   ['about.offices', en.about.offices, tr.about.offices, ['country', 'role', 'detail']],
   ['credibility.certifications', en.credibility.certifications, tr.credibility.certifications, ['title', 'holder', 'description']],
   ['credibility.taglog.hubs', en.credibility.taglog.hubs, tr.credibility.taglog.hubs, ['site', 'area', 'pallets', 'access']],

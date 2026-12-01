@@ -41,33 +41,6 @@ export const story = {
   closing: 'We started on the buyer’s side, so we know what Brazilian industry needs.',
 }
 
-// Personalidade do Brand Persona traduzida em princípios de atuação.
-export type PrincipleId = 'global' | 'risk' | 'link'
-export type Principle = { id: PrincipleId; icon: string; title: string; description: string }
-export const principles: Principle[] = [
-  {
-    id: 'global',
-    icon: 'globe',
-    title: 'Global by nature',
-    description:
-      'Cosmopolitan and multicultural, we speak the language of global business and respect the regulations of every border we cross.',
-  },
-  {
-    id: 'risk',
-    icon: 'shield',
-    title: 'Risk, governed',
-    description:
-      'We discover qualified suppliers anywhere in the world and govern the risks of each operation, bringing predictability and stability.',
-  },
-  {
-    id: 'link',
-    icon: 'handshake',
-    title: 'The trusted link',
-    description:
-      'We are the connection between reliable global suppliers and the industries that depend on a secure, competitive supply.',
-  },
-]
-
 // Escritórios exibidos em Presença global: EAU (sede) e Brasil. Os cards do
 // Panamá ("Incorporated in 2008") e dos Estados Unidos (Miami) foram removidos.
 export type OfficeId = 'uae' | 'brazil'

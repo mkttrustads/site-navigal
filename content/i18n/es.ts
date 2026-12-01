@@ -384,23 +384,6 @@ export const es: Translation = {
       ],
       closing: 'Empezamos desde el lado del comprador, por eso sabemos lo que necesita la industria brasileña.',
     },
-    principles: {
-      'global': {
-        title: 'Global por naturaleza',
-        description:
-          'Cosmopolitas y multiculturales, hablamos el idioma de los negocios globales y respetamos las regulaciones de cada frontera que cruzamos.',
-      },
-      'risk': {
-        title: 'Riesgo bajo gobernanza',
-        description:
-          'Descubrimos proveedores calificados en cualquier lugar del mundo y gobernamos los riesgos de cada operación, aportando previsibilidad y estabilidad.',
-      },
-      'link': {
-        title: 'El eslabón de confianza',
-        description:
-          'Somos la conexión entre proveedores globales confiables y las industrias que dependen de un suministro seguro y competitivo.',
-      },
-    },
     offices: {
       'uae': {
         country: 'Emiratos Árabes Unidos',
