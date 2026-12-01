@@ -200,6 +200,9 @@ const SCENES: Record<OfficeId, { Draw: () => JSX.Element; pinX: number; i: numbe
   brazil: { Draw: Brazil, pinX: 790, i: 1 },
 }
 
+/** Recorte de cada país na versão empilhada do celular (x y largura altura). */
+const MOBILE_VIEWBOX: Record<OfficeId, string> = { uae: '20 24 500 250', brazil: '680 24 700 250' }
+
 /** Largura do pin pelo tamanho do rótulo (fonte 14px bold ≈ 7,8px/char). */
 const pinWidth = (label: string) => Math.max(90, Math.round(label.length * 7.8 + 32))
 
@@ -231,46 +234,65 @@ export default function PresenceScene({ offices }: { offices: Office[] }) {
   const off = (id: OfficeId) => setActive((a) => (a === id ? null : a))
   const list = offices.filter((o) => SCENES[o.id])
 
+  const countryGroup = (o: Office) => {
+    const { Draw, pinX, i } = SCENES[o.id]
+    const w = pinWidth(o.country)
+    return (
+      <g
+        key={o.id}
+        className="gp-spot"
+        data-active={active === o.id || undefined}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(o.id)}
+        onPointerLeave={(e) => e.pointerType === 'mouse' && off(o.id)}
+      >
+        <g className="gp-bob">
+          <g className="gp-rise" style={d(i)}>
+            <Draw />
+          </g>
+        </g>
+        <g className="gp-rise gp-pin" style={d(i + 1)}>
+          <rect x={pinX - w / 2} y={PIN_Y} width={w} height="26" rx="13" />
+          <path d={`M${pinX - 6} ${PIN_Y + 26}L${pinX} ${PIN_Y + 34}L${pinX + 6} ${PIN_Y + 26}Z`} />
+          <text x={pinX} y={PIN_Y + 18} textAnchor="middle">
+            {o.country}
+          </text>
+        </g>
+      </g>
+    )
+  }
+
   return (
     <div data-presence="" data-armed={armed || undefined} data-shown={shown || undefined} className="mt-10">
       <div ref={ref} className="mx-auto w-full max-w-5xl">
-        <svg viewBox="0 0 1380 290" aria-hidden="true" focusable="false" className="block h-auto w-full overflow-visible">
+        <svg viewBox="0 0 1380 290" aria-hidden="true" focusable="false" className="hidden h-auto w-full overflow-visible sm:block">
           {/* nuvens à deriva */}
           <path className="gp-cloud gp-cloudA" d="M560 60a14 14 0 0 1 26-6a11 11 0 0 1 19 8h-45z" />
           <path className="gp-cloud gp-cloudB" d="M1236 30a16 16 0 0 1 30-7a12 12 0 0 1 21 9h-51z" />
 
-          {list.map((o) => {
-            const { Draw, pinX, i } = SCENES[o.id]
-            const w = pinWidth(o.country)
-            return (
-              <g
-                key={o.id}
-                className="gp-spot"
-                data-active={active === o.id || undefined}
-                onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(o.id)}
-                onPointerLeave={(e) => e.pointerType === 'mouse' && off(o.id)}
-              >
-                <g className="gp-bob">
-                  <g className="gp-rise" style={d(i)}>
-                    <Draw />
-                  </g>
-                </g>
-                <g className="gp-rise gp-pin" style={d(i + 1)}>
-                  <rect x={pinX - w / 2} y={PIN_Y} width={w} height="26" rx="13" />
-                  <path d={`M${pinX - 6} ${PIN_Y + 26}L${pinX} ${PIN_Y + 34}L${pinX + 6} ${PIN_Y + 26}Z`} />
-                  <text x={pinX} y={PIN_Y + 18} textAnchor="middle">
-                    {o.country}
-                  </text>
-                </g>
-              </g>
-            )
-          })}
+          {list.map((o) => countryGroup(o))}
 
           <path className="gp-ground" d={`M0 ${GROUND}H1380`} />
           <path className="gp-route" d={ROUTE} />
           <circle className="gp-walker" r="4.5" style={{ offsetPath: `path("${ROUTE}")` }} />
           <circle className="gp-walker gp-walker2" r="4.5" style={{ offsetPath: `path("${ROUTE}")` }} />
         </svg>
+      </div>
+
+      {/* Celular: um país por linha, cada um com seu recorte da cena (escala maior, pins legíveis). A rota entre os
+          países só existe na versão larga. */}
+      <div className="mx-auto flex w-full max-w-md flex-col gap-4 sm:hidden">
+        {list.map((o) => (
+          <svg
+            key={o.id}
+            viewBox={MOBILE_VIEWBOX[o.id]}
+            aria-hidden="true"
+            focusable="false"
+            className="block h-auto w-full"
+          >
+            {countryGroup(o)}
+            <path className="gp-ground" d={`M0 ${GROUND}H1380`} />
+          </svg>
+        ))}
       </div>
 
       <ul className="mx-auto mt-6 grid max-w-4xl grid-cols-1 gap-8 md:grid-cols-2">
