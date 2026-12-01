@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import ContactForm from '@/components/forms/ContactForm'
+import MultiStepForm from '@/components/forms/MultiStepForm'
 import type { FormType } from '@/content/forms'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 import { cn } from '@/lib/utils'
@@ -36,7 +36,13 @@ export default function ContactTabs() {
             onClick={() => router.replace(tab.type === 'quote' ? pathname : `${pathname}?type=${tab.type}`, { scroll: false })}
             className={cn(
               'rounded-[4px] px-4 py-3 text-sm font-semibold transition-colors sm:text-base',
-              active === tab.type ? 'bg-preto text-white' : 'text-preto/70 hover:text-preto'
+              tab.type === 'quote'
+                ? active === 'quote'
+                  ? 'bg-cobalto font-bold text-white shadow-md ring-2 ring-cobalto/30'
+                  : 'bg-cobalto/10 font-bold text-cobalto-escuro ring-1 ring-cobalto/40 hover:bg-cobalto hover:text-white'
+                : active === 'supplier'
+                  ? 'bg-preto text-white'
+                  : 'text-preto/70 hover:text-preto'
             )}
           >
             {tab.label}
@@ -45,7 +51,7 @@ export default function ContactTabs() {
       </div>
       <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`} className="mt-8">
         <p className="mb-8 text-lg leading-relaxed text-suave">{current.intro}</p>
-        <ContactForm key={active} type={active} />
+        <MultiStepForm key={active} type={active} />
       </div>
     </div>
   )

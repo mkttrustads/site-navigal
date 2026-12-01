@@ -229,11 +229,9 @@ export const es: Translation = {
     'form.stepContact': 'Contacto',
     'form.stepCompany': 'Empresa',
     'form.stepProducts': 'Productos',
-    'form.step1.title': 'Datos de contacto',
-    'form.step2.title': 'Información de la empresa',
-    'form.step3.title': 'Productos y capacidad',
     'form.progress': 'Progreso del registro',
-    'form.stepOf': 'Paso {current} de {total}',
+    'form.progress.quote': 'Progreso de la solicitud',
+    'form.stepProduct': 'Producto',
     'form.stepDone': 'completado',
     'form.stepBack': 'Volver al paso {step}',
     'form.continue': 'Continuar',
@@ -323,7 +321,7 @@ export const es: Translation = {
   site: {
     tagline: 'Construyendo conexiones confiables',
     nav: {'about': 'Quiénes somos','solutions': 'Soluciones', 'products': 'Productos', 'suppliers': 'Para Proveedores', 'contact': 'Contacto'},
-    quoteCta: 'Solicitar cotización',
+    quoteCta: 'Quiero importar',
     facts: {
       launched: 'Navigal lanzada',
       tons: 'Toneladas importadas por Navigal en 2025',
@@ -585,7 +583,7 @@ export const es: Translation = {
           'tax-logistics': 'Planificación tributaria y logística para optimizar costos y flujo de caja',
           'end-to-end': 'Seguimiento de punta a punta, desde la compra en origen hasta la entrega en su planta',
         },
-        cta: 'Solicitar cotización',
+        cta: 'Quiero importar',
       },
       suppliers: {
         eyebrow: 'Para proveedores internacionales',
@@ -806,8 +804,7 @@ export const es: Translation = {
   forms: {
     fields: {
       quote: {
-        firstName: { label: 'Nombre' },
-        lastName: { label: 'Apellido' },
+        name: { label: 'Nombre' },
         company: { label: 'Empresa' },
         country: { label: 'País' },
         email: { label: 'Correo electrónico corporativo' },

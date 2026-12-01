@@ -5,22 +5,31 @@ import { Check, CheckCircle2 } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 import { cn } from '@/lib/utils'
+import type { FormType } from '@/content/forms'
 
-// Formulário "Cadastre sua empresa" (/suppliers) em 3 etapas. Os campos, rótulos, opções e a regra de
-// obrigatoriedade continuam vindo de content/forms.ts (via `formFields.supplier`), e o envio é o mesmo
-// POST /api/contact do ContactForm, feito só na última etapa. Os valores moram aqui (estado controlado),
+// Formulários de contato (cotação e fornecedor) em 3 etapas. Os campos, rótulos, opções e a regra de
+// obrigatoriedade continuam vindo de content/forms.ts (via `formFields[type]`), e o envio é o mesmo
+// POST /api/contact, feito só na última etapa. Os valores moram aqui (estado controlado),
 // então sobrevivem a avançar/voltar, a erro de envio e à troca de idioma (o componente não remonta).
 
 const inputClass =
   'w-full rounded-card border border-linha bg-white px-4 py-3 text-base text-preto outline-none transition focus:border-cobalto focus:ring-2 focus:ring-cobalto/20 aria-[invalid=true]:border-red-600 aria-[invalid=true]:focus:ring-red-600/20'
 
-const STEPS = [
-  { labelKey: 'form.stepContact', titleKey: 'form.step1.title', fields: ['name', 'email', 'phone'] },
-  { labelKey: 'form.stepCompany', titleKey: 'form.step2.title', fields: ['company', 'country', 'businessType', 'certifications'] },
-  { labelKey: 'form.stepProducts', titleKey: 'form.step3.title', fields: ['product', 'specification', 'capacity', 'message'] },
-] as const
+type StepDef = { labelKey: 'form.stepContact' | 'form.stepCompany' | 'form.stepProducts' | 'form.stepProduct'; fields: readonly string[] }
 
-const LAST = STEPS.length - 1
+const STEPS_BY_TYPE: Record<FormType, readonly StepDef[]> = {
+  supplier: [
+    { labelKey: 'form.stepContact', fields: ['name', 'email', 'phone'] },
+    { labelKey: 'form.stepCompany', fields: ['company', 'country', 'businessType', 'certifications'] },
+    { labelKey: 'form.stepProducts', fields: ['product', 'specification', 'capacity', 'message'] },
+  ],
+  quote: [
+    { labelKey: 'form.stepContact', fields: ['name', 'email', 'phone', 'preferredContact'] },
+    { labelKey: 'form.stepCompany', fields: ['company', 'country', 'businessType'] },
+    { labelKey: 'form.stepProduct', fields: ['product', 'specification', 'endUse', 'annualVolume', 'message'] },
+  ],
+}
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 type ErrorKey = 'form.invalid.required' | 'form.invalid.email'
@@ -33,12 +42,14 @@ const AUTOCOMPLETE: Record<string, string> = {
   country: 'country-name',
 }
 
-export default function SupplierMultiStepForm() {
+export default function MultiStepForm({ type }: { type: FormType }) {
   const {
     t,
     content: { company, formFields },
   } = useI18n()
-  const fields = formFields.supplier
+  const fields = formFields[type]
+  const STEPS = STEPS_BY_TYPE[type]
+  const LAST = STEPS.length - 1
   const [step, setStep] = useState(0)
   const [values, setValues] = useState<Record<string, string>>({})
   const [errors, setErrors] = useState<Record<string, ErrorKey>>({})
@@ -84,7 +95,7 @@ export default function SupplierMultiStepForm() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, type: 'supplier' }),
+        body: JSON.stringify({ ...data, type }),
       })
       setStatus(response.ok ? 'sent' : 'error')
     } catch {
@@ -99,7 +110,7 @@ export default function SupplierMultiStepForm() {
     if (status === 'sending') return
     const invalid = validate(STEPS[step].fields)
     if (invalid.length > 0) {
-      root.current?.querySelector<HTMLElement>(`#supplier-${invalid[0]}`)?.focus({ preventScroll: true })
+      root.current?.querySelector<HTMLElement>(`#${type}-${invalid[0]}`)?.focus({ preventScroll: true })
       return
     }
     if (step < LAST) {
@@ -110,7 +121,7 @@ export default function SupplierMultiStepForm() {
     const all = STEPS.flatMap((s) => s.fields)
     const stale = validate(all)
     if (stale.length > 0) {
-      goTo(STEPS.findIndex((s) => (s.fields as readonly string[]).includes(stale[0])))
+      goTo(STEPS.findIndex((s) => s.fields.includes(stale[0])))
       return
     }
     void submit()
@@ -130,7 +141,7 @@ export default function SupplierMultiStepForm() {
 
   return (
     <div ref={root}>
-      <nav aria-label={t('form.progress')} className="mb-8">
+      <nav aria-label={t(type === 'quote' ? 'form.progress.quote' : 'form.progress')} className="mb-8">
         <ol className="flex items-start sm:items-center">
           {STEPS.map((s, index) => {
             const done = index < step
@@ -192,13 +203,11 @@ export default function SupplierMultiStepForm() {
           if (index !== step) return null
           return (
             <div key={s.labelKey} data-step={index} className="supplier-step-in">
-              <p className="text-sm font-semibold uppercase tracking-wide text-cobalto">{t('form.stepOf', { current: index + 1, total: STEPS.length })}</p>
-              <h3 className="mb-6 mt-1 text-xl">{t(s.titleKey)}</h3>
               <div className="grid gap-5 sm:grid-cols-2">
                 {s.fields.map((name) => {
                   const field = fields.find((f) => f.name === name)
                   if (!field) return null
-                  const id = `supplier-${field.name}`
+                  const id = `${type}-${field.name}`
                   const error = errors[field.name]
                   const common = {
                     id,
@@ -274,7 +283,7 @@ export default function SupplierMultiStepForm() {
               </Button>
             )}
             <Button type="submit" arrow={step < LAST || !sending} disabled={sending} className="disabled:opacity-60">
-              {sending ? t('form.sending') : step < LAST ? t('form.continue') : t('form.submit.supplier')}
+              {sending ? t('form.sending') : step < LAST ? t('form.continue') : t(type === 'quote' ? 'form.submit.quote' : 'form.submit.supplier')}
             </Button>
           </div>
         </div>

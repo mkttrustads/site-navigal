@@ -25,8 +25,7 @@ const common: Field[] = [
 
 export const formFields: Record<FormType, Field[]> = {
   quote: [
-    { name: 'firstName', label: 'First name', required: true },
-    { name: 'lastName', label: 'Last name' },
+    { name: 'name', label: 'Name', required: true },
     ...common,
     { name: 'businessType', label: 'Type of business', type: 'select', options: ['Industry', 'Distributor', 'Other'] },
     { name: 'product', label: 'Product of interest', required: true },

@@ -6,7 +6,7 @@ import PageHero from '@/components/ui/PageHero'
 import Section, { SectionHeading } from '@/components/ui/Section'
 import Icon from '@/components/ui/Icon'
 import { Reveal } from '@/components/ui/Reveal'
-import SupplierMultiStepForm from '@/components/forms/SupplierMultiStepForm'
+import MultiStepForm from '@/components/forms/MultiStepForm'
 import MarketOpportunity from '@/components/sections/MarketOpportunity'
 import { TaglogSection } from '@/components/sections/Shared'
 import { useI18n } from '@/lib/i18n/I18nProvider'
@@ -89,7 +89,7 @@ export default function SuppliersPage({ routeMap }: { routeMap: ReactNode }) {
             intro={t('suppliers.register.intro')}
           />
           <Reveal className="rounded-card border border-linha bg-white p-6 shadow-sm sm:p-10">
-            <SupplierMultiStepForm />
+            <MultiStepForm type="supplier" />
           </Reveal>
         </div>
       </Section>
