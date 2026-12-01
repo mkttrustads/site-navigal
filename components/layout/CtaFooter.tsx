@@ -10,9 +10,8 @@ import type { UiKey } from '@/lib/i18n/translate'
 /**
  * CTA final de cada página (quando houver) + rodapé, numa única composição visual.
  *
- * O contêiner (`bg-marinho`) envolve as duas partes e a transição de cores é uma camada só (`.cta-sky`, em
- * app/globals.css): começa em branco puro atrás do CTA e chega ao azul-marinho do rodapé, sem divisão no meio.
- * Páginas sem CTA (Solutions, Products, Suppliers, Contact, 404) recebem só o rodapé, em azul-marinho sólido.
+ * O contêiner (`bg-marinho`) envolve as duas partes: o CTA tem fundo branco uniforme e o rodapé, azul-marinho
+ * sólido, com corte reto entre eles (sem degradê). Páginas sem CTA (Solutions, Products, Suppliers, Contact, 404) recebem só o rodapé, em azul-marinho sólido.
  * A Home também: o CTA dela tem fundo branco e o carrossel de setores (components/sections/HomeCta.tsx).
  *
  * Para dar CTA a uma página nova, ou trocar o texto de uma existente, edite `CTA_BY_ROUTE`:
@@ -41,14 +40,11 @@ function CtaSection({ title, body }: { title: UiKey; body?: UiKey }) {
     content: { quoteCta },
   } = useI18n()
   return (
-    // Sem `overflow-hidden`: a camada do degradê desce além da base do CTA, para dentro do rodapé.
     // Respiro depois dos botões (`pb`): 128px no celular, 160px no tablet e 192px no desktop (≥ lg).
-    <section className="relative text-marinho" aria-labelledby="cta-title">
-      <div aria-hidden="true" className="cta-sky" />
+    <section className="relative bg-white text-marinho" aria-labelledby="cta-title">
       <div className="cta-center relative mx-auto max-w-site px-6 pb-32 pt-16 sm:pb-40 sm:pt-20 lg:pb-48">
         <div className="mx-auto max-w-2xl">
-          {/* Só o conteúdo entra em cena; a camada do degradê (`.cta-sky`) é fixa e nunca anima. */}
-          <Reveal as="h2" id="cta-title" className="text-balance text-[clamp(2rem,3.4vw,3rem)]">
+                    <Reveal as="h2" id="cta-title" className="text-balance text-[clamp(2rem,3.4vw,3rem)]">
             {t(title)}
           </Reveal>
           <Reveal as="p" className="mt-5 whitespace-pre-line text-pretty text-lg leading-relaxed text-marinho/80">

@@ -233,7 +233,7 @@ export const pt: Translation = {
     'trust.imageAlt3': 'Operador de armazém com tablet ao lado de empilhadeira e porta-paletes',
     'cta.title': 'Saia das mãos dos distribuidores locais e importe a sua própria linha de produtos',
     'cta.body':
-      'Envie a especificação técnica, o uso final e o volume anual. Retornaremos com uma análise e opções de suprimento.',
+      'Envie a especificação técnica, o uso final e o volume anual.\nRetornaremos com uma análise e opções de suprimento.',
     'certs.eyebrow': 'Certificações e compliance',
     'certs.title': 'Credenciais que sustentam cada operação',
     'taglog.eyebrow': 'Logística no Brasil',
