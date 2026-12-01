@@ -388,8 +388,9 @@ export const pt: Translation = {
         country: 'Emirados Árabes Unidos',
         role: 'Sede',
         detail: 'RAKEZ Amenity Center, Al Hamra Industrial Zone FZ, Ras Al Khaimah',
+        imageAlt: 'Ras Al Khaimah, Emirados Árabes Unidos, sede da Navigal',
       },
-      'brazil': { country: 'Brasil', role: 'Equipe comercial e de operações', detail: 'Próxima dos compradores industriais de toda a América Latina' },
+      'brazil': { country: 'Brasil', role: 'Equipe comercial e de operações', detail: 'Próxima dos compradores industriais de toda a América Latina', imageAlt: 'Porto e região comercial de Itajaí, Santa Catarina, Brasil' },
     },
   },
 

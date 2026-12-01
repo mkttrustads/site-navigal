@@ -104,10 +104,24 @@ export default function AboutPage() {
           title={t('about.presence.title')}
           intro={t('about.presence.intro')}
         />
-        <ul className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-8 md:grid-cols-2">
+        {/* Cards lado a lado no desktop, empilhados no mobile. Imagem 16:9 no topo (mesma proporção nos dois). */}
+        <ul className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2">
           {offices.map((office) => (
-            <Reveal as="li" key={office.id} className="border-t-2 border-preto pt-5">
-              <p className="flex items-center gap-2 text-lg font-bold">
+            <Reveal as="li" key={office.id} className="flex flex-col">
+              <div className="relative aspect-video w-full overflow-hidden rounded-card bg-gradient-to-br from-slate-100 to-slate-200">
+                {office.image ? (
+                  <Image
+                    src={office.image}
+                    alt={office.imageAlt}
+                    fill
+                    sizes="(min-width: 768px) 40vw, 100vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <MapPin aria-hidden="true" className="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 text-cobalto/30" />
+                )}
+              </div>
+              <p className="mt-5 flex items-center gap-2 text-lg font-bold">
                 <MapPin aria-hidden="true" className="h-5 w-5 text-cobalto" />
                 {office.country}
               </p>
