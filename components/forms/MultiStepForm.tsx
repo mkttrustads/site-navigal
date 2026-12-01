@@ -15,18 +15,18 @@ import type { FormType } from '@/content/forms'
 const inputClass =
   'w-full rounded-card border border-linha bg-white px-4 py-3 text-base text-preto outline-none transition focus:border-cobalto focus:ring-2 focus:ring-cobalto/20 aria-[invalid=true]:border-red-600 aria-[invalid=true]:focus:ring-red-600/20'
 
-type StepDef = { labelKey: 'form.stepContact' | 'form.stepCompany' | 'form.stepProducts' | 'form.stepProduct'; titleKey: 'form.step1.title' | 'form.step2.title' | 'form.step3.title' | 'form.step3.quote.title'; fields: readonly string[] }
+type StepDef = { labelKey: 'form.stepContact' | 'form.stepCompany' | 'form.stepProducts' | 'form.stepProduct'; fields: readonly string[] }
 
 const STEPS_BY_TYPE: Record<FormType, readonly StepDef[]> = {
   supplier: [
-    { labelKey: 'form.stepContact', titleKey: 'form.step1.title', fields: ['name', 'email', 'phone'] },
-    { labelKey: 'form.stepCompany', titleKey: 'form.step2.title', fields: ['company', 'country', 'businessType', 'certifications'] },
-    { labelKey: 'form.stepProducts', titleKey: 'form.step3.title', fields: ['product', 'specification', 'capacity', 'message'] },
+    { labelKey: 'form.stepContact', fields: ['name', 'email', 'phone'] },
+    { labelKey: 'form.stepCompany', fields: ['company', 'country', 'businessType', 'certifications'] },
+    { labelKey: 'form.stepProducts', fields: ['product', 'specification', 'capacity', 'message'] },
   ],
   quote: [
-    { labelKey: 'form.stepContact', titleKey: 'form.step1.title', fields: ['firstName', 'lastName', 'email', 'phone', 'preferredContact'] },
-    { labelKey: 'form.stepCompany', titleKey: 'form.step2.title', fields: ['company', 'country', 'businessType'] },
-    { labelKey: 'form.stepProduct', titleKey: 'form.step3.quote.title', fields: ['product', 'specification', 'endUse', 'annualVolume', 'message'] },
+    { labelKey: 'form.stepContact', fields: ['firstName', 'lastName', 'email', 'phone', 'preferredContact'] },
+    { labelKey: 'form.stepCompany', fields: ['company', 'country', 'businessType'] },
+    { labelKey: 'form.stepProduct', fields: ['product', 'specification', 'endUse', 'annualVolume', 'message'] },
   ],
 }
 
@@ -205,8 +205,6 @@ export default function MultiStepForm({ type }: { type: FormType }) {
           if (index !== step) return null
           return (
             <div key={s.labelKey} data-step={index} className="supplier-step-in">
-              <p className="text-sm font-semibold uppercase tracking-wide text-cobalto">{t('form.stepOf', { current: index + 1, total: STEPS.length })}</p>
-              <h3 className="mb-6 mt-1 text-xl">{t(s.titleKey)}</h3>
               <div className="grid gap-5 sm:grid-cols-2">
                 {s.fields.map((name) => {
                   const field = fields.find((f) => f.name === name)
