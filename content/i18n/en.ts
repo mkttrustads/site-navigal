@@ -127,6 +127,7 @@ export const ui = {
     'We structure international supply chains and trade strategic raw materials, connecting the world’s key trade hubs to practical, secure execution.',
   'about.mission.text': "To find the best possible combination of quality, price and capability for each client’s business.",
   'about.story.trustLink': 'Discover Trust Group',
+  'about.story.imageAlt': 'Trust Group team at the factory, 2005',
   'about.presence.eyebrow': 'Global presence',
   'about.presence.title': 'Present where trade happens',
   'about.presence.intro':

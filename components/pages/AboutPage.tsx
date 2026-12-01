@@ -52,7 +52,7 @@ export default function AboutPage() {
               <Reveal className="overflow-hidden rounded-card">
                 <Image
                   src="/images/2005-equipe-fabrica.webp"
-                  alt={story.imageAlt}
+                  alt={t('about.story.imageAlt')}
                   width={1080}
                   height={611}
                   sizes="(min-width: 1024px) 50vw, 100vw"

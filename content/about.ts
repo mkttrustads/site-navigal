@@ -38,7 +38,6 @@ export const story = {
   paragraphs: [
     'Our founder ran a detergent factory in Brazil before founding Trust Group in 2005 to import the chemicals he needed.',
   ],
-  imageAlt: 'Trust Group team at the factory, 2005',
   closing: 'We started on the buyer’s side, so we know what Brazilian industry needs.',
 }
 

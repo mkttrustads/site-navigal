@@ -133,6 +133,7 @@ export const es: Translation = {
       'Estructuramos cadenas de suministro internacionales y comercializamos materias primas estratégicas, conectando los principales centros comerciales del mundo con una ejecución práctica y segura.',
     'about.mission.text': "Encontrar la mejor combinación posible de calidad, precio y capacidad para el negocio de cada cliente.",
     'about.story.trustLink': 'Conoce Trust Group',
+    'about.story.imageAlt': 'Equipo de Trust Group en la fábrica, en 2005',
     'about.presence.eyebrow': 'Presencia global',
     'about.presence.title': 'Presentes donde ocurre el comercio',
     'about.presence.intro':
@@ -360,7 +361,6 @@ export const es: Translation = {
       paragraphs: [
         'Nuestro fundador dirigía una fábrica de detergente en Brasil antes de fundar Trust Group, en 2005, para importar los insumos químicos que necesitaba.',
       ],
-      imageAlt: 'Equipo de Trust Group en la fábrica, en 2005',
       closing: 'Empezamos desde el lado del comprador, por eso sabemos lo que necesita la industria brasileña.',
     },
     principles: {
