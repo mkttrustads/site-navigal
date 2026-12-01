@@ -29,18 +29,6 @@ export default function AboutPage() {
         ]}
       />
 
-      {/* Missão: faixa azul com bastante respiro, entre a capa e a história. */}
-      <Section tone="brand" className="py-24 sm:py-32 lg:py-40" aria-labelledby="mission-title">
-        <div className="mx-auto max-w-4xl text-center">
-          <Reveal as="h2" id="mission-title" className="eyebrow text-white">
-            {t('common.ourMission')}
-          </Reveal>
-          <Reveal as="p" className="mt-8 text-balance text-[clamp(1.75rem,3.4vw,3rem)] leading-tight">
-            {t('about.mission.text')}
-          </Reveal>
-        </div>
-      </Section>
-
       {/* Seção institucional única (fundo branco): origem da Navigal (texto + link "Discover Trust Group")
           → Trust Group → big numbers. O bloco Trust Group vem 48px abaixo do link. */}
       <Section className="py-16 sm:py-20">
@@ -87,10 +75,23 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      {/* Missão: faixa azul com bastante respiro, logo após os big numbers (e a nota de rodapé), fundida visualmente com a faixa de princípios abaixo (mesmo azul, divisória sutil). */}
+      <Section tone="brand" className="pb-12 pt-20 sm:pb-14 sm:pt-24 lg:pb-16 lg:pt-28" aria-labelledby="mission-title">
+        <div className="mx-auto max-w-4xl text-center">
+          <Reveal as="h2" id="mission-title" className="eyebrow text-white">
+            {t('common.ourMission')}
+          </Reveal>
+          <Reveal as="p" className="mt-8 text-balance text-[clamp(1.25rem,2.4vw,2.125rem)] leading-tight">
+            {t('about.mission.text')}
+          </Reveal>
+        </div>
+      </Section>
+
       <section className="relative isolate overflow-hidden bg-cobalto text-white">
         {/* Princípios: 3 colunas iguais de `md` para cima, com divisórias verticais sutis;
             empilhados no mobile, com divisórias horizontais. */}
-        <div className="relative mx-auto max-w-site px-6 py-8 lg:py-10">
+        <div className="relative mx-auto max-w-site px-6 pb-8 lg:pb-10">
+          <div aria-hidden="true" className="mb-8 border-t border-white/25 lg:mb-10" />
           <div className="grid grid-cols-1 divide-y divide-white/25 md:grid-cols-3 md:divide-x md:divide-y-0">
             {principles.map((principle) => (
               <Reveal key={principle.id} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
