@@ -17,8 +17,6 @@ export type Field = {
 // Campos herdados dos formulários "Become a client" e "Become a supplier" do
 // site antigo (ver tradução para o espanhol), reorganizados por relevância.
 const common: Field[] = [
-  { name: 'firstName', label: 'First name', required: true },
-  { name: 'lastName', label: 'Last name' },
   { name: 'company', label: 'Company', required: true },
   { name: 'country', label: 'Country', required: true },
   { name: 'email', label: 'Business email', type: 'email', required: true },
@@ -27,6 +25,8 @@ const common: Field[] = [
 
 export const formFields: Record<FormType, Field[]> = {
   quote: [
+    { name: 'firstName', label: 'First name', required: true },
+    { name: 'lastName', label: 'Last name' },
     ...common,
     { name: 'businessType', label: 'Type of business', type: 'select', options: ['Industry', 'Distributor', 'Other'] },
     { name: 'product', label: 'Product of interest', required: true },
@@ -37,12 +37,13 @@ export const formFields: Record<FormType, Field[]> = {
     { name: 'message', label: 'Additional information', type: 'textarea', wide: true },
   ],
   supplier: [
+    { name: 'name', label: 'Name', required: true },
     ...common,
     { name: 'businessType', label: 'Type of business', type: 'select', options: ['Manufacturer', 'Trader', 'Other'] },
     { name: 'product', label: 'Products you supply', required: true },
     { name: 'specification', label: 'CAS No. / technical specification' },
     { name: 'capacity', label: 'Monthly or annual capacity' },
     { name: 'certifications', label: 'Certifications', placeholder: 'e.g. ISO 9001, REACH' },
-    { name: 'message', label: 'Tell us about your company', type: 'textarea', wide: true },
+    { name: 'message', label: 'Notes', type: 'textarea', wide: true },
   ],
 }
