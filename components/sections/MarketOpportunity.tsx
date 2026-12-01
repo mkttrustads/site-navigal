@@ -6,11 +6,10 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Section, { SectionHeading } from '@/components/ui/Section'
 import { Reveal } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
-import { cn } from '@/lib/utils'
 
 /**
  * "The opportunity in Brazil" (/suppliers): indicadores de mercado em cards com foto, frase de destaque,
- * segmentos atendidos e fontes. Textos e indicadores vêm de `content/market.ts` (+ traduções), com a convenção
+ * e fontes. Textos e indicadores vêm de `content/market.ts` (+ traduções), com a convenção
  * numérica de cada idioma. Dados transcritos da apresentação comercial, sem validação externa.
  *
  * Desktop (≥1024px): 5 cards em grade. Abaixo disso: carrossel horizontal com scroll-snap (toque/arrastar
@@ -20,7 +19,7 @@ import { cn } from '@/lib/utils'
 export default function MarketOpportunity() {
   const {
     t,
-    content: { marketCards, marketSegments },
+    content: { marketCards },
   } = useI18n()
 
   const track = useRef<HTMLDivElement>(null)
@@ -106,29 +105,7 @@ export default function MarketOpportunity() {
         {t('market.highlight')}
       </Reveal>
 
-      <Reveal as="hr" className="mt-10 border-0 border-t border-linha" />
-
-      <div className="mt-8">
-        <Reveal as="p" className="text-base font-semibold">
-          {t('market.segments.label')}
-        </Reveal>
-        <ul className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 max-sm:gap-x-6">
-          {marketSegments.map((segment) => (
-            <Reveal
-              as="li"
-              key={segment.id}
-              className={cn(
-                'text-lg text-cobalto',
-                "after:ml-3 after:text-suave/50 after:content-['·'] last:after:hidden max-sm:after:hidden"
-              )}
-            >
-              {segment.name}
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-
-      <Reveal as="p" className="mt-10 max-w-3xl text-[0.6875rem] leading-relaxed text-suave/80">
+      <Reveal as="p" className="mt-8 max-w-3xl text-[0.6875rem] leading-relaxed text-suave/80">
         {t('market.sources')}
       </Reveal>
     </Section>

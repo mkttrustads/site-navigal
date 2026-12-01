@@ -249,7 +249,6 @@ export const ui = {
   'market.title': 'The opportunity in Brazil',
   'market.subtitle': 'A large, diverse and growing market for industrial inputs',
   'market.highlight': 'Brazil is not just a destination. It’s an opportunity for long-term growth',
-  'market.segments.label': 'Segments where we already sell',
   'market.sources': 'Sources: (1) IMF, 2026; (2) IBGE, 2026; (3) VCI / Chemdata International, 2024; (4) Brazilian Customs, 2025.',
   'market.carousel.label': 'Brazil market indicators',
   'market.carousel.prev': 'Previous indicators',

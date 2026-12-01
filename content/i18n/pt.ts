@@ -251,7 +251,6 @@ export const pt: Translation = {
     'market.title': 'A oportunidade no Brasil',
     'market.subtitle': 'Um mercado grande, diverso e em crescimento para insumos industriais',
     'market.highlight': 'O Brasil não é só um destino. É uma oportunidade de crescimento de longo prazo',
-    'market.segments.label': 'Segmentos em que já vendemos',
     'market.sources': 'Fontes: (1) FMI, 2026; (2) IBGE, 2026; (3) VCI / Chemdata International, 2024; (4) Alfândega brasileira, 2025.',
     'market.carousel.label': 'Indicadores do mercado brasileiro',
     'market.carousel.prev': 'Indicadores anteriores',
