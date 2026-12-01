@@ -133,6 +133,7 @@ export const es: Translation = {
       'Estructuramos cadenas de suministro internacionales y comercializamos materias primas estratégicas, conectando los principales centros comerciales del mundo con una ejecución práctica y segura.',
     'about.mission.text': "Encontrar la mejor combinación posible de calidad, precio y capacidad para el negocio de cada cliente.",
     'about.story.trustLink': 'Conoce Trust Group',
+    'about.story.imageAlt': 'Equipo de Trust Group en la fábrica, en 2005',
     'about.presence.eyebrow': 'Presencia global',
     'about.presence.title': 'Presentes donde ocurre el comercio',
     'about.presence.intro':
