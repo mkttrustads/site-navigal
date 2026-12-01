@@ -95,16 +95,8 @@ export const es: Translation = {
     'home.hero.proof.years': 'años en el mercado (Trust Group)',
     'home.hero.proof.warehousing': 'de almacenamiento en todo Brasil',
     'home.hero.proof.people': 'personas en el grupo',
-    'home.imageAlt': 'Materia prima a granel cargándose en la bodega de un buque',
-    'home.about.eyebrow': 'Quiénes somos',
-    'home.about.title': 'Suministro global, ventas en toda América Latina',
-    'home.about.p1':
-      'Navigal es la empresa de trading internacional de Trust Group. Conectamos proveedores globales con fabricantes y distribuidores en toda América Latina.',
-    'home.about.p2': 'El socio ideal para conducir negocios internacionales con seguridad.',
-    'home.about.highlight': 'De la estrategia a la entrega.',
     'home.about.backedBy': 'Con el respaldo de',
     'home.about.link': 'Conoce Trust Group',
-    'home.about.mission': "Encontrar la mejor combinación posible de calidad, precio y capacidad para el negocio de cada cliente.",
     'home.what.eyebrow': 'Lo que hacemos',
     'home.what.title': 'Nos encargamos de las etapas más complejas',
     'home.what.item1':'Suministro de insumos industriales estratégicos.',
@@ -136,9 +128,10 @@ export const es: Translation = {
     'home.cta.body':
       'Envíenos la especificación técnica, el uso final y el volumen anual.\nVolveremos con un análisis y opciones de suministro.',
 
-    'about.hero.title': 'Conectando el mundo con la industria latinoamericana',
+    'about.hero.title': 'Suministro global, ventas en toda América Latina',
     'about.hero.subtitle':
       'Estructuramos cadenas de suministro internacionales y comercializamos materias primas estratégicas, conectando los principales centros comerciales del mundo con una ejecución práctica y segura.',
+    'about.mission.text': "Encontrar la mejor combinación posible de calidad, precio y capacidad para el negocio de cada cliente.",
     'about.story.trustLink': 'Conoce Trust Group',
     'about.presence.eyebrow': 'Presencia global',
     'about.presence.title': 'Presentes donde ocurre el comercio',
@@ -212,9 +205,8 @@ export const es: Translation = {
     'suppliers.register.intro':
       'Cuéntenos sobre sus productos y su capacidad. Nuestro equipo revisará su perfil y se pondrá en contacto para conversar sobre los próximos pasos.',
 
-    'contact.hero.title': '¿Cómo podemos ayudar?',
-    'contact.hero.subtitle':
-      'Háganos saber los detalles de su requerimiento y le enviaremos rápidamente una oferta para su análisis.',
+    'contact.hero.title': 'De la estrategia a la entrega.',
+    'contact.hero.subtitle': 'El socio ideal para conducir negocios internacionales con seguridad.',
     'contact.getInTouch': 'Contáctenos',
     'contact.help': 'Lo que necesite, estamos aquí para ayudar',
     'contact.email': 'Correo electrónico',

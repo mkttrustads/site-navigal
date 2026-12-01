@@ -28,6 +28,18 @@ export default function AboutPage() {
         ]}
       />
 
+      {/* Missão: faixa azul com bastante respiro, entre a capa e a história. */}
+      <Section tone="brand" className="py-24 sm:py-32 lg:py-40" aria-labelledby="mission-title">
+        <div className="mx-auto max-w-4xl text-center">
+          <Reveal as="h2" id="mission-title" className="eyebrow text-white">
+            {t('common.ourMission')}
+          </Reveal>
+          <Reveal as="p" className="mt-8 text-balance text-[clamp(1.75rem,3.4vw,3rem)] leading-tight">
+            {t('about.mission.text')}
+          </Reveal>
+        </div>
+      </Section>
+
       {/* Seção institucional única (fundo branco): origem da Navigal (texto + link "Discover Trust Group")
           → Trust Group → big numbers. O bloco Trust Group vem 48px abaixo do link. */}
       <Section className="py-16 sm:py-20">
