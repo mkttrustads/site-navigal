@@ -35,10 +35,7 @@ export default function CtaFooter() {
 }
 
 function CtaSection({ title, body }: { title: UiKey; body?: UiKey }) {
-  const {
-    t,
-    content: { quoteCta },
-  } = useI18n()
+  const { t } = useI18n()
   return (
     // Respiro depois dos botões (`pb`): 128px no celular, 160px no tablet e 192px no desktop (≥ lg).
     <section className="relative bg-white text-marinho" aria-labelledby="cta-title">
@@ -51,12 +48,22 @@ function CtaSection({ title, body }: { title: UiKey; body?: UiKey }) {
             {t(body ?? 'cta.body')}
           </Reveal>
           <Reveal className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4">
-            <Button href={quoteCta.href} arrow>
-              {quoteCta.label}
+            {/* Mesmos botões, links, ordem e dimensões da capa da Home (components/sections/HomeHero.tsx). */}
+            <Button
+              href="/suppliers"
+              data-cta="cta-supplier"
+              className="w-full border border-cobalto sm:w-auto sm:min-w-[14rem] focus-visible:outline-marinho focus-visible:outline-offset-4"
+            >
+              {t('home.hero.cta.supplier')}
             </Button>
             {/* Contorno em marinho: o `outline` padrão usa a cor do texto herdada, pensada para fundo escuro. */}
-            <Button href="/products" variant="outline" className="border-marinho/50 text-marinho hover:bg-marinho/5">
-              {t('common.viewProducts')}
+            <Button
+              href="/contact?type=quote#contact-form"
+              variant="outline"
+              data-cta="cta-import"
+              className="w-full border-marinho/50 text-marinho hover:bg-marinho/5 sm:w-auto sm:min-w-[14rem] focus-visible:outline-marinho focus-visible:outline-offset-4"
+            >
+              {t('home.hero.cta.import')}
             </Button>
           </Reveal>
         </div>
