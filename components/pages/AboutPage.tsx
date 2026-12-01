@@ -1,12 +1,12 @@
 'use client'
 
 import Image from 'next/image'
-import { MapPin } from 'lucide-react'
 import PageHero from '@/components/ui/PageHero'
 import Section, { SectionHeading } from '@/components/ui/Section'
 import Button from '@/components/ui/Button'
 import Icon from '@/components/ui/Icon'
 import { Reveal } from '@/components/ui/Reveal'
+import PresenceScene from '@/components/sections/PresenceScene'
 import { BigNumbersBlock, CertificationsSection, CommitmentSection, TrustGroupBlock } from '@/components/sections/Shared'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
@@ -125,18 +125,7 @@ export default function AboutPage() {
           title={t('about.presence.title')}
           intro={t('about.presence.intro')}
         />
-        <ul className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-8 md:grid-cols-2">
-          {offices.map((office) => (
-            <Reveal as="li" key={office.id} className="border-t-2 border-preto pt-5">
-              <p className="flex items-center gap-2 text-lg font-bold">
-                <MapPin aria-hidden="true" className="h-5 w-5 text-cobalto" />
-                {office.country}
-              </p>
-              <p className="mt-1 text-sm font-semibold text-cobalto">{office.role}</p>
-              <p className="mt-2 text-base leading-relaxed text-suave">{office.detail}</p>
-            </Reveal>
-          ))}
-        </ul>
+        <PresenceScene offices={offices} />
       </Section>
 
       <CommitmentSection />

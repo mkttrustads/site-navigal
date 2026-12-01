@@ -779,3 +779,178 @@ html[data-i18n-pending] body {
     animation: none;
   }
 }
+
+/* Presença global (components/sections/PresenceScene.tsx): ilustração em traço EAU → Brasil. Paleta da marca
+   (marinho nas linhas, cobalto nas luzes e na rota). Sem movimento (preferência reduzida): tudo aparece pronto. */
+[data-presence] {
+  --gp-ink: #071a33;
+  --gp-wall: #fff;
+  --gp-stone: #eef2f7;
+  --gp-hill: #eaf0f7;
+  --gp-win: #e3e9f1;
+  --gp-lit: #8fb0e0;
+  --gp-route: #2b5ea7;
+  --gp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-presence] :is(.gp-line, .gp-thin, .gp-wall, .gp-stone, .gp-dome, .gp-lit, .gp-win, .gp-ground) {
+  stroke: var(--gp-ink);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+[data-presence] :is(.gp-line, .gp-thin) {
+  fill: none;
+}
+[data-presence] .gp-thin,
+[data-presence] :is(.gp-win, .gp-lit) {
+  stroke-width: 1.2;
+}
+[data-presence] .gp-wall {
+  fill: var(--gp-wall);
+}
+[data-presence] .gp-stone {
+  fill: var(--gp-stone);
+}
+[data-presence] .gp-dome {
+  fill: var(--gp-ink);
+}
+[data-presence] .gp-hill {
+  fill: var(--gp-hill);
+  stroke: none;
+}
+[data-presence] .gp-win {
+  fill: var(--gp-win);
+}
+[data-presence] .gp-lit {
+  fill: var(--gp-lit);
+}
+[data-presence] .gp-cloud {
+  fill: #f2f4f7;
+  stroke: #bcc3cf;
+  stroke-width: 1.2;
+}
+[data-presence] .gp-ground {
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 1200;
+}
+[data-presence] .gp-route {
+  fill: none;
+  stroke: var(--gp-route);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 2 9;
+  opacity: 0.6;
+}
+[data-presence] .gp-walker {
+  display: none;
+  fill: var(--gp-route);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+@supports (offset-path: path('M0 0')) {
+  [data-presence] .gp-walker {
+    display: block;
+    offset-rotate: 0deg;
+  }
+}
+[data-presence] .gp-pin :is(rect, path) {
+  fill: var(--gp-ink);
+}
+[data-presence] .gp-pin text {
+  fill: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+}
+[data-presence] .gp-bob {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-presence][data-armed]:not([data-shown]) :is(.gp-rise, .gp-route, .gp-walker) {
+    opacity: 0;
+  }
+  [data-presence][data-armed] .gp-ground {
+    stroke-dashoffset: 1200;
+  }
+  [data-presence][data-shown] .gp-ground {
+    animation: gp-draw 0.9s var(--gp-ease) forwards;
+  }
+  [data-presence][data-shown] .gp-rise {
+    animation: gp-rise 0.7s var(--gp-ease) var(--d, 0ms) both;
+  }
+  [data-presence][data-shown] .gp-route {
+    animation: gp-fade-route 0.6s ease 0.9s both, gp-flow 2.4s linear 0.9s infinite;
+  }
+  [data-presence][data-shown] .gp-walker {
+    animation: gp-fade 0.4s ease 1.2s both, gp-walk 9s linear 1.2s infinite;
+  }
+  [data-presence][data-shown] .gp-walker2 {
+    animation: gp-fade 0.4s ease 1.2s both, gp-walk 9s linear -4.5s infinite;
+  }
+  [data-presence] .gp-tw {
+    animation: gp-twinkle 3.2s ease-in-out var(--tw, 0s) infinite alternate;
+  }
+  [data-presence] .gp-cloudA {
+    animation: gp-drift 18s ease-in-out infinite alternate;
+  }
+  [data-presence] .gp-cloudB {
+    animation: gp-drift 22s ease-in-out infinite alternate-reverse;
+  }
+  [data-presence] .gp-spot[data-active] .gp-bob {
+    animation: gp-bounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+  }
+}
+@keyframes gp-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes gp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes gp-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes gp-fade-route {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+@keyframes gp-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@keyframes gp-walk {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes gp-twinkle {
+  to {
+    opacity: 0.55;
+  }
+}
+@keyframes gp-drift {
+  to {
+    transform: translateX(36px);
+  }
+}
+@keyframes gp-bounce {
+  40% {
+    transform: translateY(-10px);
+  }
+}
