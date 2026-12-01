@@ -18,6 +18,8 @@ export default function HomePage({ routeMap }: { routeMap: ReactNode }) {
     <>
       <HomeHero />
 
+      <NetworkStory map={routeMap} />
+
       <Section>
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
           <div>
@@ -52,8 +54,6 @@ export default function HomePage({ routeMap }: { routeMap: ReactNode }) {
           </Reveal>
         </div>
       </Section>
-
-      <NetworkStory map={routeMap} />
 
       <WhatWeDo />
 
