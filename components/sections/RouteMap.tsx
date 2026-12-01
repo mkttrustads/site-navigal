@@ -14,14 +14,12 @@ import { GLOBE_BANDS, GLOBE_VIEWBOX } from '@/lib/globeBands'
 type Place = { name: string; lat: number; lng: number; kind: 'office' | 'origin' }
 
 // Lógica da apresentação: as origens convergem na base da Navigal (Emirados) e
-// dali sai UMA única rota para o Brasil / América Latina. Miami liga ao Brasil.
+// dali sai UMA única rota para o Brasil / América Latina.
 const HUB: Place = { name: 'Navigal', lat: 25.8, lng: 55.95, kind: 'office' }
 const DESTINATION: Place = { name: 'Brazil', lat: -23.55, lng: -46.63, kind: 'office' }
-const MIAMI: Place = { name: 'Miami', lat: 25.76, lng: -80.19, kind: 'office' }
 
 const places: Place[] = [
   HUB,
-  MIAMI,
   DESTINATION,
   { name: 'Italy', lat: 44.4, lng: 8.9, kind: 'origin' },
   { name: 'Turkey', lat: 40.0, lng: 32.9, kind: 'origin' },
@@ -63,7 +61,6 @@ function arc(from: { x: number; y: number }, to: { x: number; y: number }, bend:
 // Rótulos posicionados à mão, para não colidirem entre si nem com as rotas.
 const labelOffset: Record<string, { dx: number; dy: number; anchor: 'start' | 'end' | 'middle' }> = {
   Navigal: { dx: 0, dy: -2.6, anchor: 'middle' },
-  Miami: { dx: -1.6, dy: 0.2, anchor: 'end' },
   Brazil: { dx: 1.8, dy: 0.6, anchor: 'start' },
   Italy: { dx: 0, dy: -1.8, anchor: 'middle' },
   Turkey: { dx: 0, dy: -1.8, anchor: 'middle' },
@@ -87,7 +84,6 @@ const labelOffset: Record<string, { dx: number; dy: number; anchor: 'start' | 'e
 type Placement = 'top' | 'bottom' | 'left' | 'right'
 const storyLabels: Record<string, { label: UiKey; placement: Placement; compact?: boolean }> = {
   Navigal: { label: 'map.place.NavigalHub', placement: 'top' },
-  Miami: { label: 'map.place.Miami', placement: 'top' },
   Brazil: { label: 'map.place.BrazilLatam', placement: 'right' },
   Italy: { label: 'map.place.Italy', placement: 'left', compact: true },
   Turkey: { label: 'map.place.Turkey', placement: 'top', compact: true },
@@ -152,15 +148,6 @@ export default function RouteMap({ className, tone = 'dark' }: RouteMapProps) {
           dangerouslySetInnerHTML={{ __html: light ? baseSvgLight : baseSvg }}
         />
         <LocalizedSvg labelKey="map.aria" viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full">
-          {/* Miami → Brasil: tracejada e discreta, sem animação. */}
-          <path
-            d={`M${points.Miami.x} ${points.Miami.y} L${destination.x} ${destination.y}`}
-            fill="none"
-            stroke={light ? '#2B5EA7' : '#FFFFFF'}
-            strokeOpacity={light ? 0.7 : 0.45}
-            strokeWidth={0.3}
-            strokeDasharray="1 1.1"
-          />
           {originRoutes.map(({ from, bend }) => (
             <g key={from}>
               <path d={arc(points[from], hub, bend)} fill="none" stroke={routeBase} strokeOpacity={light ? 0.4 : 0.35} strokeWidth={0.5} />
@@ -201,7 +188,6 @@ export default function RouteMap({ className, tone = 'dark' }: RouteMapProps) {
 export function RouteMapStory({ className }: { className?: string }) {
   const hub = points[HUB.name]
   const brazil = points[DESTINATION.name]
-  const miami = points[MIAMI.name]
   const origins = ORIGIN_NAMES.map((name) => ({ point: points[name], bend: originRoutes.find((route) => route.from === name)?.bend ?? 0.1 }))
   const routeBase = '#FFFFFF' // rotas e marcadores brancos: o cobalto some sobre o fundo azul
   const dot = (x: number, y: number) => ({ cx: x, cy: y })
@@ -216,12 +202,6 @@ export function RouteMapStory({ className }: { className?: string }) {
             dangerouslySetInnerHTML={{ __html: baseSvgOnBlue }}
           />
           <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full">
-            {/* Miami → Brasil: tracejada e discreta, igual nos 4 estados. */}
-            <g data-group="miami">
-              <path d={`M${miami.x} ${miami.y} L${brazil.x} ${brazil.y}`} fill="none" stroke={routeBase} strokeOpacity={0.7} strokeWidth={0.18} strokeDasharray="1 1.1" />
-              <circle {...dot(miami.x, miami.y)} r={1.6} fill={routeBase} fillOpacity={0.2} />
-              <circle {...dot(miami.x, miami.y)} r={0.8} fill={routeBase} stroke="#2B5EA7" strokeWidth={0.25} />
-            </g>
             {/* Passo 1: origens de suprimento. */}
             <g data-group="origins">
               {origins.map(({ point }, index) => (
@@ -284,7 +264,7 @@ export function RouteMapStory({ className }: { className?: string }) {
             </span>
             {Object.values(points).map((point) => {
               const chip = storyLabels[point.name]
-              const group = point.name === HUB.name ? 'hub' : point.name === DESTINATION.name ? 'br' : point.name === MIAMI.name ? 'miami' : 'origins'
+              const group = point.name === HUB.name ? 'hub' : point.name === DESTINATION.name ? 'br' : 'origins'
               return (
                 <span
                   key={point.name}

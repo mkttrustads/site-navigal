@@ -254,11 +254,10 @@ export const es: Translation = {
       'Niños con chalecos del Instituto Trust sosteniendo balones de baloncesto, posando en una cancha deportiva con un profesor del proyecto',
 
     'map.aria':
-      'Mapa de la red de Navigal: base de Navigal en los Emiratos Árabes Unidos, oficinas en Miami y Brasil, y rutas de abastecimiento desde Italia, Turquía, Omán, China, Taiwán, Vietnam y Malasia que convergen en Navigal, con una única ruta de Navigal hacia Brasil y América Latina.',
+      'Mapa de la red de Navigal: base de Navigal en los Emiratos Árabes Unidos, una oficina en Brasil, y rutas de abastecimiento desde Italia, Turquía, Omán, China, Taiwán, Vietnam y Malasia que convergen en Navigal, con una única ruta de Navigal hacia Brasil y América Latina.',
     'map.place.Navigal': 'Navigal',
     'map.place.NavigalHub': 'Navigal · EAU',
     'map.place.BrazilLatam': 'Brasil / LATAM',
-    'map.place.Miami': 'Miami',
     'map.place.Brazil': 'Brasil',
     'map.place.Italy': 'Italia',
     'map.place.Turkey': 'Turquía',
