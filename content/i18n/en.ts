@@ -231,7 +231,7 @@ export const ui = {
   'trust.imageAlt3': 'Warehouse operator with a tablet next to a forklift and pallet racking',
   'cta.title': 'Step out of local distributors’ hands and import your own product line',
   'cta.body':
-    'Send us the technical specification, end use and annual volume. We will come back with an analysis and supply options.',
+    'Send us the technical specification, end use and annual volume.\nWe will come back with an analysis and supply options.',
   'certs.eyebrow': 'Certifications & compliance',
   'certs.title': 'Credentials that back every operation',
   'taglog.eyebrow': 'Logistics in Brazil',

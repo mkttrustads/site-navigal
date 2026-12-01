@@ -11,9 +11,8 @@ import { OPEN_PREFERENCES_EVENT } from '@/lib/consent/config'
  * azul-marinho da Navigal, com as logos negativas (Navigal e Trust Group) e a assinatura
  * "A company of Trust Group".
  *
- * O fundo é transparente de propósito: quem pinta é o contêiner de `CtaFooter` (`bg-marinho`), onde o
- * degradê do CTA termina. Por isso o rodapé é `relative` (fica acima da camada do degradê, que invade
- * os primeiros rem dele) e não tem borda superior (nenhuma linha na emenda). O anel de foco dos links é
+ * O fundo é transparente de propósito: quem pinta é o contêiner de `CtaFooter` (`bg-marinho`), sólido
+ * em azul-marinho, logo abaixo do CTA de fundo branco. Não tem borda superior (nenhuma linha na emenda). O anel de foco dos links é
  * branco: o cobalto padrão do site tem só ~2,4:1 sobre o marinho.
  *
  * Entrada: a marca e cada coluna de links surgem em sequência quando o rodapé chega à tela, e a barra de copyright

@@ -234,7 +234,7 @@ export const es: Translation = {
     'trust.imageAlt3': 'Operario de almacén con tableta junto a un montacargas y estanterías de palés',
     'cta.title': 'Salga de las manos de los distribuidores locales e importe su propia línea de productos',
     'cta.body':
-      'Envíenos la especificación técnica, el uso final y el volumen anual. Volveremos con un análisis y opciones de suministro.',
+      'Envíenos la especificación técnica, el uso final y el volumen anual.\nVolveremos con un análisis y opciones de suministro.',
     'certs.eyebrow': 'Certificaciones y cumplimiento',
     'certs.title': 'Credenciales que respaldan cada operación',
     'taglog.eyebrow': 'Logística en Brasil',

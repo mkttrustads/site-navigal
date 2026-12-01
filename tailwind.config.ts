@@ -16,7 +16,7 @@ const config: Config = {
           escuro: '#214B87', // hover de botão
           claro: '#8FB0E0', // texto de destaque sobre preto (~8:1)
         },
-        marinho: '#071A33', // azul-marinho das capas (CoverOverlay, hero): fundo do rodapé e texto sobre o degradê claro do CTA
+        marinho: '#071A33', // azul-marinho das capas (CoverOverlay, hero): fundo do rodapé e texto sobre o fundo branco do CTA
         preto: '#0D0D0D', // fundos escuros, textos, linhas-guia
         grafite: '#16181C', // segundo tom escuro, para alternar blocos
         'off-white': '#F7F9F8', // fundos de leitura alternados
