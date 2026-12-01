@@ -24,7 +24,7 @@ const STEPS_BY_TYPE: Record<FormType, readonly StepDef[]> = {
     { labelKey: 'form.stepProducts', fields: ['product', 'specification', 'capacity', 'message'] },
   ],
   quote: [
-    { labelKey: 'form.stepContact', fields: ['firstName', 'lastName', 'email', 'phone', 'preferredContact'] },
+    { labelKey: 'form.stepContact', fields: ['name', 'email', 'phone', 'preferredContact'] },
     { labelKey: 'form.stepCompany', fields: ['company', 'country', 'businessType'] },
     { labelKey: 'form.stepProduct', fields: ['product', 'specification', 'endUse', 'annualVolume', 'message'] },
   ],
@@ -39,8 +39,6 @@ const AUTOCOMPLETE: Record<string, string> = {
   phone: 'tel',
   company: 'organization',
   name: 'name',
-  firstName: 'given-name',
-  lastName: 'family-name',
   country: 'country-name',
 }
 

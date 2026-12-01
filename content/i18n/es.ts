@@ -804,8 +804,7 @@ export const es: Translation = {
   forms: {
     fields: {
       quote: {
-        firstName: { label: 'Nombre' },
-        lastName: { label: 'Apellido' },
+        name: { label: 'Nombre' },
         company: { label: 'Empresa' },
         country: { label: 'País' },
         email: { label: 'Correo electrónico corporativo' },

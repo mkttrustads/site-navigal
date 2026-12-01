@@ -1,6 +1,5 @@
 'use client'
 
-import { ArrowRight } from 'lucide-react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import MultiStepForm from '@/components/forms/MultiStepForm'
 import type { FormType } from '@/content/forms'
@@ -36,7 +35,7 @@ export default function ContactTabs() {
             aria-controls={`panel-${tab.type}`}
             onClick={() => router.replace(tab.type === 'quote' ? pathname : `${pathname}?type=${tab.type}`, { scroll: false })}
             className={cn(
-              'flex items-center justify-center gap-2 rounded-[4px] px-4 py-3 text-sm font-semibold transition-colors sm:text-base',
+              'rounded-[4px] px-4 py-3 text-sm font-semibold transition-colors sm:text-base',
               tab.type === 'quote'
                 ? active === 'quote'
                   ? 'bg-cobalto font-bold text-white shadow-md ring-2 ring-cobalto/30'
@@ -47,7 +46,6 @@ export default function ContactTabs() {
             )}
           >
             {tab.label}
-            {tab.type === 'quote' && <ArrowRight aria-hidden="true" className="h-4 w-4" />}
           </button>
         ))}
       </div>
