@@ -75,34 +75,48 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* Missão: faixa azul com bastante respiro, logo após os big numbers (e a nota de rodapé), fundida visualmente com a faixa de princípios abaixo (mesmo azul, divisória sutil). */}
-      <Section tone="brand" className="pb-12 pt-20 sm:pb-14 sm:pt-24 lg:pb-16 lg:pt-28" aria-labelledby="mission-title">
-        <div className="mx-auto max-w-4xl text-center">
-          <Reveal as="h2" id="mission-title" className="eyebrow text-white">
-            {t('common.ourMission')}
-          </Reveal>
-          <Reveal as="p" className="mt-8 text-balance text-[clamp(1.25rem,2.4vw,2.125rem)] leading-tight">
-            {t('about.mission.text')}
+      {/* Missão + princípios: uma única faixa azul. Texto e os três blocos à esquerda; a composição de tambores/IBCs
+          (PNG recortado, sem moldura) à direita, sobre o azul da seção. No tablet/mobile a imagem vem abaixo do conteúdo. */}
+      <Section
+        tone="brand"
+        className="pb-12 pt-20 sm:pb-14 sm:pt-24 lg:pb-16 lg:pt-28"
+        aria-labelledby="mission-title"
+      >
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:gap-20">
+          <div>
+            <Reveal as="h2" id="mission-title" className="eyebrow text-white">
+              {t('common.ourMission')}
+            </Reveal>
+            <Reveal as="p" className="mt-8 text-balance text-[clamp(1.25rem,2.4vw,2.125rem)] leading-tight">
+              {t('about.mission.text')}
+            </Reveal>
+
+            {/* Princípios: 3 colunas iguais de `md` para cima, com divisórias verticais sutis;
+                empilhados no mobile, com divisórias horizontais. */}
+            <div aria-hidden="true" className="my-8 border-t border-white/25 lg:my-10" />
+            <div className="grid grid-cols-1 divide-y divide-white/25 md:grid-cols-3 md:divide-x md:divide-y-0">
+              {principles.map((principle) => (
+                <Reveal key={principle.id} className="py-6 first:pt-0 last:pb-0 md:px-6 md:py-0 md:first:pl-0 md:last:pr-0">
+                  <Icon name={principle.icon} className="h-6 w-6 text-white" />
+                  <h3 className="mt-3 text-lg">{principle.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/85">{principle.description}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+
+          <Reveal className="mx-auto w-full max-w-[18rem] sm:max-w-[22rem] lg:max-w-none">
+            <Image
+              src="/images/mission-industrial-containers.png"
+              alt=""
+              width={1034}
+              height={1278}
+              sizes="(min-width: 1280px) 416px, (min-width: 1024px) 352px, (min-width: 640px) 352px, 288px"
+              className="h-auto w-full"
+            />
           </Reveal>
         </div>
       </Section>
-
-      <section className="relative isolate overflow-hidden bg-cobalto text-white">
-        {/* Princípios: 3 colunas iguais de `md` para cima, com divisórias verticais sutis;
-            empilhados no mobile, com divisórias horizontais. */}
-        <div className="relative mx-auto max-w-site px-6 pb-8 lg:pb-10">
-          <div aria-hidden="true" className="mb-8 border-t border-white/25 lg:mb-10" />
-          <div className="grid grid-cols-1 divide-y divide-white/25 md:grid-cols-3 md:divide-x md:divide-y-0">
-            {principles.map((principle) => (
-              <Reveal key={principle.id} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
-                <Icon name={principle.icon} className="h-6 w-6 text-white" />
-                <h3 className="mt-3 text-lg">{principle.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/85">{principle.description}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <Section className="py-14 sm:py-16">
         <SectionHeading
