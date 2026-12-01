@@ -128,16 +128,18 @@ const pct = (value: number, total: number) => `${(value / total) * 100}%`
 type RouteMapProps = {
   className?: string
   /** `dark`: fundo preto (Suppliers). `light`: fundo cinza-claro (Home), rotas e escritórios em azul institucional. */
-  tone?: 'dark' | 'light'
+  tone?: 'dark' | 'light' | 'brand'
 }
 
 export default function RouteMap({ className, tone = 'dark' }: RouteMapProps) {
   const hub = points[HUB.name]
   const destination = points[DESTINATION.name]
+  const brand = tone === 'brand'
   const light = tone === 'light'
   // No claro, o cobalto institucional serve de base e o cobalto-escuro do fluxo animado garante contraste.
-  const routeBase = '#2B5EA7'
-  const routeFlow = light ? '#214B87' : '#8FB0E0'
+  // No azul (mesmo tratamento do mapa da Home): rotas e marcadores brancos sobre o cobalto.
+  const routeBase = brand ? '#FFFFFF' : '#2B5EA7'
+  const routeFlow = brand ? '#FFFFFF' : light ? '#214B87' : '#8FB0E0'
   return (
     <div className={className}>
       <div className="relative">
@@ -145,18 +147,18 @@ export default function RouteMap({ className, tone = 'dark' }: RouteMapProps) {
           aria-hidden="true"
           className="[&>svg]:h-auto [&>svg]:w-full"
           // SVG gerado pela própria aplicação no build, sem entrada do usuário.
-          dangerouslySetInnerHTML={{ __html: light ? baseSvgLight : baseSvg }}
+          dangerouslySetInnerHTML={{ __html: brand ? baseSvgOnBlue : light ? baseSvgLight : baseSvg }}
         />
         <LocalizedSvg labelKey="map.aria" viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full">
           {originRoutes.map(({ from, bend }) => (
             <g key={from}>
-              <path d={arc(points[from], hub, bend)} fill="none" stroke={routeBase} strokeOpacity={light ? 0.4 : 0.35} strokeWidth={0.5} />
+              <path d={arc(points[from], hub, bend)} fill="none" stroke={routeBase} strokeOpacity={brand ? 0.45 : light ? 0.4 : 0.35} strokeWidth={0.5} />
               <path d={arc(points[from], hub, bend)} fill="none" stroke={routeFlow} strokeWidth={0.5} strokeLinecap="round" className="route-flow" />
             </g>
           ))}
           {/* Navigal → Brasil: a única rota que sai da base, em destaque. */}
           <g>
-            <path d={arc(hub, destination, 0.16)} fill="none" stroke={routeBase} strokeOpacity={light ? 0.55 : 1} strokeWidth={0.9} strokeLinecap="round" />
+            <path d={arc(hub, destination, 0.16)} fill="none" stroke={routeBase} strokeOpacity={brand ? 0.7 : light ? 0.55 : 1} strokeWidth={0.9} strokeLinecap="round" />
             <path d={arc(hub, destination, 0.16)} fill="none" stroke={routeFlow} strokeWidth={0.5} strokeLinecap="round" className="route-flow" />
           </g>
           {Object.values(points).map((point) => {
@@ -164,15 +166,26 @@ export default function RouteMap({ className, tone = 'dark' }: RouteMapProps) {
             const office = point.kind === 'office'
             return (
               <g key={point.name}>
-                {office && <circle cx={point.x} cy={point.y} r={point.name === HUB.name ? 2.4 : 1.6} fill="#2B5EA7" fillOpacity={light ? 0.2 : 0.3} />}
-                <circle cx={point.x} cy={point.y} r={point.name === HUB.name ? 1.15 : office ? 0.8 : 0.6} fill={office ? '#2B5EA7' : light ? '#4B5058' : '#FFFFFF'} stroke="#FFFFFF" strokeWidth={office ? 0.25 : 0} />
+                {office && <circle cx={point.x} cy={point.y} r={point.name === HUB.name ? 2.4 : 1.6} fill={brand ? '#FFFFFF' : '#2B5EA7'} fillOpacity={brand ? 0.22 : light ? 0.2 : 0.3} />}
+                <circle
+                  cx={point.x}
+                  cy={point.y}
+                  r={point.name === HUB.name ? 1.15 : office ? 0.8 : 0.6}
+                  fill={brand ? '#FFFFFF' : office ? '#2B5EA7' : light ? '#4B5058' : '#FFFFFF'}
+                  stroke={brand ? '#2B5EA7' : '#FFFFFF'}
+                  strokeWidth={office ? 0.25 : 0}
+                />
                 <text
                   x={point.x + offset.dx}
                   y={point.y + offset.dy}
                   textAnchor={offset.anchor}
-                  className={light ? 'fill-suave font-body' : 'fill-white/80 font-body'}
-                  // Halo off-white nos rótulos: mantém a leitura sobre os pontos do mapa.
-                  style={{ fontSize: 1.5, fontWeight: 600, ...(light && { paintOrder: 'stroke', stroke: '#F7F9F8', strokeWidth: 0.5, strokeLinejoin: 'round' }) }}
+                  className={brand ? 'fill-white font-body' : light ? 'fill-suave font-body' : 'fill-white/80 font-body'}
+                  // Halo nos rótulos (off-white no claro, cobalto no azul): mantém a leitura sobre os pontos do mapa.
+                  style={{
+                    fontSize: 1.5,
+                    fontWeight: 600,
+                    ...((light || brand) && { paintOrder: 'stroke', stroke: brand ? '#2B5EA7' : '#F7F9F8', strokeWidth: 0.5, strokeLinejoin: 'round' }),
+                  }}
                 >
                   <T k={`map.place.${point.name}` as UiKey} />
                 </text>
