@@ -5,7 +5,6 @@ import { MapPin } from 'lucide-react'
 import PageHero from '@/components/ui/PageHero'
 import Section, { SectionHeading } from '@/components/ui/Section'
 import Button from '@/components/ui/Button'
-import Icon from '@/components/ui/Icon'
 import GlobeMark from '@/components/ui/GlobeMark'
 import { Reveal } from '@/components/ui/Reveal'
 import { BigNumbersBlock, CertificationsSection, CommitmentSection, TrustGroupBlock } from '@/components/sections/Shared'
@@ -14,7 +13,7 @@ import { useI18n } from '@/lib/i18n/I18nProvider'
 export default function AboutPage() {
   const {
     t,
-    content: { navLabel, offices, principles, story },
+    content: { navLabel, offices, story },
   } = useI18n()
 
   return (
@@ -96,25 +95,6 @@ export default function AboutPage() {
             {t('about.mission.text')}
           </Reveal>
         </div>
-      </Section>
-
-      {/* Princípios: seção independente, três cards brancos (3 colunas no desktop, 2 no tablet, 1 no mobile). */}
-      <Section tone="muted" className="py-14 sm:py-20">
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {principles.map((principle) => (
-            <Reveal
-              as="li"
-              key={principle.id}
-              className="flex flex-col rounded-2xl border border-linha bg-white p-8 shadow-[0_1px_2px_rgba(13,13,13,0.04),0_8px_24px_-12px_rgba(13,13,13,0.08)] md:last:odd:col-span-2 lg:last:odd:col-span-1"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-cobalto/10 text-cobalto">
-                <Icon name={principle.icon} className="h-6 w-6" />
-              </span>
-              <h3 className="mt-6 text-xl">{principle.title}</h3>
-              <p className="mt-3 text-base leading-relaxed text-suave">{principle.description}</p>
-            </Reveal>
-          ))}
-        </ul>
       </Section>
 
       <Section className="py-14 sm:py-16">
