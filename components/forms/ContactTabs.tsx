@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import ContactForm from '@/components/forms/ContactForm'
+import SupplierMultiStepForm from '@/components/forms/SupplierMultiStepForm'
 import type { FormType } from '@/content/forms'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 import { cn } from '@/lib/utils'
@@ -45,7 +46,7 @@ export default function ContactTabs() {
       </div>
       <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`} className="mt-8">
         <p className="mb-8 text-lg leading-relaxed text-suave">{current.intro}</p>
-        <ContactForm key={active} type={active} />
+        {active === 'supplier' ? <SupplierMultiStepForm key={active} /> : <ContactForm key={active} type={active} />}
       </div>
     </div>
   )
