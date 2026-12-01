@@ -109,13 +109,49 @@ function Palm({ x, h = 58, lean = 1 }: { x: number; h?: number; lean?: number })
   )
 }
 
+/** São Paulo: Copan (fachada ondulada), Altino Arantes, Edifício Itália e a Ponte Estaiada Octavio Frias de Oliveira. */
+function SaoPaulo() {
+  const cables = [1244, 1256, 1268, 1280, 1292]
+  return (
+    <>
+      {/* Copan */}
+      <rect className="gp-wall" x="1096" y="190" width="38" height="72" />
+      {[204, 218, 232, 246].map((y) => (
+        <path key={y} className="gp-thin" d={`M1096 ${y}q9.5 -7 19 0t19 0`} />
+      ))}
+      {/* Altino Arantes (Banespa): corpo, coroa escalonada e antena */}
+      <rect className="gp-wall" x="1142" y="152" width="32" height="110" />
+      <rect className="gp-wall" x="1148" y="130" width="20" height="22" />
+      <rect className="gp-wall" x="1153" y="114" width="10" height="16" />
+      <path className="gp-line" d="M1158 114V96" />
+      <Windows x={1142} y={152} w={32} h={110} cols={3} rows={10} seed={10} />
+      {/* Edifício Itália: torre alta com o disco do restaurante no topo */}
+      <rect className="gp-wall" x="1182" y="124" width="36" height="138" />
+      <rect className="gp-stone" x="1177" y="116" width="46" height="9" rx="2" />
+      <Windows x={1182} y={124} w={36} h={138} cols={3} rows={12} seed={11} />
+      {/* Ponte Estaiada: pilares, tabuleiro, mastro em X e estais */}
+      <rect className="gp-wall" x="1230" y="226" width="6" height="36" />
+      <rect className="gp-wall" x="1366" y="226" width="6" height="36" />
+      <path className="gp-wall" d="M1236 218Q1301 206 1366 218V226H1236Z" />
+      {cables.map((x, i) => (
+        <g key={x}>
+          <path className="gp-thin" d={`M1301 ${94 + i * 4}L${x} ${216 - i * 1}`} />
+          <path className="gp-thin" d={`M1301 ${94 + i * 4}L${2602 - x} ${216 - i * 1}`} />
+        </g>
+      ))}
+      <path className="gp-wall" d="M1280 70L1296 70L1322 222L1306 222Z" />
+      <path className="gp-wall" d="M1322 70L1306 70L1280 222L1296 222Z" />
+    </>
+  )
+}
+
 /** Brasil (Rio): Pão de Açúcar + Morro da Urca com bondinho, Arcos da Lapa, Corcovado com o Cristo Redentor, prédios, palmeiras e sol. */
 function Brazil() {
   const arches = Array.from({ length: 7 }, (_, i) => 884 + i * 20)
   return (
     <>
       {/* sol */}
-      <circle className="gp-lit" cx="1128" cy="62" r="15" />
+      <circle className="gp-lit" cx="1068" cy="58" r="13" />
       {/* Corcovado, com manchas de mata */}
       <path className="gp-hill" d="M846 262C876 208 926 160 982 146C1040 160 1092 208 1124 262Z" />
       <path className="gp-thin" d="M900 196Q912 188 924 196M1010 178Q1022 170 1034 178M1052 206Q1064 198 1076 206M940 222Q952 214 964 222" />
@@ -152,13 +188,8 @@ function Brazil() {
       {/* prédios */}
       <rect className="gp-wall" x="702" y="214" width="34" height="48" />
       <Windows x={702} y={214} w={34} h={48} cols={3} rows={4} seed={5} />
-      <rect className="gp-wall" x="1056" y="196" width="34" height="66" />
-      <Windows x={1056} y={196} w={34} h={66} cols={3} rows={5} seed={7} />
-      <rect className="gp-wall" x="1096" y="168" width="42" height="94" />
-      <Windows x={1096} y={168} w={42} h={94} cols={3} rows={8} seed={8} />
-      <rect className="gp-wall" x="1144" y="206" width="30" height="56" />
-      <Windows x={1144} y={206} w={30} h={56} cols={2} rows={4} seed={9} />
       <Palm x={868} h={56} lean={-1} />
+      <SaoPaulo />
     </>
   )
 }
@@ -203,10 +234,10 @@ export default function PresenceScene({ offices }: { offices: Office[] }) {
   return (
     <div data-presence="" data-armed={armed || undefined} data-shown={shown || undefined} className="mt-10">
       <div ref={ref} className="mx-auto w-full max-w-5xl">
-        <svg viewBox="0 0 1200 290" aria-hidden="true" focusable="false" className="block h-auto w-full overflow-visible">
+        <svg viewBox="0 0 1380 290" aria-hidden="true" focusable="false" className="block h-auto w-full overflow-visible">
           {/* nuvens à deriva */}
           <path className="gp-cloud gp-cloudA" d="M560 60a14 14 0 0 1 26-6a11 11 0 0 1 19 8h-45z" />
-          <path className="gp-cloud gp-cloudB" d="M1010 52a16 16 0 0 1 30-7a12 12 0 0 1 21 9h-51z" />
+          <path className="gp-cloud gp-cloudB" d="M1236 30a16 16 0 0 1 30-7a12 12 0 0 1 21 9h-51z" />
 
           {list.map((o) => {
             const { Draw, pinX, i } = SCENES[o.id]
@@ -235,7 +266,7 @@ export default function PresenceScene({ offices }: { offices: Office[] }) {
             )
           })}
 
-          <path className="gp-ground" d={`M0 ${GROUND}H1200`} />
+          <path className="gp-ground" d={`M0 ${GROUND}H1380`} />
           <path className="gp-route" d={ROUTE} />
           <circle className="gp-walker" r="4.5" style={{ offsetPath: `path("${ROUTE}")` }} />
           <circle className="gp-walker gp-walker2" r="4.5" style={{ offsetPath: `path("${ROUTE}")` }} />

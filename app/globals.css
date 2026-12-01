@@ -832,7 +832,7 @@ html[data-i18n-pending] body {
 [data-presence] .gp-ground {
   fill: none;
   stroke-width: 2;
-  stroke-dasharray: 1200;
+  stroke-dasharray: 1400;
 }
 [data-presence] .gp-route {
   fill: none;
@@ -872,7 +872,7 @@ html[data-i18n-pending] body {
     opacity: 0;
   }
   [data-presence][data-armed] .gp-ground {
-    stroke-dashoffset: 1200;
+    stroke-dashoffset: 1400;
   }
   [data-presence][data-shown] .gp-ground {
     animation: gp-draw 0.9s var(--gp-ease) forwards;
