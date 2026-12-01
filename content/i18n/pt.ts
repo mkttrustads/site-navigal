@@ -588,7 +588,7 @@ export const pt: Translation = {
       },
       suppliers: {
         eyebrow: 'Para fornecedores internacionais',
-        title: 'Entre no Brasil e na América Latina com um parceiro que conhece o mercado',
+        title: 'Um parceiro que conhece o mercado',
         items: {
           'market-entry': 'Entrada no mercado respaldada por expertise técnica, regulatória e logística',
           'licensed-logistics': 'Estrutura logística licenciada no Brasil para produtos controlados',
