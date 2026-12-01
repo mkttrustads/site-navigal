@@ -52,12 +52,14 @@ export const offices: Office[] = [
     country: 'United Arab Emirates',
     role: 'Headquarters',
     detail: 'RAKEZ Amenity Center, Al Hamra Industrial Zone FZ, Ras Al Khaimah',
-    imageAlt: 'Ras Al Khaimah, United Arab Emirates, headquarters of Navigal',
+    imageAlt: 'Skyline of the United Arab Emirates at dusk, home of Navigal’s headquarters',
+    image: '/images/offices/uae.webp',
   },
   {
     id: 'brazil',
     country: 'Brazil', role: 'Commercial & operations team',
     detail: 'Close to industrial buyers across Latin America',
-    imageAlt: 'Itajaí port and commercial area, Santa Catarina, Brazil',
+    imageAlt: 'Container port at dusk, representing Navigal’s operations in Brazil',
+    image: '/images/offices/brazil.webp',
   },
 ]
