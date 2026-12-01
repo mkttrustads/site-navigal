@@ -142,7 +142,7 @@ export const audiences: { [K in AudienceKey]: Audience<K> } = {
   },
   suppliers: {
     eyebrow: 'For international suppliers',
-    title: 'Enter Brazil and Latin America with a partner that knows the market',
+    title: 'A partner that knows the market',
     items: [
       { id: 'market-entry', text: 'Market entry backed by technical, regulatory and logistics expertise' },
       { id: 'licensed-logistics', text: 'Licensed logistics structure in Brazil for regulated products' },
