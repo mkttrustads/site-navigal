@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import HomeHero from '@/components/sections/HomeHero'
-import { IndustriesMarquee } from '@/components/sections/IndustriesMarquee'
+import HomeCta from '@/components/sections/HomeCta'
 import NetworkStory from '@/components/sections/NetworkStory'
 import WhatWeDo from '@/components/sections/WhatWeDo'
 import Section, { SectionHeading } from '@/components/ui/Section'
@@ -57,10 +57,7 @@ export default function HomePage({ routeMap }: { routeMap: ReactNode }) {
 
       <WhatWeDo />
 
-      {/* Setores: faixa contínua logo abaixo de "O que fazemos", de ponta a ponta (sem o container central). */}
-      <Section tone="muted" className="py-8 sm:py-10" containerClassName="!max-w-none !px-0">
-        <IndustriesMarquee />
-      </Section>
+      <HomeCta />
     </>
   )
 }

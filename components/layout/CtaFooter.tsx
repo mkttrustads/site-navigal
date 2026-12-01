@@ -13,12 +13,12 @@ import type { UiKey } from '@/lib/i18n/translate'
  * O contêiner (`bg-marinho`) envolve as duas partes e a transição de cores é uma camada só (`.cta-sky`, em
  * app/globals.css): começa em branco puro atrás do CTA e chega ao azul-marinho do rodapé, sem divisão no meio.
  * Páginas sem CTA (Solutions, Products, Suppliers, Contact, 404) recebem só o rodapé, em azul-marinho sólido.
+ * A Home também: o CTA dela tem fundo branco e o carrossel de setores (components/sections/HomeCta.tsx).
  *
  * Para dar CTA a uma página nova, ou trocar o texto de uma existente, edite `CTA_BY_ROUTE`:
  * `title` e `body` são chaves de `content/i18n/*` (EN, PT-BR e ES). Sem `body`, usa o texto padrão (`cta.body`).
  */
 const CTA_BY_ROUTE: Record<string, { title: UiKey; body?: UiKey }> = {
-  '/': { title: 'home.cta.title', body: 'home.cta.body' },
   '/about': { title: 'about.cta.title' },
 }
 
