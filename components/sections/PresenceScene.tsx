@@ -92,36 +92,73 @@ function Uae() {
   )
 }
 
-/** Brasil: Pão de Açúcar, Corcovado com o Cristo Redentor no topo, prédios e palmeira. */
-function Brazil() {
+/** Palmeira: tronco curvo e folhas, a partir do pé (x, chão). */
+function Palm({ x, h = 58, lean = 1 }: { x: number; h?: number; lean?: number }) {
+  const tx = x + 8 * lean
+  const ty = GROUND - h
   return (
     <>
-      {/* Pão de Açúcar com o bondinho */}
-      <path className="gp-hill" d="M690 262C692 206 722 168 764 166C806 168 836 212 846 262Z" />
-      <path className="gp-thin" d="M764 166L930 142" strokeDasharray="2 4" />
-      <rect className="gp-wall" x="842" y="166" width="14" height="9" rx="2" />
-      <path className="gp-thin" d="M849 166V160" />
-      {/* Corcovado */}
-      <path className="gp-hill" d="M810 262C838 204 888 154 942 144C1000 154 1056 204 1090 262Z" />
-      {/* Cristo Redentor */}
-      <g transform="translate(942 144) scale(1.5) translate(-942 -144)">
-        <rect className="gp-stone" x="933" y="128" width="18" height="16" />
-        <path className="gp-wall" d="M938 128V100H946V128Z" />
-        <path className="gp-line" d="M916 106H968" />
-        <circle className="gp-wall" cx="942" cy="95" r="4.5" />
+      <path className="gp-line" d={`M${x} ${GROUND}Q${x - 4 * lean} ${GROUND - h / 2} ${tx} ${ty}`} />
+      <path
+        className="gp-line"
+        d={`M${tx} ${ty}Q${tx - 18} ${ty - 8} ${tx - 30} ${ty + 2}M${tx} ${ty}Q${tx - 10} ${ty - 16} ${tx - 26} ${ty - 18}M${tx} ${ty}Q${tx + 12} ${ty - 16} ${tx + 28} ${ty - 14}M${tx} ${ty}Q${tx + 18} ${ty - 8} ${tx + 30} ${ty + 4}M${tx} ${ty}Q${tx} ${ty - 14} ${tx + 2} ${ty - 24}`}
+      />
+      <circle className="gp-dome" cx={tx - 2} cy={ty + 3} r="2" />
+      <circle className="gp-dome" cx={tx + 3} cy={ty + 3} r="2" />
+    </>
+  )
+}
+
+/** Brasil (Rio): Pão de Açúcar + Morro da Urca com bondinho, Arcos da Lapa, Corcovado com o Cristo Redentor, prédios, palmeiras e sol. */
+function Brazil() {
+  const arches = Array.from({ length: 7 }, (_, i) => 884 + i * 20)
+  return (
+    <>
+      {/* sol */}
+      <circle className="gp-lit" cx="1128" cy="62" r="15" />
+      {/* Corcovado, com manchas de mata */}
+      <path className="gp-hill" d="M846 262C876 208 926 160 982 146C1040 160 1092 208 1124 262Z" />
+      <path className="gp-thin" d="M900 196Q912 188 924 196M1010 178Q1022 170 1034 178M1052 206Q1064 198 1076 206M940 222Q952 214 964 222" />
+      {/* Cristo Redentor (escala 1,35 a partir do pedestal) */}
+      <g transform="translate(982 146) scale(1.35) translate(-982 -146)">
+        <rect className="gp-stone" x="972" y="138" width="20" height="8" />
+        <rect className="gp-stone" x="976" y="130" width="12" height="8" />
+        <path className="gp-wall" d="M974 130L977 104H987L990 130Z" />
+        <rect className="gp-wall" x="954" y="102" width="56" height="5" rx="2.5" />
+        <path className="gp-thin" d="M982 108V128" />
+        <circle className="gp-wall" cx="982" cy="97" r="4.5" />
       </g>
+      {/* Pão de Açúcar e Morro da Urca */}
+      <path className="gp-hill" d="M690 262C692 212 714 174 744 168C778 164 800 206 806 262Z" />
+      <path className="gp-hill" d="M786 262C788 236 806 216 828 216C850 218 864 240 868 262Z" />
+      <path className="gp-thin" d="M700 214Q712 198 726 196M752 182Q766 176 778 188" />
+      {/* bondinho: cabo, torre e cabine */}
+      <path className="gp-thin" d="M748 168L830 216" />
+      <path className="gp-line" d="M830 216V204M826 204H834" />
+      <g className="gp-cable">
+        <path className="gp-thin" d="M786 192V198" />
+        <rect className="gp-wall" x="779" y="198" width="14" height="9" rx="2" />
+        <rect className="gp-lit" x="782" y="200" width="8" height="4" rx="1" />
+      </g>
+      {/* Arcos da Lapa */}
+      <rect className="gp-wall" x="880" y="226" width="144" height="36" />
+      <rect className="gp-stone" x="876" y="220" width="152" height="8" />
+      {arches.map((x) => (
+        <path key={x} className="gp-line" d={`M${x} 262V248A10 10 0 0 1 ${x + 20} 248V262`} />
+      ))}
+      {arches.slice(0, 6).map((x) => (
+        <path key={`u${x}`} className="gp-thin" d={`M${x + 12} 240V234A4 4 0 0 1 ${x + 20} 234V240`} />
+      ))}
       {/* prédios */}
-      <rect className="gp-wall" x="704" y="204" width="34" height="58" />
-      <Windows x={704} y={204} w={34} h={58} cols={3} rows={5} seed={5} />
-      <rect className="gp-wall" x="744" y="182" width="38" height="80" />
-      <Windows x={744} y={182} w={38} h={80} cols={3} rows={7} seed={6} />
-      <rect className="gp-wall" x="1036" y="200" width="36" height="62" />
-      <Windows x={1036} y={200} w={36} h={62} cols={3} rows={5} seed={7} />
-      <rect className="gp-wall" x="1078" y="170" width="40" height="92" />
-      <Windows x={1078} y={170} w={40} h={92} cols={3} rows={8} seed={8} />
-      {/* palmeira */}
-      <path className="gp-line" d="M1148 262Q1144 232 1154 206" />
-      <path className="gp-line" d="M1154 206Q1136 198 1124 208M1154 206Q1144 190 1128 188M1154 206Q1166 190 1182 192M1154 206Q1172 200 1184 212M1154 206Q1154 192 1156 182" />
+      <rect className="gp-wall" x="702" y="214" width="34" height="48" />
+      <Windows x={702} y={214} w={34} h={48} cols={3} rows={4} seed={5} />
+      <rect className="gp-wall" x="1056" y="196" width="34" height="66" />
+      <Windows x={1056} y={196} w={34} h={66} cols={3} rows={5} seed={7} />
+      <rect className="gp-wall" x="1096" y="168" width="42" height="94" />
+      <Windows x={1096} y={168} w={42} h={94} cols={3} rows={8} seed={8} />
+      <rect className="gp-wall" x="1144" y="206" width="30" height="56" />
+      <Windows x={1144} y={206} w={30} h={56} cols={2} rows={4} seed={9} />
+      <Palm x={868} h={56} lean={-1} />
     </>
   )
 }

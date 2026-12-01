@@ -954,3 +954,18 @@ html[data-i18n-pending] body {
     transform: translateY(-10px);
   }
 }
+
+/* Presença global: o bondinho vai e volta no cabo (só com movimento permitido). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-presence][data-shown] .gp-cable {
+    animation: gp-cable 7s ease-in-out infinite alternate;
+  }
+}
+@keyframes gp-cable {
+  from {
+    transform: translate(-30px, -17px);
+  }
+  to {
+    transform: translate(38px, 21px);
+  }
+}
