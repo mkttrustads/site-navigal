@@ -394,7 +394,6 @@ export const es: Translation = {
         role: 'Sede',
         detail: 'RAKEZ Amenity Center, Al Hamra Industrial Zone FZ, Ras Al Khaimah',
       },
-      'usa': { country: 'Estados Unidos', role: 'Oficina en Miami', detail: 'Relaciones con proveedores y mercado en las Américas' },
       'brazil': { country: 'Brasil', role: 'Equipo comercial y de operaciones', detail: 'Cerca de los compradores industriales de toda América Latina' },
     },
   },

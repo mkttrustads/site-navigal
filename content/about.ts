@@ -72,7 +72,7 @@ export const principles: Principle[] = [
 // Persona cita Dubai e Panamá. O card do Panamá ("Incorporated in 2008") saiu
 // com a nova história (Navigal lançada em 2024); decisão sobre o Panamá pendente.
 // Confirmar a lista final com o Marketing.
-export type OfficeId = 'uae' | 'usa' | 'brazil'
+export type OfficeId = 'uae' | 'brazil'
 export type Office = { id: OfficeId; country: string; role: string; detail: string }
 export const offices: Office[] = [
   {
@@ -81,6 +81,5 @@ export const offices: Office[] = [
     role: 'Headquarters',
     detail: 'RAKEZ Amenity Center, Al Hamra Industrial Zone FZ, Ras Al Khaimah',
   },
-  { id: 'usa', country: 'United States', role: 'Miami office', detail: 'Supplier and market relations in the Americas' },
   { id: 'brazil', country: 'Brazil', role: 'Commercial & operations team', detail: 'Close to industrial buyers across Latin America' },
 ]
