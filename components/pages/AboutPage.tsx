@@ -123,12 +123,11 @@ export default function AboutPage() {
                 )}
               </div>
               <p className="mt-5 flex items-center gap-2 text-lg font-bold">
-                <MapPin aria-hidden="true" className="h-5 w-5 text-cobalto" />
-                {office.country}
                 <Flag
                   country={office.id === 'uae' ? 'UAE' : 'Brazil'}
                   className="h-5 w-5 shrink-0 rounded-full ring-1 ring-black/10"
                 />
+                {office.country}
               </p>
               <p className="mt-1 text-sm font-semibold text-cobalto">{office.role}</p>
               <p className="mt-2 text-base leading-relaxed text-suave">{office.detail}</p>
