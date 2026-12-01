@@ -359,6 +359,7 @@ export const pt: Translation = {
       paragraphs: [
         'Nosso fundador dirigia uma fábrica de detergente no Brasil antes de fundar o Trust Group, em 2005, para importar os insumos químicos de que precisava.',
       ],
+      imageAlt: 'Equipe do Trust Group na fábrica, em 2005',
       closing: 'Começamos pelo lado do comprador, por isso sabemos o que a indústria brasileira precisa.',
     },
     principles: {
