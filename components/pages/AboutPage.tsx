@@ -125,7 +125,7 @@ export default function AboutPage() {
           title={t('about.presence.title')}
           intro={t('about.presence.intro')}
         />
-        <ul className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <ul className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-8 md:grid-cols-2">
           {offices.map((office) => (
             <Reveal as="li" key={office.id} className="border-t-2 border-preto pt-5">
               <p className="flex items-center gap-2 text-lg font-bold">
