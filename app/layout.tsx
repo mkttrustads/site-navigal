@@ -5,6 +5,7 @@ import CtaFooter from '@/components/layout/CtaFooter'
 import BackToTop from '@/components/layout/BackToTop'
 import ContactFab from '@/components/layout/ContactFab'
 import DocumentMeta from '@/components/layout/DocumentMeta'
+import CookieConsent from '@/components/consent/CookieConsent'
 import { pageMeta } from '@/content/i18n/en'
 import { SITE_URL, company } from '@/content/site'
 import { I18nProvider } from '@/lib/i18n/I18nProvider'
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CtaFooter />
           <BackToTop />
           <ContactFab />
+          <CookieConsent />
         </I18nProvider>
       </body>
     </html>

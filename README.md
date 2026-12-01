@@ -131,3 +131,11 @@ o envio falha com mensagem e o link de e-mail como alternativa.
 - **Fotos:** vindas das apresentações e do site Trust Group. Faltam imagens próprias para alguns setores
   (automotivo, tratamento de água, cosméticos).
 - **Política de privacidade e LinkedIn:** não encontrados nos materiais; rodapé ainda sem esses links.
+
+## Cookies e Google Analytics
+
+Banner de consentimento + central de preferências (`components/consent/CookieConsent.tsx`, montado em `app/layout.tsx`) e link **Preferências de cookies** no rodapé (reabre a central; permite revogar). Lógica em `lib/consent/` (`config.ts`, `store.ts`, `analytics.ts`); textos em `content/i18n/*` (chaves `cookies.*`, EN/PT/ES).
+
+- **Ativar o GA4:** defina `NEXT_PUBLIC_GA_MEASUREMENT_ID` (formato `G-XXXXXXXXXX`) na Vercel e faça novo deploy. Sem a variável, o banner funciona e nada do Google é carregado (a opção de análise aparece como inativa).
+- **Regras implementadas (alinhadas à Política de Privacidade, seção 3):** nenhum script/cookie do Google antes do "aceitar"; Consent Mode v2 com `ad_storage`, `ad_user_data` e `ad_personalization` sempre negados; Google Signals e personalização de anúncios desligados; "Aceitar" e "Rejeitar" com o mesmo peso visual; revogar desliga o GA e apaga os cookies `_ga*`; a decisão vale 12 meses e é salva em `localStorage` (`navigal-cookie-consent`). Page views são enviados a cada troca de rota (o site é SPA).
+- **Se mudar categorias/finalidades** (ex.: adicionar outra ferramenta), atualize a tabela em `CookieConsent.tsx`, a Política de Privacidade (PDFs) e suba `CONSENT_VERSION` em `lib/consent/config.ts` para pedir o consentimento de novo.
