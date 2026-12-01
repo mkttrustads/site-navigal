@@ -234,6 +234,14 @@ export const pt: Translation = {
     'cta.title': 'Saia das mãos dos distribuidores locais e importe a sua própria linha de produtos',
     'cta.body':
       'Envie a especificação técnica, o uso final e o volume anual.\nRetornaremos com uma análise e opções de suprimento.',
+    'market.title': 'A oportunidade no Brasil',
+    'market.subtitle': 'Um mercado grande, diverso e em crescimento para insumos industriais',
+    'market.highlight': 'O Brasil não é só um destino. É uma oportunidade de crescimento de longo prazo',
+    'market.segments.label': 'Segmentos em que já vendemos',
+    'market.sources': 'Fontes: (1) FMI, 2026; (2) IBGE, 2026; (3) VCI / Chemdata International, 2024; (4) Alfândega brasileira, 2025.',
+    'market.carousel.label': 'Indicadores do mercado brasileiro',
+    'market.carousel.prev': 'Indicadores anteriores',
+    'market.carousel.next': 'Próximos indicadores',
     'certs.eyebrow': 'Certificações e compliance',
     'certs.title': 'Credenciais que sustentam cada operação',
     'taglog.eyebrow': 'Logística no Brasil',
@@ -451,6 +459,45 @@ export const pt: Translation = {
       'gptw': { alt: 'Selo Great Place to Work – empresa certificada no Brasil, de outubro de 2025 a outubro de 2026' },
       'lgpd': { alt: 'Selo LGPD – Lei Geral de Proteção de Dados Pessoais' },
       'empresa-limpa': { alt: 'Selo Empresa Limpa' },
+    },
+  },
+
+  market: {
+    cards: {
+      'economy': {
+        figure: '10ª',
+        label: 'maior economia do mundo',
+        imageAlt: 'Torre comercial de vidro na Avenida Paulista, em São Paulo, com trânsito e ciclistas em primeiro plano',
+      },
+      'population': {
+        figure: '214\u00a0mi+',
+        label: 'habitantes e um polo do Mercosul',
+        imageAlt: 'Bandeira do Mercosul com as estrelas do Cruzeiro do Sul e um arco verde',
+      },
+      'chemical-industry': {
+        figure: '8ª',
+        label: 'maior indústria química do mundo',
+        imageAlt: 'Planta química com uma esteira despejando um monte de grânulos amarelos',
+      },
+      'chemical-imports': {
+        figure: 'US$ 70\u00a0bi+',
+        label: 'em importações de produtos químicos em 2025',
+        imageAlt: 'Empilhadeira movimentando tambores azuis de produtos químicos em um pátio de armazém',
+      },
+      'import-growth': {
+        figure: '+15%',
+        label: 'de crescimento nas importações de produtos químicos em 3 anos (FOB, US$)',
+        imageAlt: 'Empilhadeira de contêineres (reach stacker) erguendo um contêiner em um terminal portuário',
+      },
+    },
+    segments: {
+      'agribusiness': 'Agronegócio',
+      'food-pharma': 'Alimentos e farma',
+      'water-treatment': 'Tratamento de água',
+      'cosmetics': 'Cosméticos',
+      'resins-plasticizers': 'Resinas e plastificantes',
+      'case-construction': 'CASE e Construção',
+      'automotive': 'Automotivo',
     },
   },
 

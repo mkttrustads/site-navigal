@@ -7,7 +7,8 @@ import Section, { SectionHeading } from '@/components/ui/Section'
 import Icon from '@/components/ui/Icon'
 import { Reveal } from '@/components/ui/Reveal'
 import ContactForm from '@/components/forms/ContactForm'
-import { CertificationsSection, TaglogSection } from '@/components/sections/Shared'
+import MarketOpportunity from '@/components/sections/MarketOpportunity'
+import { TaglogSection } from '@/components/sections/Shared'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
 /** `routeMap` vem da página (Server Component) para a biblioteca do mapa ficar fora do bundle do cliente. */
@@ -77,7 +78,7 @@ export default function SuppliersPage({ routeMap }: { routeMap: ReactNode }) {
 
       <TaglogSection />
 
-      <CertificationsSection />
+      <MarketOpportunity />
 
       <Section id="register">
         <div className="grid gap-14 lg:grid-cols-[0.8fr_1.4fr]">

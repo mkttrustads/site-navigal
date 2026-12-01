@@ -192,7 +192,7 @@ export function TrustGroupBlock({ className }: { className?: string }) {
   )
 }
 
-/** Bloco "Certifications & compliance" (About e /suppliers). */
+/** Bloco "Certifications & compliance" (About). */
 export function CertificationsSection() {
   const {
     t,

@@ -43,6 +43,7 @@ const en = {
   industries: load('content/industries.ts'),
   products: load('content/products.ts'),
   forms: load('content/forms.ts'),
+  market: load('content/market.ts'),
 }
 const { localizeContent, localizeTranslation } = load('lib/i18n/localize.ts')
 const translations = { pt: load('content/i18n/pt.ts').pt, es: load('content/i18n/es.ts').es }
@@ -121,6 +122,8 @@ const idLists = (tr) => [
   ['credibility.taglog.hubs', en.credibility.taglog.hubs, tr.credibility.taglog.hubs, ['site', 'area', 'pallets', 'access']],
   ['credibility.commitment', en.credibility.commitment, tr.credibility.commitment, ['title']],
   ['credibility.seals', en.credibility.commitmentSeals, tr.credibility.seals, ['alt']],
+  ['market.cards', en.market.marketCards, tr.market.cards, ['figure', 'label', 'imageAlt']],
+  ['market.segments', en.market.marketSegments, tr.market.segments, null],
   ['solutions.solutions', en.solutions.solutions, tr.solutions.solutions, ['title', 'description']],
   ['solutions.accessoryServices', en.solutions.accessoryServices, tr.solutions.accessoryServices, null],
   ['solutions.processSteps', en.solutions.processSteps, tr.solutions.processSteps, ['title', 'description']],
