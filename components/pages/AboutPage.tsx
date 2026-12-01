@@ -92,7 +92,7 @@ export default function AboutPage() {
           <Reveal as="h2" id="mission-title" className="eyebrow text-white">
             {t('common.ourMission')}
           </Reveal>
-          <Reveal as="p" className="mt-8 text-balance text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.15]">
+          <Reveal as="p" className="mt-8 text-balance text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.2]">
             {t('about.mission.text')}
           </Reveal>
         </div>
