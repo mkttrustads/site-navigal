@@ -20,7 +20,8 @@ export default function SuppliersPage({ routeMap }: { routeMap: ReactNode }) {
   return (
     <>
       <PageHero
-        image="/images/handshake-sky.jpg"
+        image="/images/bigbag-rail-terminal.webp"
+        imageClassName="object-cover object-[50%_58%]"
         title={t('suppliers.hero.title')}
         subtitle={t('suppliers.hero.subtitle')}
         breadcrumb={[
