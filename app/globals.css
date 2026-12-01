@@ -808,6 +808,30 @@ html[data-i18n-pending] body {
 [data-presence] .gp-wall {
   fill: var(--gp-wall);
 }
+[data-presence] .gp-mount {
+  fill: #dde6f1;
+  stroke: none;
+}
+[data-presence] .gp-box {
+  fill: var(--gp-wall);
+  stroke: var(--gp-ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+[data-presence] .gp-box-b {
+  fill: var(--gp-lit);
+}
+[data-presence] .gp-box-c {
+  fill: var(--gp-win);
+}
+[data-presence] .gp-box-d {
+  fill: var(--gp-route);
+}
+[data-presence] .gp-hull-line {
+  stroke: #fff;
+  stroke-width: 1.2;
+  fill: none;
+}
 [data-presence] .gp-stone {
   fill: var(--gp-stone);
 }
@@ -955,17 +979,25 @@ html[data-i18n-pending] body {
   }
 }
 
-/* Presença global: o bondinho vai e volta no cabo (só com movimento permitido). */
+/* Presença global: o carro do guindaste leva o contêiner de um lado a outro da lança e o navio balança de leve. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-presence][data-shown] .gp-cable {
-    animation: gp-cable 7s ease-in-out infinite alternate;
+  [data-presence][data-shown] .gp-hoist {
+    animation: gp-trolley 6s ease-in-out infinite alternate;
+  }
+  [data-presence][data-shown] .gp-ship {
+    animation: gp-sway 4.5s ease-in-out infinite alternate;
   }
 }
-@keyframes gp-cable {
+@keyframes gp-trolley {
   from {
-    transform: translate(-30px, -17px);
+    transform: translateX(-32px);
   }
   to {
-    transform: translate(38px, 21px);
+    transform: translateX(40px);
+  }
+}
+@keyframes gp-sway {
+  to {
+    transform: translateY(2px);
   }
 }

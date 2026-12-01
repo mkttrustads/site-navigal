@@ -50,146 +50,157 @@ function Windows({ x, y, w, h, cols, rows, seed = 0 }: { x: number; y: number; w
   )
 }
 
-/** Emirados: torre-agulha (estilo Burj), dois edifícios, mesquita com cúpula e minaretes, tamareira, duna. */
+// ---- Peças reutilizáveis (todas em coordenadas da cena; o chão é GROUND).
+
+/** Torre corporativa: fachada de vidro (faixas + janelas) e coroa. */
+function Tower({ x, w, h, seed = 0 }: { x: number; w: number; h: number; seed?: number }) {
+  const y = GROUND - h
+  const bands = Array.from({ length: Math.floor(h / 30) }, (_, i) => y + 30 * (i + 1))
+  return (
+    <>
+      <rect className="gp-wall" x={x} y={y} width={w} height={h} />
+      <rect className="gp-stone" x={x - 3} y={y - 6} width={w + 6} height="6" />
+      {bands.map((by) => (
+        <path key={by} className="gp-thin" d={`M${x} ${by}H${x + w}`} />
+      ))}
+      <Windows x={x} y={y} w={w} h={h} cols={Math.max(2, Math.floor((w - 12) / 9))} rows={20} seed={seed} />
+    </>
+  )
+}
+
+/** Galpão logístico/industrial: corpo, telhado em dentes de serra e portões. */
+function Warehouse({ x, w, h = 36, teeth = 3 }: { x: number; w: number; h?: number; teeth?: number }) {
+  const y = GROUND - h
+  const tw = w / teeth
+  let roof = `M${x} ${y}`
+  for (let k = 0; k < teeth; k++) roof += `V${y - 10}L${x + tw * (k + 1)} ${y}`
+  return (
+    <>
+      <rect className="gp-wall" x={x} y={y} width={w} height={h} />
+      <path className="gp-wall" d={`${roof}Z`} />
+      <rect className="gp-stone" x={x + 8} y={GROUND - 20} width="18" height="20" />
+      <rect className="gp-stone" x={x + w - 26} y={GROUND - 20} width="18" height="20" />
+      <path className="gp-thin" d={`M${x + 17} ${GROUND - 20}V${GROUND}M${x + w - 17} ${GROUND - 20}V${GROUND}`} />
+    </>
+  )
+}
+
+/** Silo/tanque de armazenagem com cúpula e cintas. */
+function Silo({ x, h, w = 18 }: { x: number; h: number; w?: number }) {
+  const top = GROUND - h
+  return (
+    <>
+      <rect className="gp-stone" x={x} y={top} width={w} height={h} />
+      <path className="gp-stone" d={`M${x} ${top}Q${x + w / 2} ${top - 10} ${x + w} ${top}Z`} />
+      <path className="gp-thin" d={`M${x} ${top + 16}H${x + w}M${x} ${top + 34}H${x + w}`} />
+    </>
+  )
+}
+
+/** Contêineres empilhados: uma coluna por item de `heights` (número de níveis). */
+function Stack({ x, heights, seed = 0 }: { x: number; heights: number[]; seed?: number }) {
+  return (
+    <>
+      {heights.flatMap((rows, c) =>
+        Array.from({ length: rows }, (_, r) => (
+          <rect
+            key={`${c}-${r}`}
+            className={`gp-box gp-box-${'abcd'[(c * 3 + r * 2 + seed) % 4]}`}
+            x={x + c * 20}
+            y={GROUND - (r + 1) * 10}
+            width="20"
+            height="10"
+          />
+        ))
+      )}
+    </>
+  )
+}
+
+/** Guindaste de cais (STS): pernas, lança sobre o navio, estais e carro com contêiner que vai e vem (`.gp-hoist`). */
+function Crane({ x, reach, trolley, ty = 176, back = 40 }: { x: number; reach: number; trolley: number; ty?: number; back?: number }) {
+  const left = x - back
+  const right = x + 26 + reach
+  return (
+    <>
+      <path className="gp-line" d={`M${x} ${GROUND}V${ty}M${x + 26} ${GROUND}V${ty}`} />
+      <path className="gp-thin" d={`M${x} ${GROUND}L${x + 26} ${ty + 30}M${x + 26} ${GROUND}L${x} ${ty + 30}`} />
+      <rect className="gp-wall" x={left} y={ty} width={right - left} height="6" />
+      <rect className="gp-wall" x={x + 3} y={ty - 12} width="20" height="12" />
+      <path className="gp-line" d={`M${x + 13} ${ty - 12}V${ty - 30}`} />
+      <path className="gp-thin" d={`M${x + 13} ${ty - 30}L${left} ${ty}M${x + 13} ${ty - 30}L${right} ${ty}`} />
+      <g className="gp-hoist">
+        <rect className="gp-wall" x={trolley - 7} y={ty + 6} width="14" height="5" />
+        <path className="gp-thin" d={`M${trolley} ${ty + 11}V${ty + 15}`} />
+        <rect className="gp-box gp-box-b" x={trolley - 11} y={ty + 15} width="22" height="10" />
+      </g>
+    </>
+  )
+}
+
+/** Navio porta-contêineres: casco, superestrutura à direita (popa) e pilhas no convés. `bob` faz o balanço leve. */
+function Ship({ x, w, heights, seed = 0 }: { x: number; w: number; heights: number[]; seed?: number }) {
+  const deck = GROUND - 28
+  const bx = x + w - 44
+  return (
+    <g className="gp-ship">
+      <path className="gp-dome" d={`M${x} ${deck}H${x + w}L${x + w - 18} ${GROUND - 6}H${x + 14}Z`} />
+      <path className="gp-hull-line" d={`M${x + 6} ${deck + 7}H${x + w - 10}`} />
+      <rect className="gp-wall" x={bx} y={deck - 34} width="30" height="34" />
+      <rect className="gp-wall" x={bx + 6} y={deck - 46} width="18" height="12" />
+      <rect className="gp-lit" x={bx + 4} y={deck - 26} width="22" height="5" />
+      <rect className="gp-lit" x={bx + 9} y={deck - 42} width="12" height="4" />
+      <path className="gp-line" d={`M${bx + 15} ${deck - 46}V${deck - 56}`} />
+      <g transform={`translate(0 ${deck - GROUND})`}>
+        <Stack x={x + 22} heights={heights} seed={seed} />
+      </g>
+    </g>
+  )
+}
+
+/** Emirados (Ras Al Khaimah): cordilheira Hajar, torres corporativas, zona industrial de Al Hamra (galpão, silos,
+ *  chaminé) e o porto, com guindaste de cais, pátio de contêineres e navio. */
 function Uae() {
   return (
     <>
-      <path className="gp-hill" d="M30 262C70 228 130 208 200 234C232 246 252 256 272 262Z" />
-      {/* edifício baixo à esquerda */}
-      <rect className="gp-wall" x="86" y="176" width="40" height="86" />
-      <Windows x={86} y={176} w={40} h={86} cols={3} rows={8} seed={1} />
-      {/* torre-agulha */}
-      <rect className="gp-wall" x="138" y="196" width="48" height="66" />
-      <rect className="gp-wall" x="146" y="144" width="32" height="52" />
-      <rect className="gp-wall" x="154" y="98" width="16" height="46" />
-      <path className="gp-line" d="M162 98V44" />
-      <circle className="gp-wall" cx="162" cy="42" r="2.4" />
-      <Windows x={138} y={196} w={48} h={66} cols={4} rows={5} seed={2} />
-      <Windows x={146} y={144} w={32} h={52} cols={3} rows={4} seed={3} />
-      {/* edifício à direita da torre */}
-      <rect className="gp-wall" x="194" y="150" width="40" height="112" />
-      <Windows x={194} y={150} w={40} h={112} cols={3} rows={10} seed={4} />
-      {/* mesquita */}
-      <rect className="gp-wall" x="252" y="222" width="180" height="40" />
-      <rect className="gp-wall" x="308" y="198" width="68" height="24" />
-      <path className="gp-dome" d="M306 198A36 36 0 0 1 378 198Z" />
-      <path className="gp-line" d="M342 162V148" />
-      <circle className="gp-wall" cx="342" cy="146" r="2.4" />
-      <path className="gp-dome" d="M262 222A14 14 0 0 1 290 222Z" />
-      <path className="gp-dome" d="M394 222A14 14 0 0 1 422 222Z" />
-      <rect className="gp-wall" x="236" y="152" width="9" height="110" />
-      <rect className="gp-wall" x="440" y="152" width="9" height="110" />
-      <path className="gp-dome" d="M235 152L240.5 138L246 152Z" />
-      <path className="gp-dome" d="M439 152L444.5 138L450 152Z" />
-      <path className="gp-lit" d="M331 262V244Q342 230 353 244V262Z" />
-      {[270, 292, 394, 416].map((x) => (
-        <path key={x} className="gp-thin" d={`M${x} 258V246Q${x + 6} 238 ${x + 12} 246V258Z`} />
-      ))}
-      {/* tamareira */}
-      <path className="gp-line" d="M474 262Q470 232 480 204" />
-      <path className="gp-line" d="M480 204Q462 196 450 206M480 204Q470 188 454 186M480 204Q492 188 508 190M480 204Q498 198 510 210M480 204Q480 190 482 180" />
+      <path className="gp-mount" d="M30 262L70 204L100 220L150 142L196 198L232 162L272 224L318 170L360 214L404 152L446 202L486 170L530 226L572 262Z" />
+      <path className="gp-thin" d="M70 204L100 220L150 142L196 198L232 162L272 224L318 170L360 214L404 152L446 202L486 170L530 226M150 142L160 176M232 162L240 190M404 152L394 184M486 170L494 196" />
+      {/* torres corporativas */}
+      <Tower x={52} w={46} h={116} seed={1} />
+      <Tower x={106} w={36} h={80} seed={2} />
+      {/* Al Hamra: galpão, silos e chaminé */}
+      <Warehouse x={150} w={74} teeth={3} />
+      <Silo x={232} h={56} />
+      <Silo x={254} h={56} />
+      <Silo x={276} h={56} />
+      <rect className="gp-wall" x="304" y="176" width="8" height="86" />
+      <rect className="gp-stone" x="302" y="172" width="12" height="5" />
+      {/* porto: pátio, guindaste e navio */}
+      <Stack x={326} heights={[3, 2]} seed={1} />
+      <Crane x={372} reach={120} trolley={472} />
+      <Ship x={412} w={176} heights={[2, 3, 2, 3, 2]} seed={2} />
     </>
   )
 }
 
-/** Palmeira: tronco curvo e folhas, a partir do pé (x, chão). */
-function Palm({ x, h = 58, lean = 1 }: { x: number; h?: number; lean?: number }) {
-  const tx = x + 8 * lean
-  const ty = GROUND - h
-  return (
-    <>
-      <path className="gp-line" d={`M${x} ${GROUND}Q${x - 4 * lean} ${GROUND - h / 2} ${tx} ${ty}`} />
-      <path
-        className="gp-line"
-        d={`M${tx} ${ty}Q${tx - 18} ${ty - 8} ${tx - 30} ${ty + 2}M${tx} ${ty}Q${tx - 10} ${ty - 16} ${tx - 26} ${ty - 18}M${tx} ${ty}Q${tx + 12} ${ty - 16} ${tx + 28} ${ty - 14}M${tx} ${ty}Q${tx + 18} ${ty - 8} ${tx + 30} ${ty + 4}M${tx} ${ty}Q${tx} ${ty - 14} ${tx + 2} ${ty - 24}`}
-      />
-      <circle className="gp-dome" cx={tx - 2} cy={ty + 3} r="2" />
-      <circle className="gp-dome" cx={tx + 3} cy={ty + 3} r="2" />
-    </>
-  )
-}
-
-/** São Paulo: Copan (fachada ondulada), Altino Arantes, Edifício Itália e a Ponte Estaiada Octavio Frias de Oliveira. */
-function SaoPaulo() {
-  const cables = [1244, 1256, 1268, 1280, 1292]
-  return (
-    <>
-      {/* Copan */}
-      <rect className="gp-wall" x="1096" y="190" width="38" height="72" />
-      {[204, 218, 232, 246].map((y) => (
-        <path key={y} className="gp-thin" d={`M1096 ${y}q9.5 -7 19 0t19 0`} />
-      ))}
-      {/* Altino Arantes (Banespa): corpo, coroa escalonada e antena */}
-      <rect className="gp-wall" x="1142" y="152" width="32" height="110" />
-      <rect className="gp-wall" x="1148" y="130" width="20" height="22" />
-      <rect className="gp-wall" x="1153" y="114" width="10" height="16" />
-      <path className="gp-line" d="M1158 114V96" />
-      <Windows x={1142} y={152} w={32} h={110} cols={3} rows={10} seed={10} />
-      {/* Edifício Itália: torre alta com o disco do restaurante no topo */}
-      <rect className="gp-wall" x="1182" y="124" width="36" height="138" />
-      <rect className="gp-stone" x="1177" y="116" width="46" height="9" rx="2" />
-      <Windows x={1182} y={124} w={36} h={138} cols={3} rows={12} seed={11} />
-      {/* Ponte Estaiada: pilares, tabuleiro, mastro em X e estais */}
-      <rect className="gp-wall" x="1230" y="226" width="6" height="36" />
-      <rect className="gp-wall" x="1366" y="226" width="6" height="36" />
-      <path className="gp-wall" d="M1236 218Q1301 206 1366 218V226H1236Z" />
-      {cables.map((x, i) => (
-        <g key={x}>
-          <path className="gp-thin" d={`M1301 ${94 + i * 4}L${x} ${216 - i * 1}`} />
-          <path className="gp-thin" d={`M1301 ${94 + i * 4}L${2602 - x} ${216 - i * 1}`} />
-        </g>
-      ))}
-      <path className="gp-wall" d="M1280 70L1296 70L1322 222L1306 222Z" />
-      <path className="gp-wall" d="M1322 70L1306 70L1280 222L1296 222Z" />
-    </>
-  )
-}
-
-/** Brasil (Rio): Pão de Açúcar + Morro da Urca com bondinho, Arcos da Lapa, Corcovado com o Cristo Redentor, prédios, palmeiras e sol. */
+/** Brasil (Itajaí, SC): galpões logísticos, edifícios corporativos e o porto, com pátio de contêineres, guindaste de
+ *  cais e navio de carga. */
 function Brazil() {
-  const arches = Array.from({ length: 7 }, (_, i) => 884 + i * 20)
   return (
     <>
-      {/* sol */}
-      <circle className="gp-lit" cx="1068" cy="58" r="13" />
-      {/* Corcovado, com manchas de mata */}
-      <path className="gp-hill" d="M846 262C876 208 926 160 982 146C1040 160 1092 208 1124 262Z" />
-      <path className="gp-thin" d="M900 196Q912 188 924 196M1010 178Q1022 170 1034 178M1052 206Q1064 198 1076 206M940 222Q952 214 964 222" />
-      {/* Cristo Redentor (escala 1,35 a partir do pedestal) */}
-      <g transform="translate(982 146) scale(1.35) translate(-982 -146)">
-        <rect className="gp-stone" x="972" y="138" width="20" height="8" />
-        <rect className="gp-stone" x="976" y="130" width="12" height="8" />
-        <path className="gp-wall" d="M974 130L977 104H987L990 130Z" />
-        <rect className="gp-wall" x="954" y="102" width="56" height="5" rx="2.5" />
-        <path className="gp-thin" d="M982 108V128" />
-        <circle className="gp-wall" cx="982" cy="97" r="4.5" />
-      </g>
-      {/* Pão de Açúcar e Morro da Urca */}
-      <path className="gp-hill" d="M690 262C692 212 714 174 744 168C778 164 800 206 806 262Z" />
-      <path className="gp-hill" d="M786 262C788 236 806 216 828 216C850 218 864 240 868 262Z" />
-      <path className="gp-thin" d="M700 214Q712 198 726 196M752 182Q766 176 778 188" />
-      {/* bondinho: cabo, torre e cabine */}
-      <path className="gp-thin" d="M748 168L830 216" />
-      <path className="gp-line" d="M830 216V204M826 204H834" />
-      <g className="gp-cable">
-        <path className="gp-thin" d="M786 192V198" />
-        <rect className="gp-wall" x="779" y="198" width="14" height="9" rx="2" />
-        <rect className="gp-lit" x="782" y="200" width="8" height="4" rx="1" />
-      </g>
-      {/* Arcos da Lapa */}
-      <rect className="gp-wall" x="880" y="226" width="144" height="36" />
-      <rect className="gp-stone" x="876" y="220" width="152" height="8" />
-      {arches.map((x) => (
-        <path key={x} className="gp-line" d={`M${x} 262V248A10 10 0 0 1 ${x + 20} 248V262`} />
-      ))}
-      {arches.slice(0, 6).map((x) => (
-        <path key={`u${x}`} className="gp-thin" d={`M${x + 12} 240V234A4 4 0 0 1 ${x + 20} 234V240`} />
-      ))}
-      {/* prédios */}
-      <rect className="gp-wall" x="702" y="214" width="34" height="48" />
-      <Windows x={702} y={214} w={34} h={48} cols={3} rows={4} seed={5} />
-      <Palm x={868} h={56} lean={-1} />
-      <SaoPaulo />
+      <path className="gp-mount" d="M690 262L716 226C736 202 762 190 792 196C822 202 842 188 872 176C900 166 930 190 964 262Z" />
+      <path className="gp-thin" d="M716 226C736 202 762 190 792 196C822 202 842 188 872 176C900 166 930 190 952 236" />
+      {/* galpões logísticos */}
+      <Warehouse x={700} w={84} teeth={3} />
+      <Warehouse x={790} w={52} h={30} teeth={2} />
+      {/* edifícios corporativos */}
+      <Tower x={850} w={38} h={112} seed={5} />
+      <Tower x={894} w={34} h={78} seed={6} />
+      <Tower x={934} w={30} h={96} seed={7} />
+      {/* porto */}
+      <Stack x={972} heights={[3, 4, 2, 3]} seed={3} />
+      <Crane x={1060} reach={200} trolley={1200} />
+      <Ship x={1100} w={240} heights={[2, 3, 3, 2, 3, 2, 3, 2]} seed={1} />
     </>
   )
 }
@@ -201,7 +212,7 @@ const SCENES: Record<OfficeId, { Draw: () => JSX.Element; pinX: number; i: numbe
 }
 
 /** Recorte de cada país na versão empilhada do celular (x y largura altura). */
-const MOBILE_VIEWBOX: Record<OfficeId, string> = { uae: '20 24 500 250', brazil: '680 24 700 250' }
+const MOBILE_VIEWBOX: Record<OfficeId, string> = { uae: '20 24 580 250', brazil: '680 24 670 250' }
 
 /** Largura do pin pelo tamanho do rótulo (fonte 14px bold ≈ 7,8px/char). */
 const pinWidth = (label: string) => Math.max(90, Math.round(label.length * 7.8 + 32))
@@ -278,7 +289,7 @@ export default function PresenceScene({ offices }: { offices: Office[] }) {
         </svg>
       </div>
 
-      {/* Celular e tablet (<1024px): um país por linha, cada um com seu recorte da cena (escala maior, pins legíveis; no tablet o UAE encolhe a 71% para ter a mesma escala do Brasil). A rota entre os
+      {/* Celular e tablet (<1024px): um país por linha, cada um com seu recorte da cena (escala maior, pins legíveis; no tablet o UAE encolhe a 87% para ter a mesma escala do Brasil). A rota entre os
           países só existe na versão larga. */}
       <div className="mx-auto flex w-full max-w-md flex-col gap-4 md:max-w-lg lg:hidden">
         {list.map((o) => (
@@ -287,7 +298,7 @@ export default function PresenceScene({ offices }: { offices: Office[] }) {
             viewBox={MOBILE_VIEWBOX[o.id]}
             aria-hidden="true"
             focusable="false"
-            className={`block h-auto ${o.id === 'uae' ? 'w-full md:w-[71%] md:self-center' : 'w-full'}`}
+            className={`block h-auto ${o.id === 'uae' ? 'w-full md:w-[87%] md:self-center' : 'w-full'}`}
           >
             {countryGroup(o)}
             <path className="gp-ground" d={`M0 ${GROUND}H1380`} />
