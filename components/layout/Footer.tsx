@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Reveal } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
+import { OPEN_PREFERENCES_EVENT } from '@/lib/consent/config'
 
 /**
  * Rodapé do site: marca à esquerda, três colunas de links à direita e barra de copyright, sobre o
@@ -137,6 +138,14 @@ export default function Footer() {
               {t('footer.privacyPolicy')}
               <span className="sr-only"> ({t('footer.opensInNewTab')})</span>
             </a>
+            {/* Reabre a central de preferências (CookieConsent, montado no layout): o visitante muda ou revoga a escolha a qualquer momento. */}
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_PREFERENCES_EVENT))}
+              className={`${legalLink} w-fit text-left`}
+            >
+              {t('footer.cookiePreferences')}
+            </button>
           </div>
         </Reveal>
       </div>
