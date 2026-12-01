@@ -51,7 +51,7 @@ export default function MarketOpportunity() {
     'flex h-11 w-11 items-center justify-center rounded-full border border-linha bg-white text-cobalto transition-colors hover:border-cobalto hover:bg-cobalto hover:text-white disabled:pointer-events-none disabled:opacity-35'
 
   return (
-    <Section id="brazil-opportunity" className="border-t border-linha">
+    <Section id="brazil-opportunity" tone="muted">
       <SectionHeading title={t('market.title')} intro={t('market.subtitle')} />
 
       <Reveal
