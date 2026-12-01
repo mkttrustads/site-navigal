@@ -326,7 +326,7 @@ export const es: Translation = {
   site: {
     tagline: 'Construyendo conexiones confiables',
     nav: {'about': 'Quiénes somos','solutions': 'Soluciones', 'products': 'Productos', 'suppliers': 'Para Proveedores', 'contact': 'Contacto'},
-    quoteCta: 'Solicitar cotización',
+    quoteCta: 'Quiero importar',
     facts: {
       launched: 'Navigal lanzada',
       tons: 'Toneladas importadas por Navigal en 2025',
@@ -588,7 +588,7 @@ export const es: Translation = {
           'tax-logistics': 'Planificación tributaria y logística para optimizar costos y flujo de caja',
           'end-to-end': 'Seguimiento de punta a punta, desde la compra en origen hasta la entrega en su planta',
         },
-        cta: 'Solicitar cotización',
+        cta: 'Quiero importar',
       },
       suppliers: {
         eyebrow: 'Para proveedores internacionales',
