@@ -70,7 +70,7 @@ export type Translation = {
     milestones: ById<MilestoneId, Pick2<Milestone, 'label' | 'title' | 'description'>>
     /** `paragraphs` é prosa em ordem (mesma quantidade em todos os idiomas). */
     story: Pick2<typeof story, 'eyebrow' | 'title' | 'paragraphs' | 'closing'>
-    offices: ById<OfficeId, Pick2<Office, 'country' | 'role' | 'detail'>>
+    offices: ById<OfficeId, Pick2<Office, 'country' | 'role' | 'detail' | 'imageAlt'>>
   }
 
   credibility: {

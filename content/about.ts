@@ -44,13 +44,20 @@ export const story = {
 // Escritórios exibidos em Presença global: EAU (sede) e Brasil. Os cards do
 // Panamá ("Incorporated in 2008") e dos Estados Unidos (Miami) foram removidos.
 export type OfficeId = 'uae' | 'brazil'
-export type Office = { id: OfficeId; country: string; role: string; detail: string }
+// `image`: foto 16:9 em /public/images/offices (WebP). Enquanto ausente, o card exibe um placeholder neutro.
+export type Office = { id: OfficeId; country: string; role: string; detail: string; imageAlt: string; image?: string }
 export const offices: Office[] = [
   {
     id: 'uae',
     country: 'United Arab Emirates',
     role: 'Headquarters',
     detail: 'RAKEZ Amenity Center, Al Hamra Industrial Zone FZ, Ras Al Khaimah',
+    imageAlt: 'Ras Al Khaimah, United Arab Emirates, headquarters of Navigal',
   },
-  { id: 'brazil', country: 'Brazil', role: 'Commercial & operations team', detail: 'Close to industrial buyers across Latin America' },
+  {
+    id: 'brazil',
+    country: 'Brazil', role: 'Commercial & operations team',
+    detail: 'Close to industrial buyers across Latin America',
+    imageAlt: 'Itajaí port and commercial area, Santa Catarina, Brazil',
+  },
 ]
