@@ -969,3 +969,11 @@ html[data-i18n-pending] body {
     transform: translate(38px, 21px);
   }
 }
+
+/* Presença global no celular: a cena encolhe para ~28% e o texto dos pins fica ilegível (~4px). Os nomes já estão
+   nos cards logo abaixo, então abaixo de 640px os pins saem e fica só a ilustração. */
+@media (max-width: 639px) {
+  [data-presence] .gp-pin {
+    display: none;
+  }
+}
