@@ -235,6 +235,14 @@ export const es: Translation = {
     'cta.title': 'Salga de las manos de los distribuidores locales e importe su propia línea de productos',
     'cta.body':
       'Envíenos la especificación técnica, el uso final y el volumen anual.\nVolveremos con un análisis y opciones de suministro.',
+    'market.title': 'La oportunidad en Brasil',
+    'market.subtitle': 'Un mercado grande, diverso y en crecimiento para insumos industriales',
+    'market.highlight': 'Brasil no es solo un destino. Es una oportunidad de crecimiento a largo plazo',
+    'market.segments.label': 'Segmentos en los que ya vendemos',
+    'market.sources': 'Fuentes: (1) FMI, 2026; (2) IBGE, 2026; (3) VCI / Chemdata International, 2024; (4) Aduana de Brasil, 2025.',
+    'market.carousel.label': 'Indicadores del mercado brasileño',
+    'market.carousel.prev': 'Indicadores anteriores',
+    'market.carousel.next': 'Indicadores siguientes',
     'certs.eyebrow': 'Certificaciones y cumplimiento',
     'certs.title': 'Credenciales que respaldan cada operación',
     'taglog.eyebrow': 'Logística en Brasil',
@@ -452,6 +460,45 @@ export const es: Translation = {
       'gptw': { alt: 'Sello Great Place to Work – empresa certificada en Brasil, de octubre de 2025 a octubre de 2026' },
       'lgpd': { alt: 'Sello LGPD – Ley General de Protección de Datos Personales de Brasil' },
       'empresa-limpa': { alt: 'Sello Empresa Limpa' },
+    },
+  },
+
+  market: {
+    cards: {
+      'economy': {
+        figure: '10.ª',
+        label: 'mayor economía del mundo',
+        imageAlt: 'Torre de oficinas de vidrio en la Avenida Paulista, en São Paulo, con tráfico y ciclistas en primer plano',
+      },
+      'population': {
+        figure: '214\u00a0M+',
+        label: 'habitantes y un centro del Mercosur',
+        imageAlt: 'Bandera del Mercosur con las estrellas de la Cruz del Sur y un arco verde',
+      },
+      'chemical-industry': {
+        figure: '8.ª',
+        label: 'mayor industria química del mundo',
+        imageAlt: 'Planta química con una cinta transportadora que descarga un montón de gránulos amarillos',
+      },
+      'chemical-imports': {
+        figure: 'US$ 70.000\u00a0M+',
+        label: 'en importaciones de productos químicos en 2025',
+        imageAlt: 'Montacargas moviendo tambores azules de productos químicos en un patio de almacén',
+      },
+      'import-growth': {
+        figure: '+15\u00a0%',
+        label: 'de crecimiento de las importaciones de productos químicos en 3 años (FOB, US$)',
+        imageAlt: 'Apilador de contenedores (reach stacker) levantando un contenedor en una terminal portuaria',
+      },
+    },
+    segments: {
+      'agribusiness': 'Agronegocio',
+      'food-pharma': 'Alimentos y farma',
+      'water-treatment': 'Tratamiento de agua',
+      'cosmetics': 'Cosméticos',
+      'resins-plasticizers': 'Resinas y plastificantes',
+      'case-construction': 'CASE y Construcción',
+      'automotive': 'Automotriz',
     },
   },
 

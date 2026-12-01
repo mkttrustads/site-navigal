@@ -13,7 +13,7 @@ Figtree em todo o site com títulos em negrito. Site em EN (padrão), PT-BR e ES
 | `/about` | Missão (logo após a capa), história e linha do tempo, Big Numbers (logo abaixo de "Por que a Navigal existe"), princípios, valores, presença global, Trust Group, compromisso, certificações |
 | `/solutions` | 6 soluções, processo em 5 etapas, gestão de risco |
 | `/products` | Portfólio de produtos com seletor dos 11 setores (incl. Ceramic Coating), busca e fichas técnicas. `/industries` redireciona para cá (308 permanente) |
-| `/suppliers` | Proposta para fornecedores internacionais, logística Taglog, certificações e formulário de cadastro |
+| `/suppliers` | Proposta para fornecedores internacionais, logística Taglog, "The opportunity in Brazil" (`MarketOpportunity`: indicadores de mercado, segmentos e fontes; textos em `content/market.ts`) e formulário de cadastro |
 | `/contact` | Formulários de cotação e de fornecedor, contatos |
 
 Conteúdo editável fica em `content/` (textos, produtos, setores, números, credibilidade).
