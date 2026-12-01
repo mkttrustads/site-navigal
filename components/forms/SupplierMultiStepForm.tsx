@@ -16,8 +16,8 @@ const inputClass =
 
 const STEPS = [
   { labelKey: 'form.stepContact', titleKey: 'form.step1.title', fields: ['name', 'email', 'phone'] },
-  { labelKey: 'form.stepCompany', titleKey: 'form.step2.title', fields: ['company', 'country', 'businessType', 'certifications', 'message'] },
-  { labelKey: 'form.stepProducts', titleKey: 'form.step3.title', fields: ['product', 'specification', 'capacity'] },
+  { labelKey: 'form.stepCompany', titleKey: 'form.step2.title', fields: ['company', 'country', 'businessType', 'certifications'] },
+  { labelKey: 'form.stepProducts', titleKey: 'form.step3.title', fields: ['product', 'specification', 'capacity', 'message'] },
 ] as const
 
 const LAST = STEPS.length - 1
@@ -186,92 +186,82 @@ export default function SupplierMultiStepForm() {
       </nav>
 
       <form onSubmit={onSubmit} noValidate>
-        {/* Os 3 painéis ocupam a mesma célula da grade: a altura é a do maior, então a seção não "pula" entre etapas. */}
-        <div className="grid">
-          {STEPS.map((s, index) => {
-            const active = index === step
-            return (
-              <div
-                key={s.labelKey}
-                data-step={index}
-                inert={!active}
-                aria-hidden={!active}
-                className={cn(
-                  'col-start-1 row-start-1 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none',
-                  active ? 'translate-y-0 opacity-100' : 'pointer-events-none invisible translate-y-2 opacity-0'
-                )}
-              >
-                <p className="text-sm font-semibold uppercase tracking-wide text-cobalto">{t('form.stepOf', { current: index + 1, total: STEPS.length })}</p>
-                <h3 className="mb-6 mt-1 text-xl">{t(s.titleKey)}</h3>
-                <div className="grid gap-5 sm:grid-cols-2">
-                  {s.fields.map((name) => {
-                    const field = fields.find((f) => f.name === name)
-                    if (!field) return null
-                    const id = `supplier-${field.name}`
-                    const error = errors[field.name]
-                    const common = {
-                      id,
-                      name: field.name,
-                      value: values[field.name] ?? '',
-                      'aria-invalid': error ? true : undefined,
-                      'aria-describedby': error ? `${id}-error` : undefined,
-                    }
-                    const onChange = (value: string) => {
-                      setValues((current) => ({ ...current, [field.name]: value }))
-                      if (error) setErrors((current) => {
-                        const { [field.name]: _removed, ...rest } = current
-                        return rest
-                      })
-                    }
-                    return (
-                      <div key={name} className={cn(field.wide && 'sm:col-span-2')}>
-                        <label htmlFor={id} className="mb-2 block text-sm font-semibold text-preto">
-                          {field.label}
-                          {field.required && (
-                            <span className="text-cobalto" aria-hidden="true">
-                              {' '}
-                              *
-                            </span>
-                          )}
-                        </label>
-                        {field.type === 'textarea' ? (
-                          <textarea {...common} rows={5} maxLength={2000} onChange={(e) => onChange(e.target.value)} className={inputClass} />
-                        ) : field.type === 'select' ? (
-                          <select {...common} onChange={(e) => onChange(e.target.value)} className={inputClass}>
-                            <option value="" disabled>
-                              {t('form.select')}
+        {/* Só a etapa ativa é montada: os botões ficam logo abaixo dos campos e acompanham a altura de cada etapa.
+            Os valores vivem no estado do componente, então nada se perde ao trocar de etapa. */}
+        {STEPS.map((s, index) => {
+          if (index !== step) return null
+          return (
+            <div key={s.labelKey} data-step={index} className="supplier-step-in">
+              <p className="text-sm font-semibold uppercase tracking-wide text-cobalto">{t('form.stepOf', { current: index + 1, total: STEPS.length })}</p>
+              <h3 className="mb-6 mt-1 text-xl">{t(s.titleKey)}</h3>
+              <div className="grid gap-5 sm:grid-cols-2">
+                {s.fields.map((name) => {
+                  const field = fields.find((f) => f.name === name)
+                  if (!field) return null
+                  const id = `supplier-${field.name}`
+                  const error = errors[field.name]
+                  const common = {
+                    id,
+                    name: field.name,
+                    value: values[field.name] ?? '',
+                    'aria-invalid': error ? true : undefined,
+                    'aria-describedby': error ? `${id}-error` : undefined,
+                  }
+                  const onChange = (value: string) => {
+                    setValues((current) => ({ ...current, [field.name]: value }))
+                    if (error) setErrors((current) => {
+                      const { [field.name]: _removed, ...rest } = current
+                      return rest
+                    })
+                  }
+                  return (
+                    <div key={name} className={cn(field.wide && 'sm:col-span-2')}>
+                      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-preto">
+                        {field.label}
+                        {field.required && (
+                          <span className="text-cobalto" aria-hidden="true">
+                            {' '}
+                            *
+                          </span>
+                        )}
+                      </label>
+                      {field.type === 'textarea' ? (
+                        <textarea {...common} rows={5} maxLength={2000} onChange={(e) => onChange(e.target.value)} className={inputClass} />
+                      ) : field.type === 'select' ? (
+                        <select {...common} onChange={(e) => onChange(e.target.value)} className={inputClass}>
+                          <option value="" disabled>
+                            {t('form.select')}
+                          </option>
+                          {field.options?.map((option) => (
+                            // O valor enviado fica em inglês; só o texto exibido é traduzido.
+                            <option key={option.value} value={option.value}>
+                              {option.label}
                             </option>
-                            {field.options?.map((option) => (
-                              // O valor enviado fica em inglês; só o texto exibido é traduzido.
-                              <option key={option.value} value={option.value}>
-                                {option.label}
-                              </option>
-                            ))}
-                          </select>
-                        ) : (
-                          <input
-                            {...common}
-                            type={field.type ?? 'text'}
-                            required={field.required}
-                            placeholder={field.placeholder}
-                            autoComplete={AUTOCOMPLETE[field.name]}
-                            onChange={(e) => onChange(e.target.value)}
-                            className={inputClass}
-                          />
-                        )}
-                        {error && (
-                          <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-red-700">
-                            {t(error)}
-                          </p>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
+                          ))}
+                        </select>
+                      ) : (
+                        <input
+                          {...common}
+                          type={field.type ?? 'text'}
+                          required={field.required}
+                          placeholder={field.placeholder}
+                          autoComplete={AUTOCOMPLETE[field.name]}
+                          onChange={(e) => onChange(e.target.value)}
+                          className={inputClass}
+                        />
+                      )}
+                      {error && (
+                        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-red-700">
+                          {t(error)}
+                        </p>
+                      )}
+                    </div>
+                  )
+                })}
               </div>
-            )
-          })}
-        </div>
+            </div>
+          )
+        })}
 
         <div className="mt-8 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-suave">

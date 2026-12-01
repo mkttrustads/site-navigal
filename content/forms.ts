@@ -44,6 +44,6 @@ export const formFields: Record<FormType, Field[]> = {
     { name: 'specification', label: 'CAS No. / technical specification' },
     { name: 'capacity', label: 'Monthly or annual capacity' },
     { name: 'certifications', label: 'Certifications', placeholder: 'e.g. ISO 9001, REACH' },
-    { name: 'message', label: 'Tell us about your company', type: 'textarea', wide: true },
+    { name: 'message', label: 'Notes', type: 'textarea', wide: true },
   ],
 }

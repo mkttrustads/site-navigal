@@ -848,7 +848,7 @@ export const es: Translation = {
         specification: { label: 'N.º CAS / especificación técnica' },
         capacity: { label: 'Capacidad mensual o anual' },
         certifications: { label: 'Certificaciones', placeholder: 'p. ej., ISO 9001, REACH' },
-        message: { label: 'Cuéntenos sobre su empresa' },
+        message: { label: 'Observaciones' },
       },
     },
     options: {

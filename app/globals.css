@@ -779,3 +779,16 @@ html[data-i18n-pending] body {
     animation: none;
   }
 }
+
+/* Formulário de fornecedores (multi-step): entrada discreta de cada etapa. */
+@media (prefers-reduced-motion: no-preference) {
+  .supplier-step-in {
+    animation: supplier-step-in 0.3s ease-out;
+  }
+}
+@keyframes supplier-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
