@@ -50,6 +50,9 @@ export const es: Translation = {
     'footer.companyOf': 'Una empresa de',
     'footer.contact': 'Contacto',
     'footer.rights': 'Todos los derechos reservados.',
+    'footer.privacyPolicy': 'Política de Privacidad',
+    'footer.termsOfUse': 'Términos de Uso',
+    'footer.opensInNewTab': 'PDF, se abre en una nueva pestaña',
 
     'home.hero.title': 'Conectamos proveedores globales con la industria latinoamericana',
     'home.hero.subtitle':

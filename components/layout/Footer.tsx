@@ -21,8 +21,14 @@ import { useI18n } from '@/lib/i18n/I18nProvider'
 export default function Footer() {
   const {
     t,
+    locale,
     content: { company, primaryNav, industries },
   } = useI18n()
+  // Cada idioma baixa a própria versão dos documentos legais (PDFs em /public/documents, abertos numa nova aba para leitura no navegador).
+  const docSuffix = locale === 'pt' ? 'pt-br' : locale
+  const privacyPolicyFile = `/documents/privacy-policy-${docSuffix}.pdf`
+  const termsFile = `/documents/terms-of-use-${docSuffix}.pdf`
+  const legalLink = 'underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:text-white'
   const year = new Date().getFullYear()
 
   const heading = 'eyebrow mb-5 border-b border-white/15 pb-3 text-white'
@@ -117,12 +123,21 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <Reveal
           variant="fade"
-          className="mx-auto flex max-w-site flex-col gap-2 px-6 py-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between sm:py-7"
+          className="mx-auto flex max-w-site flex-col gap-2 px-6 pb-28 pt-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between sm:pt-7"
         >
           <p>
             © {year} {company.legalName}. {t('footer.rights')}
           </p>
-          <p className="tracking-[0.14em]">TRADING SOLUTIONS LIMITED</p>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+            <a href={termsFile} target="_blank" rel="noopener noreferrer" className={legalLink}>
+              {t('footer.termsOfUse')}
+              <span className="sr-only"> ({t('footer.opensInNewTab')})</span>
+            </a>
+            <a href={privacyPolicyFile} target="_blank" rel="noopener noreferrer" className={legalLink}>
+              {t('footer.privacyPolicy')}
+              <span className="sr-only"> ({t('footer.opensInNewTab')})</span>
+            </a>
+          </div>
         </Reveal>
       </div>
     </footer>
