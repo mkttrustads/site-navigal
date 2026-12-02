@@ -84,7 +84,7 @@ export const ui = {
   'home.hero.cta.supplier': 'I’m a supplier',
   'home.hero.cta.import': 'I want to import',
   'home.hero.cta.supplies': 'I need supplies for my business',
-  'home.hero.proof.label': 'Trust Group in numbers',
+  'home.hero.proof.label': 'Numbers of the group',
   'home.hero.proof.ranking': 'chemical importer in Brazil*',
   'home.hero.proof.years': 'years in the market (Trust Group)',
   'home.hero.proof.warehousing': 'of warehousing across Brazil',
