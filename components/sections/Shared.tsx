@@ -251,8 +251,13 @@ export function CertificationsSection() {
 export function TaglogSection() {
   const {
     t,
-    content: { taglog },
+    content: { taglog, taglogSeals },
   } = useI18n()
+  // Dois grupos distintos (nunca na mesma linha): certificações e órgãos reguladores/licenças.
+  const sealGroups = [
+    { key: 'certifications', seals: taglogSeals.filter((s) => s.group === 'certifications'), size: '[--seal-size:4.5rem] sm:[--seal-size:5.75rem]' },
+    { key: 'licenses', seals: taglogSeals.filter((s) => s.group === 'licenses'), size: '[--seal-size:3.5rem] sm:[--seal-size:4.25rem] lg:[--seal-size:4.75rem]' },
+  ]
   return (
     <Section>
       <SectionHeading
@@ -260,7 +265,28 @@ export function TaglogSection() {
         title={t('taglog.title')}
         intro={taglog.licensed}
       />
-      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Selos alinhados à esquerda (como título e descrição), sem títulos, cards, bordas ou sombras.
+          A altura de cada selo = --seal-size da linha × `scale` do selo (peso visual padronizado). */}
+      <div className="mt-8 space-y-6 sm:space-y-8">
+        {sealGroups.map((group) => (
+          <ul key={group.key} className={cn('flex flex-wrap items-center gap-x-6 gap-y-4 sm:gap-x-9 sm:gap-y-5', group.size)}>
+            {group.seals.map((seal) => (
+              <Reveal as="li" key={seal.id} className="flex items-center">
+                <Image
+                  src={seal.src}
+                  alt={seal.alt}
+                  width={seal.width}
+                  height={seal.height}
+                  sizes="(min-width: 1024px) 200px, 140px"
+                  className="max-w-full"
+                  style={{ height: `calc(var(--seal-size) * ${seal.scale})`, width: 'auto' }}
+                />
+              </Reveal>
+            ))}
+          </ul>
+        ))}
+      </div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {taglog.hubs.map((hub) => (
           <Reveal key={hub.id} className="rounded-card border border-linha bg-white p-7">
             <h3 className="text-lg">{hub.site}</h3>

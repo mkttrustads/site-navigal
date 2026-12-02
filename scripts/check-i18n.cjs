@@ -64,7 +64,7 @@ const KEEP = new RegExp(
     ')$'
 )
 // Campos que não são texto traduzível (dados, ids, links, números, imagens).
-const SKIP_KEYS = new Set(['id', 'icon', 'slug', 'href', 'value', 'prefix', 'suffix', 'count', 'display', 'founded', 'email', 'legalName', 'ncm', 'formula', 'type', 'required', 'wide', 'image', 'badge'])
+const SKIP_KEYS = new Set(['id', 'icon', 'slug', 'href', 'value', 'prefix', 'suffix', 'count', 'display', 'founded', 'email', 'legalName', 'ncm', 'formula', 'type', 'required', 'wide', 'image', 'badge', 'group'])
 // Identificadores estruturais (não são texto exibido): slugs de setor dentro de produtos e `name` dos campos de formulário.
 const SKIP_PATHS = [/^products\[\d+\]\.industries\[/, /^formFields\.\w+\[\d+\]\.name$/, /^formFields\.\w+\[\d+\]\.options\[\d+\]\.value$/]
 
@@ -121,6 +121,7 @@ const idLists = (tr) => [
   ['credibility.taglog.hubs', en.credibility.taglog.hubs, tr.credibility.taglog.hubs, ['site', 'area', 'pallets', 'access']],
   ['credibility.commitment', en.credibility.commitment, tr.credibility.commitment, ['title']],
   ['credibility.seals', en.credibility.commitmentSeals, tr.credibility.seals, ['alt']],
+  ['credibility.taglogSeals', en.credibility.taglogSeals, tr.credibility.taglogSeals, ['alt']],
   ['market.cards', en.market.marketCards, tr.market.cards, ['figure', 'label', 'imageAlt']],
   ['market.segments', en.market.marketSegments, tr.market.segments, null],
   ['solutions.solutions', en.solutions.solutions, tr.solutions.solutions, ['title', 'description']],
