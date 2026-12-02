@@ -8,7 +8,7 @@ import Button from '@/components/ui/Button'
 import Flag from '@/components/ui/Flag'
 import GlobeMark from '@/components/ui/GlobeMark'
 import { Reveal } from '@/components/ui/Reveal'
-import { BigNumbersBlock, CommitmentSection, TrustGroupBlock } from '@/components/sections/Shared'
+import { CommitmentSection, TrustGroupBlock } from '@/components/sections/Shared'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
 export default function AboutPage() {
@@ -31,48 +31,44 @@ export default function AboutPage() {
       />
 
       {/* Seção institucional única (fundo branco): origem da Navigal (texto + link "Discover Trust Group")
-          → Trust Group → big numbers. O bloco Trust Group vem 48px abaixo do link. */}
+          → Trust Group. O bloco Trust Group vem 48px abaixo do link. */}
       <Section className="py-16 sm:py-20 lg:py-20">
         <div className="flex flex-col gap-16 lg:gap-24">
-          <div className="flex flex-col gap-16 lg:gap-24">
-            {/* Foto histórica à esquerda (proporção original 1080×611, sem corte); texto centralizado na vertical.
-                No mobile a imagem vem acima do texto. */}
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16 xl:gap-24">
-              <Reveal className="overflow-hidden rounded-card">
-                <Image
-                  src="/images/2005-equipe-fabrica.webp"
-                  alt={t('about.story.imageAlt')}
-                  width={1080}
-                  height={611}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="h-auto w-full"
-                />
-              </Reveal>
-              <SectionHeading
-                eyebrow={story.eyebrow}
-                title={story.title}
-                intro={
-                  <>
-                    {story.paragraphs.map((paragraph, index) => (
-                      <p key={index} className={index > 0 ? 'mt-4' : undefined}>
-                        {paragraph}
-                      </p>
-                    ))}
-                    <p className="mt-4 font-semibold text-preto">{story.closing}</p>
-                    <p className="mt-6">
-                      <Button href="https://trust.group/" variant="link" arrow>
-                        {t('about.story.trustLink')}
-                      </Button>
-                    </p>
-                  </>
-                }
+          {/* Foto histórica à esquerda (proporção original 1080×611, sem corte); texto centralizado na vertical.
+              No mobile a imagem vem acima do texto. */}
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16 xl:gap-24">
+            <Reveal className="overflow-hidden rounded-card">
+              <Image
+                src="/images/2005-equipe-fabrica.webp"
+                alt={t('about.story.imageAlt')}
+                width={1080}
+                height={611}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="h-auto w-full"
               />
-            </div>
-
-            <TrustGroupBlock />
+            </Reveal>
+            <SectionHeading
+              eyebrow={story.eyebrow}
+              title={story.title}
+              intro={
+                <>
+                  {story.paragraphs.map((paragraph, index) => (
+                    <p key={index} className={index > 0 ? 'mt-4' : undefined}>
+                      {paragraph}
+                    </p>
+                  ))}
+                  <p className="mt-4 font-semibold text-preto">{story.closing}</p>
+                  <p className="mt-6">
+                    <Button href="https://trust.group/" variant="link" arrow>
+                      {t('about.story.trustLink')}
+                    </Button>
+                  </p>
+                </>
+              }
+            />
           </div>
 
-          <BigNumbersBlock />
+          <TrustGroupBlock />
         </div>
       </Section>
 
