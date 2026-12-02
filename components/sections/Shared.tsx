@@ -231,9 +231,14 @@ export function TrustGroupBlock({ className }: { className?: string }) {
       </div>
 
       {/* Presença no Brasil (mapa) + como verificar a Navigal e o Trust Group. Mesmas colunas da grade acima. */}
-      <div className="mt-12 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-        <GroupMap />
-        <VerifyBox />
+      {/* Desktop: box à esquerda e o mapa ao fundo, à direita. Mobile/tablet: box primeiro, mapa embaixo. */}
+      <div className="relative mt-12 flex flex-col gap-8 lg:min-h-[33rem] lg:justify-center">
+        <div className="relative z-10 w-full max-w-md lg:max-w-lg">
+          <VerifyBox />
+        </div>
+        <div className="mx-auto w-full max-w-md lg:absolute lg:right-0 lg:top-1/2 lg:mx-0 lg:w-[32rem] lg:max-w-none lg:-translate-y-1/2">
+          <GroupMap />
+        </div>
       </div>
     </div>
   )
@@ -255,7 +260,7 @@ function GroupMap() {
   const { t } = useI18n()
   const { width, height, pins } = brazilMap
   return (
-    <figure className="mx-auto w-full max-w-md lg:mx-0">
+    <figure className="w-full">
       <Reveal className="relative" style={{ aspectRatio: `${width} / ${height}` }}>
         <Image src="/brand/brazil-dot-map.svg" alt="" fill unoptimized sizes="448px" />
         <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full" role="img" aria-label={t('trust.map.label')}>
