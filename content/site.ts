@@ -65,27 +65,71 @@ export type BigNumber = {
   suffix: string
   label: string
   footnote?: boolean
+  /** Indicador exibido no bloco "Part of Trust Group" (About). Os demais continuam disponíveis para outras seções (ex.: hero da Home). */
+  inGroupBlock?: boolean
 }
 export const bigNumbers: BigNumber[] = [
-  { id: 'years', icon: 'medal', prefix: '', count: 20, suffix: '+', label: 'Years in the market' },
-  { id: 'people', icon: 'users', prefix: '', count: 300, suffix: '+', label: 'People across the group' },
+  { id: 'years', icon: 'medal', prefix: '', count: 20, suffix: '+', label: 'Years in the market', inGroupBlock: true },
+  { id: 'people', icon: 'users', prefix: '', count: 300, suffix: '+', label: 'People across the group', inGroupBlock: true },
   { id: 'warehousing', icon: 'package', prefix: '', count: 80, suffix: 'k+ m²', label: 'Of warehousing' },
   { id: 'routes', icon: 'route', prefix: '', count: 65, suffix: '+', label: 'International routes' },
   { id: 'certifications', icon: 'badgeCheck', prefix: '', count: 10, suffix: '+', label: 'Certifications and seals' },
-  { id: 'ranking', icon: 'trophy', prefix: 'Top ', count: 35, suffix: '', label: 'Chemical importers in Brazil*', footnote: true },
-  { id: 'revenue', icon: 'barChart', prefix: '$', count: 180, suffix: 'M+', label: 'Trust Group revenue in 2024' },
+  { id: 'ranking', icon: 'trophy', prefix: 'Top ', count: 35, suffix: '', label: 'Chemical importers in Brazil*', footnote: true, inGroupBlock: true },
+  { id: 'revenue', icon: 'barChart', prefix: '$', count: 180, suffix: 'M+', label: 'Trust Group revenue in 2026', inGroupBlock: true },
 ]
 
-// Slide 4: "Five companies working together so every operation runs end to end".
-export type TrustGroupLineId = 'foreign-trade' | 'international-trading' | 'international-logistics' | 'national-logistics' | 'global-brands'
-export type TrustGroupLine = { id: TrustGroupLineId; name: string; description: string }
+// Bloco "Part of Trust Group" (About): 4 frentes do grupo, conforme o slide institucional.
+// `logo` e `badges` (selos/certificações) ficam fora das traduções: são marcas. Selos já existentes em
+// /public/brand são reaproveitados. `memberOf` antecede os selos com o texto "Member of" (ui `trust.memberOf`).
+export type TrustGroupLineId = 'foreign-trade' | 'international-trading' | 'international-logistics' | 'national-logistics'
+export type TrustGroupImage = { src: string; width: number; height: number; alt: string }
+export type TrustGroupLine = {
+  id: TrustGroupLineId
+  name: string
+  description: string
+  logo?: TrustGroupImage
+  badges?: TrustGroupImage[]
+  memberOf?: boolean
+}
 export const trustGroupLines: { title: string; items: TrustGroupLine[] } = {
-  title: 'Five companies working together so every operation runs end to end',
+  title: 'Navigal is part of Trust Group’s infrastructure. Customers can hire solutions separately or combine them end to end.',
   items: [
-    { id: 'foreign-trade', name: 'Foreign Trade', description: 'Import/export services and trade finance' },
-    { id: 'international-trading', name: 'International Trading', description: 'Navigal' },
-    { id: 'international-logistics', name: 'International Logistics', description: 'Sea, air and road freight, including project cargo' },
-    { id: 'national-logistics', name: 'National Logistics', description: 'Warehouses and road transport across Brazil' },
-    { id: 'global-brands', name: 'Global Brands Management', description: 'Expansion of international brands in Brazil' },
+    {
+      id: 'foreign-trade',
+      name: 'Foreign Trade',
+      description: 'Import and export services and trade finance.',
+      logo: { src: '/brand/trust-group-horizontal.png', width: 1134, height: 294, alt: 'Trust Group' },
+      badges: [{ src: '/brand/oea-conformidade-essencial.webp', width: 256, height: 120, alt: 'AEO – Conformidade Essencial' }],
+    },
+    {
+      id: 'international-trading',
+      name: 'International Trading',
+      description: 'Your gateway to industry and distributors in Brazil and LATAM.',
+      logo: { src: '/brand/navigal-horizontal.webp', width: 640, height: 155, alt: 'Navigal' },
+    },
+    {
+      id: 'international-logistics',
+      name: 'International Logistics',
+      description: 'Sea, air and road freight, including project cargo.',
+      logo: { src: '/brand/pier8-cargo.webp', width: 640, height: 175, alt: 'Pier8 Cargo' },
+      memberOf: true,
+      badges: [{ src: '/brand/wca-world.webp', width: 202, height: 91, alt: 'WCA World' }],
+    },
+    {
+      id: 'national-logistics',
+      name: 'National Logistics',
+      description: '80k+ m² of warehousing and road transport in Brazil.',
+      logo: { src: '/brand/taglog-logistica-integrada.webp', width: 640, height: 177, alt: 'Taglog Logística Integrada' },
+      badges: [
+        { src: '/brand/sassmaq-empresa-aprovada.webp', width: 256, height: 192, alt: 'SASSMAQ – Empresa Aprovada' },
+        { src: '/brand/iso-9001-bureau-veritas.webp', width: 256, height: 97, alt: 'ISO 9001 – Bureau Veritas' },
+      ],
+    },
   ],
+}
+
+// Box "How to verify us" (bloco Part of Trust Group). Identificadores oficiais: não se traduzem.
+export const verifyUs = {
+  navigal: { rakez: 'ICC20211152', duns: '85-008-9656' },
+  trustGroup: { cnpj: '07.426.908/0001-00', duns: '91-463-0637' },
 }
