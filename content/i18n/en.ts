@@ -82,7 +82,7 @@ export const ui = {
   'home.hero.subtitle':
     'We connect international suppliers with manufacturers and distributors across Latin America, managing commercial relationships and enabling access to global industrial raw materials.',
   'home.hero.cta.supplier': 'I’m a supplier',
-  'home.hero.cta.import': 'I want to import',
+  'home.hero.cta.import': 'I need supplies for my business',
   'home.hero.cta.supplies': 'I need supplies for my business',
   'home.hero.proof.label': 'Numbers of the group',
   'home.hero.proof.ranking': 'chemical importer in Brazil*',

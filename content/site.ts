@@ -33,7 +33,7 @@ export const primaryNav: NavItem[] = [
   { id: 'contact', label: 'Contact', href: '/contact' },
 ]
 
-export const quoteCta = { label: 'I want to import', href: '/contact' }
+export const quoteCta = { label: 'I need supplies for my business', href: '/contact' }
 
 // Métricas da Navigal e do Trust Group. Mesma regra do site Trust Group:
 // todo número que se repete vem daqui. Fonte: apresentação para fornecedores v4.
