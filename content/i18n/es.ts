@@ -96,7 +96,7 @@ export const es: Translation = {
     'home.hero.proof.years': 'años en el mercado (Trust Group)',
     'home.hero.proof.warehousing': 'de almacenamiento en todo Brasil',
     'home.hero.proof.people': 'personas en el grupo',
-    'home.about.backedBy': 'Con el respaldo de',
+    'home.about.backedBy': 'Una empresa de Trust Group',
     'home.about.link': 'Conoce Trust Group',
     'home.what.eyebrow': 'Lo que hacemos',
     'home.what.title': 'Nos encargamos de las etapas más complejas',
