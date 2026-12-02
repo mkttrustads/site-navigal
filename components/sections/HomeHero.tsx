@@ -164,14 +164,17 @@ export default function HomeHero() {
                     className="block text-3xl font-semibold leading-none tracking-tight tabular-nums sm:text-4xl lg:text-[2.5rem]"
                   />
                   <span className="mt-3 block max-w-[13rem] text-sm leading-snug text-white/85">{item.label}</span>
+                  {/* Nota do Top 35 colada ao indicador. `w-0 min-w-full`: a largura segue a do item (o texto quebra
+                      dentro dela), então a nota não alarga a coluna nem desalinha os outros números. */}
+                  {item.id === 'ranking' && (
+                    <span className="mt-1.5 block w-0 min-w-full text-[0.6875rem] leading-snug text-white/60">
+                      {rankingFootnote}
+                    </span>
+                  )}
                 </Reveal>
               ))}
             </ul>
           </div>
-
-          <Reveal as="p" className="mt-8 max-w-3xl text-xs leading-relaxed text-white/75">
-            {rankingFootnote}
-          </Reveal>
         </div>
       </div>
     </>

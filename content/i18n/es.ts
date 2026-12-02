@@ -128,7 +128,7 @@ export const es: Translation = {
     'home.network.eyebrow': 'Red global',
     'home.network.title': 'Un socio confiable para el comercio internacional con Brasil',
     'home.network.subtitle':
-      'Navigal conecta a proveedores globales con la industria brasileña. Trust Group apoya la importación.',
+      'Navigal conecta proveedores globales con la industria brasileña.',
     'home.network.step1.title': 'Proveedores globales',
     'home.network.step1.text': 'Suministran materias primas e insumos industriales bajo condiciones internacionales de comercio.',
     'home.network.step2.title': 'Navigal',

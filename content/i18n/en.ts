@@ -121,7 +121,7 @@ export const ui = {
   'home.network.eyebrow': 'Global network',
   'home.network.title': 'A reliable partner for international trade with Brazil',
   'home.network.subtitle':
-    'Navigal connects global suppliers to Brazilian industry. Trust Group supports the import.',
+    'Navigal connects global suppliers to Brazilian industry.',
   'home.network.step1.title': 'Global suppliers',
   'home.network.step1.text': 'Supply raw materials and industrial inputs under international trade terms.',
   'home.network.step2.title': 'Navigal',
