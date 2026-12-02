@@ -96,7 +96,7 @@ export const trustGroupLines: { title: string; items: TrustGroupLine[] } = {
       id: 'foreign-trade',
       name: 'Foreign Trade',
       description: 'Import and export services and trade finance.',
-      logo: { src: '/brand/trust-group-horizontal.png', width: 1134, height: 294, alt: 'Trust Group' },
+      logo: { src: '/brand/trust-comercio-exterior.webp', width: 640, height: 174, alt: 'Trust Comércio Exterior' },
       badges: [{ src: '/brand/oea-conformidade-essencial.webp', width: 256, height: 120, alt: 'AEO – Conformidade Essencial' }],
     },
     {
