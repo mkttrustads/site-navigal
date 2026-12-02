@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "infra-*"]
 
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - name: Validar build e runtime do Docker no PR
-        if: github.event_name == 'pull_request'
+        if: github.ref != 'refs/heads/main'
         run: |
           docker build --pull -t navigal-ci .
           bash scripts/check-container.sh navigal-ci
