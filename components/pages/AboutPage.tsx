@@ -32,7 +32,7 @@ export default function AboutPage() {
 
       {/* Seção institucional única (fundo branco): origem da Navigal (texto + link "Discover Trust Group")
           → Trust Group → big numbers. O bloco Trust Group vem 48px abaixo do link. */}
-      <Section className="py-16 sm:py-20">
+      <Section className="py-16 sm:py-20 lg:py-20">
         <div className="flex flex-col gap-12 lg:gap-16">
           <div className="flex flex-col gap-12">
             {/* Foto histórica à esquerda (proporção original 1080×611, sem corte); texto centralizado na vertical.
@@ -79,7 +79,7 @@ export default function AboutPage() {
       {/* Missão: seção própria, só a mensagem. O globo da marca entra como marca d'água quase invisível. */}
       <Section
         tone="brand"
-        className="py-20 sm:py-28 lg:py-32"
+        className="py-14 sm:py-24 lg:py-32"
         aria-labelledby="mission-title"
         background={
           <GlobeMark
@@ -98,7 +98,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section className="py-14 sm:py-16">
+      <Section className="py-14 sm:py-16 lg:py-16">
         <SectionHeading
           align="center"
           eyebrow={t('about.presence.eyebrow')}

@@ -19,7 +19,7 @@ export default function WhatWeDo() {
   const { t } = useI18n()
 
   return (
-    <Section className="py-0 sm:py-0" containerClassName="!max-w-none !px-0">
+    <Section className="py-0 sm:py-0 lg:py-0" containerClassName="!max-w-none !px-0">
       {/*
         Imagem "sangrada": ocupa a altura inteira da seção (topo ao fim) e encosta na borda esquerda da tela.
         O conteúdo da direita mantém o alinhamento do container do site (`max-w-site` + `px-6`).

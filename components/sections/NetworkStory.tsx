@@ -123,7 +123,7 @@ export default function NetworkStory({ map }: { map: ReactNode }) {
                 key={step}
                 data-step-index={index}
                 data-active={activeStep === index + 1}
-                className="group flex items-center gap-5 py-8 max-lg:min-h-[36vh] lg:min-h-[52vh] md:gap-5 xl:gap-7"
+                className="group flex items-center gap-5 py-8 max-lg:min-h-[clamp(13rem,30vh,20rem)] lg:min-h-[52vh] md:gap-5 xl:gap-7"
               >
                 <span
                   aria-hidden="true"

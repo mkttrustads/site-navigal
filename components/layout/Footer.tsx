@@ -28,18 +28,18 @@ export default function Footer() {
   const docSuffix = locale === 'pt' ? 'pt-br' : locale
   const privacyPolicyFile = `/documents/privacy-policy-${docSuffix}.pdf`
   const termsFile = `/documents/terms-of-use-${docSuffix}.pdf`
-  const legalLink = 'underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:text-white'
+  const legalLink = 'inline-flex min-h-11 items-center whitespace-nowrap underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:text-white'
   const year = new Date().getFullYear()
 
   const heading = 'eyebrow mb-5 border-b border-white/15 pb-3 text-white'
-  const link = 'text-base text-white/75 transition-colors hover:text-cobalto-claro'
+  const link = 'inline-flex min-h-11 items-center text-base text-white/75 transition-colors hover:text-cobalto-claro'
 
   return (
     <footer className="relative text-white [&_a:focus-visible]:outline-white">
       {/* Respiro vertical do conteúdo — topo: 80px (celular/tablet) e 96px (≥ lg); base, até a linha do
           copyright: 64px, 80px e 96px. Largura do contêiner e alinhamento das colunas não mudam. */}
-      <div className="mx-auto max-w-site px-6 pb-16 pt-20 sm:pb-20 lg:pb-24 lg:pt-24">
-        <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
+      <div className="mx-auto max-w-site px-6 pb-10 pt-14 sm:pb-16 sm:pt-20 lg:pb-24 lg:pt-24">
+        <div className="flex flex-col gap-10 sm:gap-12 lg:flex-row lg:justify-between">
           <Reveal className="flex max-w-sm flex-col gap-5">
             <Link href="/" aria-label={t('footer.homeLabel')} className="w-fit">
               <Image
@@ -55,7 +55,7 @@ export default function Footer() {
               href="https://trust.group"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 text-sm font-semibold text-white/70 transition-colors hover:text-white"
+              className="flex min-h-11 items-center gap-3 text-sm font-semibold text-white/70 transition-colors hover:text-white"
             >
               {t('footer.companyOf')}
               <Image
@@ -68,10 +68,10 @@ export default function Footer() {
             </a>
           </Reveal>
 
-          <div className="grid gap-10 sm:grid-cols-3 lg:grid-cols-[repeat(3,auto)] lg:gap-14">
+          <div className="grid gap-8 sm:grid-cols-3 sm:gap-10 lg:grid-cols-[repeat(3,auto)] lg:gap-14">
             <Reveal>
               <h3 className={heading}>Navigal</h3>
-              <ul className="space-y-3">
+              <ul>
                 {primaryNav.map((item) => (
                   <li key={item.id}>
                     <Link href={item.href} className={link}>
@@ -83,7 +83,7 @@ export default function Footer() {
             </Reveal>
             <Reveal>
               <h3 className={heading}>{t('common.industries')}</h3>
-              <ul className="space-y-3">
+              <ul>
                 {industries.slice(0, 6).map((industry) => (
                   <li key={industry.slug}>
                     <Link href={`/products?industry=${industry.slug}`} className={link}>
@@ -95,15 +95,15 @@ export default function Footer() {
             </Reveal>
             <Reveal>
               <h3 className={heading}>{t('footer.contact')}</h3>
-              <ul className="space-y-3 text-base text-white/75">
+              <ul className="text-base text-white/75">
                 <li>
-                  <a href={`mailto:${company.email}`} className="break-words transition-colors hover:text-cobalto-claro">
+                  <a href={`mailto:${company.email}`} className="inline-flex min-h-11 items-center break-words transition-colors hover:text-cobalto-claro">
                     {company.email}
                   </a>
                 </li>
                 {company.phones.map((phone) => (
                   <li key={phone.href}>
-                    <a href={phone.href} className="transition-colors hover:text-cobalto-claro">
+                    <a href={phone.href} className="inline-flex min-h-11 items-center transition-colors hover:text-cobalto-claro">
                       {phone.display}
                     </a>
                   </li>
@@ -123,12 +123,12 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <Reveal
           variant="fade"
-          className="mx-auto flex max-w-site flex-col gap-2 px-6 pb-28 pt-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between sm:pt-7"
+          className="mx-auto flex max-w-site flex-col gap-2 px-6 pb-24 sm:flex-wrap pt-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between sm:pt-7"
         >
           <p>
             © {year} {company.legalName}. {t('footer.rights')}
           </p>
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
             <a href={termsFile} target="_blank" rel="noopener noreferrer" className={legalLink}>
               {t('footer.termsOfUse')}
               <span className="sr-only"> ({t('footer.opensInNewTab')})</span>

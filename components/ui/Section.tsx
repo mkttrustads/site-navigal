@@ -23,7 +23,7 @@ const toneClasses: Record<NonNullable<SectionProps['tone']>, string> = {
 /** Mesmo ritmo vertical do site Trust Group, com container um pouco mais largo. */
 export default function Section({ children, tone = 'light', className, id, background, containerClassName, ...rest }: SectionProps) {
   return (
-    <section id={id} className={cn('relative overflow-hidden py-20 sm:py-28', toneClasses[tone], className)} {...rest}>
+    <section id={id} className={cn('relative overflow-hidden py-14 sm:py-24 lg:py-28', toneClasses[tone], className)} {...rest}>
       {background}
       <div className={cn('relative z-10 mx-auto max-w-site px-6', containerClassName)}>{children}</div>
     </section>

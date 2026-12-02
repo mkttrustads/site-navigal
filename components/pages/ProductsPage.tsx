@@ -39,13 +39,13 @@ export default function ProductsPage() {
       />
 
       {/* Texto de abertura agora vive na capa: o catálogo (tags de setor → produtos) começa direto. */}
-      <Section className="pt-12 sm:pt-16">
+      <Section className="pt-12 sm:pt-16 lg:pt-16">
         <Suspense fallback={null}>
           <ProductCatalog />
         </Suspense>
       </Section>
 
-      <Section tone="muted" className="py-16 sm:py-20">
+      <Section tone="muted" className="py-16 sm:py-20 lg:py-20">
         <Reveal className="flex flex-col gap-8 rounded-card border border-linha bg-white p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <p className="eyebrow text-cobalto">{t('products.onDemand.eyebrow')}</p>

@@ -105,7 +105,7 @@ export default function MarketOpportunity() {
         {t('market.highlight')}
       </Reveal>
 
-      <Reveal as="p" className="mt-8 max-w-3xl text-[0.6875rem] leading-relaxed text-suave/80">
+      <Reveal as="p" className="mt-8 max-w-3xl text-xs leading-relaxed text-suave">
         {t('market.sources')}
       </Reveal>
     </Section>

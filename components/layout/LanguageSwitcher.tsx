@@ -36,7 +36,7 @@ export default function LanguageSwitcher({ touch = false, className }: { touch?:
               className={cn(
                 'relative transition-colors after:absolute after:content-[""]',
                 // Área de toque maior sem mexer no espaçamento visual.
-                touch ? 'px-2 py-2.5 after:-inset-1' : 'after:-inset-x-1 after:-inset-y-2',
+                touch ? 'inline-flex min-h-11 min-w-11 items-center justify-center px-2' : 'after:-inset-x-1 after:-inset-y-2',
                 active ? 'text-white' : 'text-white/45 hover:text-white'
               )}
             >

@@ -107,17 +107,17 @@ function Banner({
           onClick={onClose}
           aria-label={t('cookies.dialog.close')}
           title={t('cookies.dialog.close')}
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-suave transition-colors hover:bg-off-white hover:text-preto"
+          className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full text-suave transition-colors hover:bg-off-white hover:text-preto"
         >
           <X aria-hidden="true" className="h-5 w-5" />
         </button>
       )}
-      <div className="mx-auto flex max-w-site flex-col gap-5 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+      <div className="mx-auto flex max-w-site flex-col gap-5 px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:pt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <div className="max-w-3xl">
           <h2 id={titleId} className="text-lg font-semibold leading-snug text-preto" style={{ fontWeight: 600 }}>
             {t('cookies.banner.title')}
           </h2>
-          <p className="mt-1.5 text-pretty text-base leading-relaxed text-suave">
+          <p className="mt-1.5 text-pretty text-sm leading-relaxed text-suave sm:text-base">
             {t('cookies.banner.body')}{' '}
             <a href={policyHref} target="_blank" rel="noopener noreferrer" className="text-cobalto underline underline-offset-4 hover:text-cobalto-escuro">
               {t('cookies.banner.policy')}
@@ -232,7 +232,7 @@ function PreferencesDialog({
             onClick={onClose}
             aria-label={t('cookies.dialog.close')}
             title={t('cookies.dialog.close')}
-            className="-mr-2 -mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-suave transition-colors hover:bg-off-white hover:text-preto"
+            className="-mr-3 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-suave transition-colors hover:bg-off-white hover:text-preto"
           >
             <X aria-hidden="true" className="h-5 w-5" />
           </button>

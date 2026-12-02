@@ -65,7 +65,7 @@ export default function PageHero({
                     <span aria-current="page">{crumb.name}</span>
                   ) : (
                     <>
-                      <Link href={crumb.path} className="transition-colors hover:text-white">
+                      <Link href={crumb.path} className="inline-flex min-h-11 items-center transition-colors hover:text-white">
                         {crumb.name}
                       </Link>
                       <span aria-hidden="true" className="text-white/40">

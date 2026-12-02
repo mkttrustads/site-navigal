@@ -38,12 +38,12 @@ export default function ContactPage() {
                 {t('contact.help')}
               </Reveal>
             </div>
-            <ul className="space-y-8 text-base">
+            <ul className="space-y-6 text-base sm:space-y-8">
               <Reveal as="li" className="flex gap-4">
                 <Mail aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-cobalto" />
                 <div>
                   <p className="font-semibold">{t('contact.email')}</p>
-                  <a href={`mailto:${company.email}`} className="text-suave transition hover:text-cobalto">
+                  <a href={`mailto:${company.email}`} className="inline-flex min-h-11 items-center text-suave transition hover:text-cobalto">
                     {company.email}
                   </a>
                 </div>
@@ -55,7 +55,7 @@ export default function ContactPage() {
                   <ul className="space-y-1">
                     {company.phones.map((phone) => (
                       <li key={phone.href}>
-                        <a href={phone.href} className="text-suave transition hover:text-cobalto">
+                        <a href={phone.href} className="inline-flex min-h-11 items-center text-suave transition hover:text-cobalto">
                           {phone.display}
                         </a>
                       </li>
