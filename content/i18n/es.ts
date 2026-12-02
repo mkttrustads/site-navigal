@@ -102,7 +102,7 @@ export const es: Translation = {
     'home.what.title': 'Nos encargamos de las etapas más complejas',
     'home.what.subtitle': 'Lo que suele frenar a los proveedores en Brasil, y cómo lo resolvemos como su socio comercial',
     'home.what.item1.title': 'Confiar en un nuevo socio',
-    'home.what.item1.desc': 'Respaldo de Trust Group: historial consistente de pagos puntuales, estados financieros auditados por una auditoría independiente y referencias bancarias.',
+    'home.what.item1.desc': 'Respaldo de Trust Group: 100% de pagos puntuales, estados financieros auditados (Dun & Bradstreet) y referencias bancarias.',
     'home.what.item2.title': 'Conocer al comprador',
     'home.what.item2.desc': 'Nuestro equipo comercial local y bilingüe encuentra compradores y verifica su licencia de importación, trayectoria e historial de pagos.',
     'home.what.item3.title': 'Impuestos complejos',
