@@ -59,7 +59,7 @@ export default function PageHero({
       )}
 
       <div className="relative mx-auto flex min-h-[24rem] max-w-site flex-col justify-end px-6 pb-16 pt-36 sm:min-h-[28rem] lg:min-h-[30rem]">
-        {/* Mesmo ritmo vertical da Hero da Home: breadcrumb → título (mt-7/8) < título → subtítulo (mt-8/10). */}
+        {/* Mesmo ritmo vertical da Hero da Home: breadcrumb → título (mt-7/8) < título → subtítulo (mt-6/7,5), ~25% menor que o anterior. */}
         <nav aria-label={t('a11y.breadcrumb')} className="enter-up">
           <ol className="eyebrow flex flex-wrap items-center gap-x-2 gap-y-1 text-cobalto-claro">
             {breadcrumb.map((crumb, index) => {
@@ -88,7 +88,7 @@ export default function PageHero({
         </h1>
         <p
           className={cn(
-            'enter-up mt-8 text-pretty text-lg leading-relaxed text-white/80 [--enter-delay:200ms] sm:mt-10 sm:text-xl',
+            'enter-up mt-6 text-pretty text-lg leading-relaxed text-white/80 [--enter-delay:200ms] sm:mt-[1.875rem] sm:text-xl',
             subtitleClassName
           )}
         >
