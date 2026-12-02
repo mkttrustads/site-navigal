@@ -96,7 +96,7 @@ export const trustGroupLines: { title: string; items: TrustGroupLine[] } = {
     {
       id: 'international-trading',
       name: 'International Trading',
-      description: 'Navigal — your gateway to industry and distributors in Brazil and LATAM.',
+      description: 'Your gateway to industry and distributors in Brazil and LATAM.',
       logo: { src: '/brand/navigal-logo.png', width: 809, height: 520 },
     },
     // TODO: logo da Pier8 (não está no projeto).

@@ -138,29 +138,38 @@ export function TrustGroupBlock({ className }: { className?: string }) {
           <Reveal as="h2" className="mt-4 text-lg leading-snug">
             {trustGroupLines.title}
           </Reveal>
-          <ul className="mt-4 divide-y divide-preto/10 border-y border-preto/10">
-            {trustGroupLines.items.map((line) => (
-              <Reveal as="li" key={line.id} className="flex flex-col gap-1.5 py-3 sm:flex-row sm:items-center sm:gap-5">
-                {/* Slot de logo de tamanho único (proporção preservada). Em sm+ o espaço é reservado mesmo sem
-                    logo, para nome e descrição ficarem alinhados entre as linhas. */}
-                <span className={cn('flex h-7 w-24 shrink-0 items-center sm:h-9 sm:w-28', !line.logo && 'hidden sm:flex')}>
-                  {line.logo && (
-                    <Image
-                      src={line.logo.src}
-                      alt=""
-                      width={line.logo.width}
-                      height={line.logo.height}
-                      sizes="112px"
-                      className="h-full w-full object-contain object-left"
-                    />
+          {/* Cards 2x2 (1 coluna no mobile). O slot de logo é sempre reservado, para os nomes alinharem na linha. */}
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {trustGroupLines.items.map((line) => {
+              const highlight = line.id === 'international-trading'
+              return (
+                <Reveal
+                  as="li"
+                  key={line.id}
+                  className={cn('flex flex-col rounded-card border p-5', highlight ? 'border-cobalto bg-white' : 'border-linha bg-off-white')}
+                >
+                  <span className="flex h-9 w-28 items-center">
+                    {line.logo && (
+                      <Image
+                        src={line.logo.src}
+                        alt=""
+                        width={line.logo.width}
+                        height={line.logo.height}
+                        sizes="112px"
+                        className="h-full w-full object-contain object-left"
+                      />
+                    )}
+                  </span>
+                  <span className="mt-3 text-base font-semibold">{line.name}</span>
+                  <span className="mt-1 text-[0.9375rem] leading-snug text-suave">{line.description}</span>
+                  {highlight && (
+                    <span className="mt-3 inline-flex w-fit rounded-full bg-preto px-3 py-1 text-xs font-semibold text-white">
+                      {t('trust.yourPartner')}
+                    </span>
                   )}
-                </span>
-                <span className="flex flex-col gap-0.5 sm:flex-1">
-                  <span className="text-base font-semibold">{line.name}</span>
-                  <span className="text-[0.9375rem] leading-snug text-suave">{line.description}</span>
-                </span>
-              </Reveal>
-            ))}
+                </Reveal>
+              )
+            })}
           </ul>
         </div>
 

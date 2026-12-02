@@ -252,6 +252,7 @@ export const pt: Translation = {
 
     'trust.eyebrow': 'Parte do Trust Group',
     'trust.imageAlt': 'Vista aérea de um centro logístico da Taglog no Brasil',
+    'trust.yourPartner': 'Seu parceiro',
     'trust.imageCaption': 'Estrutura da Taglog no Brasil',
     'trust.imageAlt2': 'Empilhadeira de contêineres movimentando um contêiner em terminal portuário',
     'trust.imageAlt3': 'Operador de armazém com tablet ao lado de empilhadeira e porta-paletes',
@@ -354,7 +355,7 @@ export const pt: Translation = {
       title: 'A Navigal faz parte da estrutura do Trust Group. Os clientes podem contratar soluções separadamente ou combiná-las de ponta a ponta.',
       items: {
         'foreign-trade': { name: 'Comércio Exterior', description: 'Serviços de importação e exportação e financiamento do comércio.' },
-        'international-trading': { name: 'Trading Internacional', description: 'Navigal — sua porta de entrada para a indústria e os distribuidores no Brasil e na LATAM.' },
+        'international-trading': { name: 'Trading Internacional', description: 'Sua porta de entrada para a indústria e os distribuidores no Brasil e na LATAM.' },
         'international-logistics': { name: 'Logística Internacional', description: 'Frete marítimo, aéreo e rodoviário, incluindo cargas de projeto.' },
         'national-logistics': { name: 'Logística Nacional', description: 'Mais de 80 mil m² de armazenagem e transporte rodoviário no Brasil.' },
       },
