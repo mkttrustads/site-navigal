@@ -30,14 +30,8 @@ export default function ContactPage() {
       <Section tone="marinho">
         <div className="grid gap-12 lg:grid-cols-[0.7fr_1.4fr] lg:gap-20">
           <aside className="space-y-10">
-            <div>
-              <Reveal as="p" className="eyebrow text-cobalto-claro">
-                {t('contact.getInTouch')}
-              </Reveal>
-              <Reveal as="h2" className="mt-4 text-[clamp(1.8rem,2.6vw,2.4rem)] text-white">
-                {t('contact.help')}
-              </Reveal>
-            </div>
+            {/* Título visível removido por design; mantido só para leitores de tela (hierarquia h1 → h2). */}
+            <h2 className="sr-only">{t('contact.help')}</h2>
             <ul className="space-y-6 text-base sm:space-y-8">
               <Reveal as="li" className="flex gap-4">
                 <Mail aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-cobalto-claro" />
