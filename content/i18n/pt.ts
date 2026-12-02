@@ -90,7 +90,7 @@ export const pt: Translation = {
     'home.hero.cta.supplier': 'Sou fornecedor',
     'home.hero.cta.import': 'Quero importar',
     'home.hero.cta.supplies': 'Preciso de insumos para meu negócio',
-    'home.hero.proof.label': 'Trust Group em números',
+    'home.hero.proof.label': 'Números do grupo',
     'home.hero.proof.ranking': 'importador químico do Brasil*',
     'home.hero.proof.years': 'anos de mercado (Trust Group)',
     'home.hero.proof.warehousing': 'de armazenagem em todo o Brasil',

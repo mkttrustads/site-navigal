@@ -131,13 +131,30 @@ export default function HomeHero() {
       </section>
 
       <div className="bg-[#071A33] text-white">
-        {/* Faixa de prova: banda própria logo abaixo da capa (fora da foto). 4 números (2×2 no celular), "Backed by" à direita (abaixo no celular). */}
-        <div className="mx-auto w-full max-w-site px-6 py-10 sm:py-12">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-            <ul
-              aria-label={t('home.hero.proof.label')}
-              className="grid grid-cols-2 gap-x-6 gap-y-8 lg:flex lg:gap-x-0"
-            >
+        {/* Faixa de prova: banda própria logo abaixo da capa (fora da foto). Identificação discreta no topo
+            ("Trust Group em números"), depois uma única linha: "Backed by" + logo à esquerda, seguidos dos 4 números
+            separados por linhas verticais. Abaixo de lg: "Backed by" + logo em linha própria, números em 2×2. */}
+        <div className="mx-auto w-full max-w-site px-6 py-8 sm:py-10">
+          <Reveal as="p" id="home-proof-label" className="mb-5 text-xs font-normal leading-none text-white/60 sm:mb-6">
+            {t('home.hero.proof.label')}
+          </Reveal>
+
+          <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-0">
+            <Reveal className="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-2.5 lg:pr-10">
+              <p className="text-sm text-white/85">{t('home.about.backedBy')}</p>
+              <Image
+                src="/brand/trust-group-horizontal-white.png"
+                alt="Trust Group"
+                width={1135}
+                height={294}
+                // Exibida com ~144px de largura: `sizes` evita servir/pré-carregar a versão de 1200–3840px.
+                sizes="144px"
+                loading="eager"
+                className="h-8 w-auto sm:h-9"
+              />
+            </Reveal>
+
+            <ul aria-labelledby="home-proof-label" className="grid grid-cols-2 gap-x-6 gap-y-7 lg:flex lg:gap-x-0">
               {proof.map((item) => (
                 <Reveal as="li" key={item.id} className="border-l border-white/25 pl-5 lg:pr-10">
                   <CountUp
@@ -150,20 +167,6 @@ export default function HomeHero() {
                 </Reveal>
               ))}
             </ul>
-
-            <Reveal className="flex flex-col gap-3 lg:items-end">
-              <p className="text-sm text-white/85">{t('home.about.backedBy')}</p>
-              <Image
-                src="/brand/trust-group-horizontal-white.png"
-                alt="Trust Group"
-                width={1135}
-                height={294}
-                // Exibida com ~144px de largura: `sizes` evita servir/pré-carregar a versão de 1200–3840px.
-                sizes="144px"
-                loading="eager"
-                className="h-8 w-auto self-start sm:h-9 lg:self-end"
-              />
-            </Reveal>
           </div>
 
           <Reveal as="p" className="mt-8 max-w-3xl text-xs leading-relaxed text-white/75">
