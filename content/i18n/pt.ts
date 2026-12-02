@@ -531,7 +531,7 @@ export const pt: Translation = {
       'sourcing': {
         title: 'Prospecção e negociação com fornecedores',
         description:
-          'Identificamos e desenvolvemos fabricantes qualificados na Ásia, na Europa e no Oriente Médio, e negociamos preço, prazos e condições de pagamento, com possibilidade de linha de crédito.',
+          'Identificamos e desenvolvemos fabricantes qualificados na Ásia, Europa e Oriente Médio, negociando preços competitivos, condições comerciais e de pagamento.',
       },
       'quality': {
         title: 'Avaliação da qualidade dos fornecedores',
@@ -542,21 +542,6 @@ export const pt: Translation = {
         title: 'Gestão de processos',
         description:
           'Gerenciamos todo o trânsito internacional até a chegada ao porto de destino, com acompanhamento de KPIs em relação ao SLA acordado.',
-      },
-      'door-to-door': {
-        title: 'Controle porta a porta',
-        description:
-          'Retirada no porto, armazenagem e entrega no destino final por meio do Trust Group, com um único ponto de contato para toda a operação.',
-      },
-      'on-demand': {
-        title: 'Sourcing sob demanda',
-        description:
-          'Procura um produto fora do nosso portfólio, mesmo em outro segmento? Localizamos os fornecedores que melhor atendem à sua especificação.',
-      },
-      'accessory': {
-        title: 'Serviços acessórios',
-        description:
-          'Auditoria de fornecedores, consolidação de fornecedores, testes laboratoriais e inspeção de produtos, disponíveis como serviços independentes.',
       },
     },
     accessoryServices: {'audit': 'Auditoria de fornecedores', 'consolidation': 'Consolidação de fornecedores', 'lab': 'Testes laboratoriais', 'inspection': 'Inspeção de produtos'},
