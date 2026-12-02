@@ -59,7 +59,7 @@ export const offices: Office[] = [
     id: 'brazil',
     country: 'Brazil', role: 'Commercial & operations team',
     detail: 'Close to industrial buyers across Latin America',
-    imageAlt: 'Container port at dusk, representing Navigal’s operations in Brazil',
+    imageAlt: 'Container ship being loaded at a port terminal at dusk, representing Navigal’s operations in Brazil',
     image: '/images/offices/brazil.webp',
   },
 ]
