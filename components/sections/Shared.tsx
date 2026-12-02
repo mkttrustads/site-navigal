@@ -257,6 +257,12 @@ const STACKED: { id: keyof typeof brazilMap.pins; name: string }[] = [
   { id: 'garuva', name: 'Garuva' },
   { id: 'itajai', name: 'Itajaí' },
 ]
+const BOTH_GAP = 1.1
+/** Deslocamento horizontal do marcador quando a cidade tem escritório e armazém ao mesmo tempo. */
+function dx(id: string, kind: 'office' | 'warehouse') {
+  const both = (OFFICES as readonly string[]).includes(id) && (WAREHOUSES as readonly string[]).includes(id)
+  return both ? (kind === 'office' ? -BOTH_GAP : BOTH_GAP) : 0
+}
 const STACK_X = 52
 const STACK_Y0 = 49.6
 const STACK_STEP = 3.3
@@ -275,7 +281,7 @@ function GroupMap() {
               const y = STACK_Y0 + i * STACK_STEP
               return (
                 <g key={c.id}>
-                  <line x1={pins[c.id].x} y1={pins[c.id].y} x2={STACK_X - 0.4} y2={y - 0.7} stroke="#7A828C" strokeWidth="0.15" />
+                  <line x1={pins[c.id].x + Math.max(dx(c.id, 'office'), dx(c.id, 'warehouse'))} y1={pins[c.id].y} x2={STACK_X - 0.4} y2={y - 0.7} stroke="#7A828C" strokeWidth="0.15" />
                   <text x={STACK_X} y={y}>
                     {c.name}
                   </text>
@@ -292,11 +298,12 @@ function GroupMap() {
               Serra
             </text>
           </g>
+          {/* Cidade com os dois marcadores (Itajaí): preto à esquerda, amarelo à direita, lado a lado. */}
           {OFFICES.map((id) => (
-            <circle key={id} cx={pins[id].x} cy={pins[id].y} r="0.9" fill="#0D0D0D" stroke="#fff" strokeWidth="0.3" />
+            <circle key={id} cx={pins[id].x + dx(id, 'office')} cy={pins[id].y} r="0.9" fill="#0D0D0D" stroke="#fff" strokeWidth="0.3" />
           ))}
           {WAREHOUSES.map((id) => (
-            <circle key={id} cx={pins[id].x} cy={pins[id].y} r={id === 'itajai' ? 0.75 : 1} fill="#F5B800" stroke="#0D0D0D" strokeWidth="0.3" />
+            <circle key={id} cx={pins[id].x + dx(id, 'warehouse')} cy={pins[id].y} r="1" fill="#F5B800" stroke="#0D0D0D" strokeWidth="0.3" />
           ))}
         </svg>
       </Reveal>
