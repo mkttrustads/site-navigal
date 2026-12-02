@@ -245,15 +245,21 @@ export function TrustGroupBlock({ className }: { className?: string }) {
 }
 
 // Marcadores do mapa (unidades do SVG, ver content/brazil-map.ts). Itajaí é matriz da Taglog e escritório do grupo.
+// Escritórios = escritórios comerciais e filiais do Trust Group no Brasil (Wilmington/DE fica fora do mapa).
 const WAREHOUSES = ['sumare', 'garuva', 'itajai', 'cabo'] as const
-const OFFICES = ['saoPaulo', 'itajai', 'portoVelho'] as const
-// Cidades do Sudeste/Sul ficam coladas na costa: rótulos empilhados no mar, com linha-guia até o ponto.
-const STACKED: { id: keyof typeof brazilMap.pins; name: string; y: number }[] = [
-  { id: 'sumare', name: 'Sumaré', y: 45.2 },
-  { id: 'saoPaulo', name: 'São Paulo', y: 48.4 },
-  { id: 'garuva', name: 'Garuva', y: 52.4 },
-  { id: 'itajai', name: 'Itajaí', y: 56 },
+const OFFICES = ['saoPaulo', 'itajai', 'portoVelho', 'cambui', 'serra'] as const
+// Cidades do Sudeste/Sul ficam coladas na costa: rótulos empilhados no mar (de cima para baixo, na ordem da latitude),
+// com linha-guia até o ponto. Os demais rótulos ficam ao lado do próprio ponto.
+const STACKED: { id: keyof typeof brazilMap.pins; name: string }[] = [
+  { id: 'cambui', name: 'Cambuí' },
+  { id: 'sumare', name: 'Sumaré' },
+  { id: 'saoPaulo', name: 'São Paulo' },
+  { id: 'garuva', name: 'Garuva' },
+  { id: 'itajai', name: 'Itajaí' },
 ]
+const STACK_X = 52
+const STACK_Y0 = 49.6
+const STACK_STEP = 3.3
 
 /** Mapa pontilhado do Brasil: armazéns da Taglog (amarelo) e escritórios do Trust Group (preto). */
 function GroupMap() {
@@ -265,19 +271,25 @@ function GroupMap() {
         <Image src="/brand/brazil-dot-map.svg" alt="" fill unoptimized sizes="448px" />
         <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full" role="img" aria-label={t('trust.map.label')}>
           <g className="text-[2.1px] font-medium" fill="#0D0D0D" stroke="#fff" strokeWidth="0.9" paintOrder="stroke" strokeLinejoin="round">
-            {STACKED.map((c) => (
-              <g key={c.id}>
-                <line x1={pins[c.id].x} y1={pins[c.id].y} x2={50.6} y2={c.y - 0.7} stroke="#7A828C" strokeWidth="0.15" />
-                <text x={51} y={c.y}>
-                  {c.name}
-                </text>
-              </g>
-            ))}
+            {STACKED.map((c, i) => {
+              const y = STACK_Y0 + i * STACK_STEP
+              return (
+                <g key={c.id}>
+                  <line x1={pins[c.id].x} y1={pins[c.id].y} x2={STACK_X - 0.4} y2={y - 0.7} stroke="#7A828C" strokeWidth="0.15" />
+                  <text x={STACK_X} y={y}>
+                    {c.name}
+                  </text>
+                </g>
+              )
+            })}
             <text x={pins.cabo.x - 1.8} y={pins.cabo.y + 0.7} textAnchor="end">
               Cabo de Sto. Agostinho
             </text>
             <text x={pins.portoVelho.x + 1.8} y={pins.portoVelho.y + 0.7}>
               Porto Velho
+            </text>
+            <text x={pins.serra.x + 1.8} y={pins.serra.y + 0.7}>
+              Serra
             </text>
           </g>
           {OFFICES.map((id) => (

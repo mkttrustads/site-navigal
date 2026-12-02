@@ -1,23 +1,22 @@
 // Gera o mapa pontilhado do Brasil usado no bloco "Part of Trust Group" (About):
-//   public/brand/brazil-dot-map.svg  (América do Sul em cinza, Brasil em azul)
+//   public/brand/brazil-dot-map.svg  (somente o Brasil, em azul)
 //   content/brazil-map.ts            (dimensões e posição dos pontos, em unidades do SVG)
 // Rodar manualmente (`node scripts/gen-brazil-map.cjs`) só se as cidades ou a região mudarem.
 const fs = require('fs')
 const path = require('path')
 const DottedMap = require('dotted-map').default
 
-const region = { lat: { min: -35, max: 6 }, lng: { min: -75, max: -32 } }
+const region = { lat: { min: -34, max: 5.5 }, lng: { min: -74, max: -34 } }
 const opts = { height: 70, grid: 'diagonal', region }
-const all = new DottedMap(opts)
 const bra = new DottedMap({ ...opts, countries: ['BRA'] })
 const inner = (m, color) =>
   m.getSVG({ radius: 0.3, color, shape: 'circle', backgroundColor: 'transparent' }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
 
-const { width, height } = all.image
+const { width, height } = bra.image
 // Enxuga: cada ponto vira um traço de comprimento zero com ponta redonda (um único <path> por cor).
 const slim = (m, color) =>
   `<path stroke="${color}" stroke-width="0.6" stroke-linecap="round" d="${[...inner(m, color).matchAll(/cx="([\d.]+)" cy="([\d.]+)"/g)].map((c) => `M${c[1]} ${c[2]}h0`).join('')}"/>`
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${slim(all, '#C9D0D8')}${slim(bra, '#2F5DA8')}</svg>`
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${slim(bra, '#2F5DA8')}</svg>`
 fs.writeFileSync(path.join(__dirname, '../public/brand/brazil-dot-map.svg'), svg)
 
 const cities = {
@@ -27,10 +26,12 @@ const cities = {
   saoPaulo: [-23.55, -46.63],
   cabo: [-8.29, -35.03],
   portoVelho: [-8.76, -63.9],
+  cambui: [-22.61, -46.05],
+  serra: [-20.12, -40.31],
 }
 const pins = Object.fromEntries(
   Object.entries(cities).map(([k, [lat, lng]]) => {
-    const p = all.getPin({ lat, lng })
+    const p = bra.getPin({ lat, lng })
     return [k, { x: +p.x.toFixed(2), y: +p.y.toFixed(2) }]
   }),
 )
