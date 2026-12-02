@@ -59,7 +59,7 @@ export const offices: Office[] = [
     id: 'brazil',
     country: 'Brazil', role: 'Commercial & operations team',
     detail: 'Close to industrial buyers across Latin America',
-    imageAlt: 'Aerial view of a Taglog logistics center beside the river and port area in Santa Catarina, Brazil',
+    imageAlt: 'Container ship being loaded at a port terminal at dusk, representing Navigal’s operations in Brazil',
     image: '/images/offices/brazil.webp',
   },
 ]
