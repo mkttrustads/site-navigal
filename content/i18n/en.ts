@@ -80,9 +80,10 @@ export const ui = {
   // Home
   'home.hero.title': 'We connect global suppliers to Latin American industry',
   'home.hero.subtitle':
-    'Navigal is the trading company of Trust Group. We buy from you, develop demand with manufacturers and distributors in Brazil and LATAM, and Trust Group handles the import.',
+    'We connect international suppliers with manufacturers and distributors across Latin America, managing commercial relationships and enabling access to global industrial raw materials.',
   'home.hero.cta.supplier': 'I’m a supplier',
   'home.hero.cta.import': 'I want to import',
+  'home.hero.cta.supplies': 'I need supplies for my business',
   'home.hero.proof.label': 'Trust Group in numbers',
   'home.hero.proof.ranking': 'chemical importer in Brazil*',
   'home.hero.proof.years': 'years in the market (Trust Group)',

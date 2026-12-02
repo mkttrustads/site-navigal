@@ -94,12 +94,12 @@ export default function HomeHero() {
                 {t('home.hero.subtitle')}
               </p>
 
-              {/* Mesma altura, mesma largura mínima e mesma borda: um é cheio e o outro vazado, nenhum "maior". */}
+              {/* Mesma altura e borda (um cheio, outro vazado). Largura acompanha o texto: sem quebra de linha de sm para cima; no celular, largura total. */}
               <div className="enter-up mt-8 flex flex-col gap-3 [--enter-delay:200ms] sm:mt-10 sm:flex-row sm:gap-4">
                 <Button
                   href="/suppliers"
                   data-cta="hero-supplier"
-                  className={`w-full border border-cobalto sm:w-auto sm:min-w-[14rem] ${focusRing}`}
+                  className={`w-full border border-cobalto sm:w-auto sm:min-w-[14rem] sm:whitespace-nowrap ${focusRing}`}
                 >
                   {t('home.hero.cta.supplier')}
                 </Button>
@@ -107,9 +107,9 @@ export default function HomeHero() {
                   href="/contact?type=quote#contact-form"
                   variant="outline"
                   data-cta="hero-import"
-                  className={`w-full sm:w-auto sm:min-w-[14rem] ${focusRing}`}
+                  className={`w-full sm:w-auto sm:min-w-[14rem] sm:whitespace-nowrap ${focusRing}`}
                 >
-                  {t('home.hero.cta.import')}
+                  {t('home.hero.cta.supplies')}
                 </Button>
               </div>
             </div>
