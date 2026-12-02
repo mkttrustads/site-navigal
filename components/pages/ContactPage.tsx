@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { Suspense } from 'react'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import PageHero from '@/components/ui/PageHero'
@@ -49,6 +50,7 @@ export default function ContactPage() {
                     {company.phones.map((phone) => (
                       <li key={phone.href}>
                         <a href={phone.href} className="inline-flex min-h-11 items-center text-white/75 transition hover:text-white">
+                          <Image src="/icons/flag-br.svg" alt="Brasil" width={20} height={14} className="mr-2 h-3.5 w-5 shrink-0" />
                           {phone.display}
                         </a>
                       </li>

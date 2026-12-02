@@ -15,7 +15,7 @@ export const company = {
   founded: 2024,
   email: 'contact@navigal-ts.com',
   // Número único, igual em todos os idiomas (sem rótulo de região).
-  phones: [{ display: '🇧🇷 +55 (47) 98844-9269', href: 'tel:+5547988449269' }],
+  phones: [{ display: '+55 (47) 98844-9269', href: 'tel:+5547988449269' }],
   address: {
     lines: ['Office No. TI-4F-11, RAKEZ Amenity Center', 'Al Hamra Industrial Zone FZ', 'Ras Al Khaimah, United Arab Emirates'],
   },

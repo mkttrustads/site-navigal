@@ -122,7 +122,7 @@ o envio falha com mensagem e o link de e-mail como alternativa.
 ## Pendências para validar com o Marketing
 
 - **Idioma:** PT-BR e ES foram adicionados (o Brand Persona pedia só inglês). As traduções não passaram por revisão nativa: validar com o Marketing, em especial slogan, notas regulatórias e termos técnicos.
-- **Telefone:** número único 🇧🇷 +55 (47) 98844-9269, igual em EN/PT/ES.
+- **Telefone:** número único +55 (47) 98844-9269, igual em EN/PT/ES.
 - **Escritórios:** EAU (sede) e Brasil. Panamá e Miami foram removidos da seção Presença global.
 - **Números:** alinhados à apresentação para fornecedores v4 (ver `docs/alinhamento-v4.md`); "14M+ investido em tecnologia" não publicado (moeda indefinida).
 - **Fichas técnicas corrigidas** em relação ao Book de serviços (ver comentário no topo de `content/products.ts`):
