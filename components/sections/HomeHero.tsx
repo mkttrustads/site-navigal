@@ -90,7 +90,7 @@ export default function HomeHero() {
             <div className="flex min-w-0 flex-col justify-center">
               <h1 className="enter-up hero-title-home max-w-[16em] text-balance">{t('home.hero.title')}</h1>
 
-              <p className="enter-up mt-6 max-w-[66rem] text-pretty text-base leading-relaxed text-white/90 [--enter-delay:100ms] sm:mt-8 sm:text-lg">
+              <p className="enter-up mt-[1.125rem] max-w-[66rem] text-pretty text-base leading-relaxed text-white/90 [--enter-delay:100ms] sm:mt-6 sm:text-lg">
                 {t('home.hero.subtitle')}
               </p>
 
