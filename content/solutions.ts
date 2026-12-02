@@ -3,7 +3,7 @@
 // tradução para o espanhol do site antigo (servicios accesorios) e página
 // Trading Internacional do site Trust Group.
 
-export type SolutionId = 'sourcing' | 'quality' | 'process' | 'door-to-door' | 'on-demand' | 'accessory'
+export type SolutionId = 'sourcing' | 'quality' | 'process'
 export type Solution = { id: SolutionId; icon: string; title: string; description: string }
 
 export const solutions: Solution[] = [
@@ -12,7 +12,7 @@ export const solutions: Solution[] = [
     icon: 'search',
     title: 'Supplier sourcing & negotiation',
     description:
-      'We identify and develop qualified manufacturers in Asia, Europe and the Middle East, and negotiate price, terms and payment conditions, with the possibility of a credit line.',
+      'We identify and develop qualified manufacturers across Asia, Europe and the Middle East, negotiating competitive prices, commercial terms and payment conditions.',
   },
   {
     id: 'quality',
@@ -27,27 +27,6 @@ export const solutions: Solution[] = [
     title: 'Process management',
     description:
       'We manage the entire international transit until arrival at the destination port, with KPI tracking against the agreed SLA.',
-  },
-  {
-    id: 'door-to-door',
-    icon: 'truck',
-    title: 'Door-to-door control',
-    description:
-      'Port collection, storage and delivery to the final destination through Trust Group, with a single point of contact for the whole operation.',
-  },
-  {
-    id: 'on-demand',
-    icon: 'network',
-    title: 'On-demand sourcing',
-    description:
-      'Looking for a product outside our portfolio, even in another segment? We locate the suppliers that best match your specification.',
-  },
-  {
-    id: 'accessory',
-    icon: 'clipboard',
-    title: 'Accessory services',
-    description:
-      'Supplier audits, supplier consolidation, laboratory testing and product inspection, available as stand-alone services.',
   },
 ]
 

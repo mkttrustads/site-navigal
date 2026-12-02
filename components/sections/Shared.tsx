@@ -20,7 +20,7 @@ export function SolutionsGrid({ limit }: { limit?: number }) {
   } = useI18n()
   const items = limit ? solutions.slice(0, limit) : solutions
   return (
-    <div className="grid gap-px overflow-hidden rounded-card border border-linha bg-linha sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-px overflow-hidden rounded-card border border-linha bg-linha lg:grid-cols-3">
       {items.map((solution, index) => (
         <Reveal key={solution.id} className="group relative flex flex-col bg-white p-8 transition-colors hover:bg-off-white">
           <span className="stat-numeral absolute right-8 top-8 text-sm font-semibold text-preto/25">
