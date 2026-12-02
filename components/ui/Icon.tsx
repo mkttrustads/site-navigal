@@ -28,6 +28,7 @@ import {
   Trophy,
   Truck,
   Users,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -63,6 +64,7 @@ const icons: Record<string, LucideIcon> = {
   trophy: Trophy,
   truck: Truck,
   users: Users,
+  wallet: Wallet,
 }
 
 export default function Icon({ name, className }: { name: string; className?: string }) {
