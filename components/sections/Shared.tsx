@@ -93,8 +93,8 @@ export function BigNumbersBlock({ className }: { className?: string }) {
   } = useI18n()
   return (
     <div className={className}>
-      <div className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:grid-cols-7 lg:gap-x-5">
-        {bigNumbers.map((item) => (
+      <div className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:gap-x-5">
+        {bigNumbers.filter((item) => item.inGroupBlock).map((item) => (
           <Reveal key={item.id} className="flex flex-col">
             <CountUp
               to={item.count}
@@ -140,16 +140,34 @@ export function TrustGroupBlock({ className }: { className?: string }) {
           </Reveal>
           <ul className="mt-4 divide-y divide-preto/10 border-y border-preto/10">
             {trustGroupLines.items.map((line) => (
-              <Reveal as="li" key={line.id} className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:gap-6">
-                <span className="text-base font-semibold sm:w-48 sm:shrink-0">{line.name}</span>
-                <span className="text-[0.9375rem] leading-snug text-suave">{line.description}</span>
+              <Reveal as="li" key={line.id} className="flex flex-col gap-1.5 py-3 sm:flex-row sm:items-center sm:gap-5">
+                {/* Slot de logo de tamanho único (proporção preservada). Em sm+ o espaço é reservado mesmo sem
+                    logo, para nome e descrição ficarem alinhados entre as linhas. */}
+                <span className={cn('flex h-7 w-24 shrink-0 items-center sm:h-9 sm:w-28', !line.logo && 'hidden sm:flex')}>
+                  {line.logo && (
+                    <Image
+                      src={line.logo.src}
+                      alt=""
+                      width={line.logo.width}
+                      height={line.logo.height}
+                      sizes="112px"
+                      className="h-full w-full object-contain object-left"
+                    />
+                  )}
+                </span>
+                <span className="flex flex-col gap-0.5 sm:flex-1">
+                  <span className="text-base font-semibold">{line.name}</span>
+                  <span className="text-[0.9375rem] leading-snug text-suave">{line.description}</span>
+                </span>
               </Reveal>
             ))}
           </ul>
         </div>
 
-        {/* Montagem: foto larga em cima, duas menores lado a lado. Mesmos cantos e espaçamento. */}
-        <div className="mx-auto grid w-full max-w-2xl grid-cols-2 gap-3 sm:gap-4 lg:min-h-[24rem] lg:max-w-none lg:grid-rows-[3fr_2fr]">
+        {/* Montagem: foto larga em cima, duas menores lado a lado. Mesmos cantos e espaçamento.
+            A legenda abaixo deixa explícito que as fotos são da Taglog (contexto, não título). */}
+        <figure className="mx-auto flex w-full max-w-2xl flex-col gap-2.5 lg:max-w-none">
+        <div className="grid flex-1 grid-cols-2 gap-3 sm:gap-4 lg:min-h-[24rem] lg:grid-rows-[3fr_2fr]">
           <Reveal className="relative col-span-2 aspect-[2.2/1] overflow-hidden lg:aspect-auto rounded-card">
             <Image
               src="/images/trust-group-warehouse-aerial.jpg"
@@ -158,15 +176,6 @@ export function TrustGroupBlock({ className }: { className?: string }) {
               sizes="(min-width: 1024px) 540px, (min-width: 672px) 672px, 100vw"
               className="object-cover object-[50%_60%]"
             />
-            <div className="absolute bottom-0 left-0 rounded-tr-card bg-white px-4 py-2.5 sm:px-5 sm:py-3">
-              <Image
-                src="/brand/trust-group-horizontal.png"
-                alt="Trust Group"
-                width={1134}
-                height={294}
-                className="h-6 w-auto sm:h-7"
-              />
-            </div>
           </Reveal>
           <Reveal className="relative aspect-[16/10] overflow-hidden rounded-card lg:aspect-auto">
             <Image
@@ -187,6 +196,10 @@ export function TrustGroupBlock({ className }: { className?: string }) {
             />
           </Reveal>
         </div>
+        <Reveal as="figcaption" className="text-xs leading-snug text-suave">
+          {t('trust.imageCaption')}
+        </Reveal>
+        </figure>
       </div>
     </div>
   )

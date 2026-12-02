@@ -65,27 +65,43 @@ export type BigNumber = {
   suffix: string
   label: string
   footnote?: boolean
+  /** Indicador exibido no bloco "Part of Trust Group" (About). Os demais continuam disponíveis para outras seções (ex.: hero da Home). */
+  inGroupBlock?: boolean
 }
 export const bigNumbers: BigNumber[] = [
-  { id: 'years', icon: 'medal', prefix: '', count: 20, suffix: '+', label: 'Years in the market' },
-  { id: 'people', icon: 'users', prefix: '', count: 300, suffix: '+', label: 'People across the group' },
+  { id: 'years', icon: 'medal', prefix: '', count: 20, suffix: '+', label: 'Years in the market', inGroupBlock: true },
+  { id: 'people', icon: 'users', prefix: '', count: 300, suffix: '+', label: 'People across the group', inGroupBlock: true },
   { id: 'warehousing', icon: 'package', prefix: '', count: 80, suffix: 'k+ m²', label: 'Of warehousing' },
   { id: 'routes', icon: 'route', prefix: '', count: 65, suffix: '+', label: 'International routes' },
   { id: 'certifications', icon: 'badgeCheck', prefix: '', count: 10, suffix: '+', label: 'Certifications and seals' },
-  { id: 'ranking', icon: 'trophy', prefix: 'Top ', count: 35, suffix: '', label: 'Chemical importers in Brazil*', footnote: true },
-  { id: 'revenue', icon: 'barChart', prefix: '$', count: 180, suffix: 'M+', label: 'Trust Group revenue in 2024' },
+  { id: 'ranking', icon: 'trophy', prefix: 'Top ', count: 35, suffix: '', label: 'Chemical importers in Brazil*', footnote: true, inGroupBlock: true },
+  { id: 'revenue', icon: 'barChart', prefix: '$', count: 180, suffix: 'M+', label: 'Trust Group revenue in 2026', inGroupBlock: true },
 ]
 
-// Slide 4: "Five companies working together so every operation runs end to end".
-export type TrustGroupLineId = 'foreign-trade' | 'international-trading' | 'international-logistics' | 'national-logistics' | 'global-brands'
-export type TrustGroupLine = { id: TrustGroupLineId; name: string; description: string }
+// Bloco "Part of Trust Group" (About): 4 frentes do grupo, conforme o slide institucional.
+// `logo` é opcional e fica fora das traduções (marca não se traduz). Pier8 e Taglog ainda não têm arquivo em
+// /public/brand: ao adicioná-los, basta preencher `logo` no item correspondente.
+export type TrustGroupLineId = 'foreign-trade' | 'international-trading' | 'international-logistics' | 'national-logistics'
+export type TrustGroupLogo = { src: string; width: number; height: number }
+export type TrustGroupLine = { id: TrustGroupLineId; name: string; description: string; logo?: TrustGroupLogo }
 export const trustGroupLines: { title: string; items: TrustGroupLine[] } = {
-  title: 'Five companies working together so every operation runs end to end',
+  title: 'Navigal is part of Trust Group’s infrastructure. Customers can hire solutions separately or combine them end to end.',
   items: [
-    { id: 'foreign-trade', name: 'Foreign Trade', description: 'Import/export services and trade finance' },
-    { id: 'international-trading', name: 'International Trading', description: 'Navigal' },
-    { id: 'international-logistics', name: 'International Logistics', description: 'Sea, air and road freight, including project cargo' },
-    { id: 'national-logistics', name: 'National Logistics', description: 'Warehouses and road transport across Brazil' },
-    { id: 'global-brands', name: 'Global Brands Management', description: 'Expansion of international brands in Brazil' },
+    {
+      id: 'foreign-trade',
+      name: 'Foreign Trade',
+      description: 'Import and export services and trade finance.',
+      logo: { src: '/brand/trust-group-horizontal.png', width: 1134, height: 294 },
+    },
+    {
+      id: 'international-trading',
+      name: 'International Trading',
+      description: 'Navigal — your gateway to industry and distributors in Brazil and LATAM.',
+      logo: { src: '/brand/navigal-logo.png', width: 809, height: 520 },
+    },
+    // TODO: logo da Pier8 (não está no projeto).
+    { id: 'international-logistics', name: 'International Logistics', description: 'Sea, air and road freight, including project cargo.' },
+    // TODO: logo da Taglog (não está no projeto).
+    { id: 'national-logistics', name: 'National Logistics', description: '80k+ m² of warehousing and road transport in Brazil.' },
   ],
 }
