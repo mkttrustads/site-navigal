@@ -9,6 +9,8 @@ import Icon from '@/components/ui/Icon'
 import { Reveal } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 import { cn } from '@/lib/utils'
+import { brazilMap } from '@/content/brazil-map'
+import { verifyUs } from '@/content/site'
 
 // Seções reaproveitadas em mais de uma página.
 
@@ -227,7 +229,100 @@ export function TrustGroupBlock({ className }: { className?: string }) {
         </Reveal>
         </figure>
       </div>
+
+      {/* Presença no Brasil (mapa) + como verificar a Navigal e o Trust Group. Mesmas colunas da grade acima. */}
+      <div className="mt-12 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        <GroupMap />
+        <VerifyBox />
+      </div>
     </div>
+  )
+}
+
+// Marcadores do mapa (unidades do SVG, ver content/brazil-map.ts). Itajaí é matriz da Taglog e escritório do grupo.
+const WAREHOUSES = ['sumare', 'garuva', 'itajai', 'cabo'] as const
+const OFFICES = ['saoPaulo', 'itajai', 'portoVelho'] as const
+// Cidades do Sudeste/Sul ficam coladas na costa: rótulos empilhados no mar, com linha-guia até o ponto.
+const STACKED: { id: keyof typeof brazilMap.pins; name: string; y: number }[] = [
+  { id: 'sumare', name: 'Sumaré', y: 45.2 },
+  { id: 'saoPaulo', name: 'São Paulo', y: 48.4 },
+  { id: 'garuva', name: 'Garuva', y: 52.4 },
+  { id: 'itajai', name: 'Itajaí', y: 56 },
+]
+
+/** Mapa pontilhado do Brasil: armazéns da Taglog (amarelo) e escritórios do Trust Group (preto). */
+function GroupMap() {
+  const { t } = useI18n()
+  const { width, height, pins } = brazilMap
+  return (
+    <figure className="mx-auto w-full max-w-md lg:mx-0">
+      <Reveal className="relative" style={{ aspectRatio: `${width} / ${height}` }}>
+        <Image src="/brand/brazil-dot-map.svg" alt="" fill unoptimized sizes="448px" />
+        <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full" role="img" aria-label={t('trust.map.label')}>
+          <g className="text-[2.1px] font-medium" fill="#0D0D0D" stroke="#fff" strokeWidth="0.9" paintOrder="stroke" strokeLinejoin="round">
+            {STACKED.map((c) => (
+              <g key={c.id}>
+                <line x1={pins[c.id].x} y1={pins[c.id].y} x2={50.6} y2={c.y - 0.7} stroke="#7A828C" strokeWidth="0.15" />
+                <text x={51} y={c.y}>
+                  {c.name}
+                </text>
+              </g>
+            ))}
+            <text x={pins.cabo.x - 1.8} y={pins.cabo.y + 0.7} textAnchor="end">
+              Cabo de Sto. Agostinho
+            </text>
+            <text x={pins.portoVelho.x + 1.8} y={pins.portoVelho.y + 0.7}>
+              Porto Velho
+            </text>
+          </g>
+          {OFFICES.map((id) => (
+            <circle key={id} cx={pins[id].x} cy={pins[id].y} r="0.9" fill="#0D0D0D" stroke="#fff" strokeWidth="0.3" />
+          ))}
+          {WAREHOUSES.map((id) => (
+            <circle key={id} cx={pins[id].x} cy={pins[id].y} r={id === 'itajai' ? 0.75 : 1} fill="#F5B800" stroke="#0D0D0D" strokeWidth="0.3" />
+          ))}
+        </svg>
+      </Reveal>
+      <figcaption className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-suave">
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="h-3 w-3 rounded-full border border-preto bg-[#F5B800]" />
+          {t('trust.map.warehouses')}
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="h-3 w-3 rounded-full bg-preto" />
+          {t('trust.map.offices')}
+        </span>
+      </figcaption>
+    </figure>
+  )
+}
+
+/** Box "How to verify us": identificadores oficiais da Navigal (contraparte) e do Trust Group. */
+function VerifyBox() {
+  const { t } = useI18n()
+  return (
+    <Reveal className="rounded-card bg-cobalto p-6 text-white sm:p-8">
+      <h3 className="text-xl font-semibold text-white">{t('trust.verify.title')}</h3>
+      <dl className="mt-5 space-y-5 text-[0.9375rem] leading-snug">
+        <div>
+          <dt className="font-semibold">{t('trust.verify.navigal')}</dt>
+          <dd className="mt-1 text-white/85">
+            {t('trust.verify.rakez')} {verifyUs.navigal.rakez}
+            <br />
+            D-U-N-S {verifyUs.navigal.duns}
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold">{t('trust.verify.trustGroup')}</dt>
+          <dd className="mt-1 text-white/85">
+            CNPJ {verifyUs.trustGroup.cnpj}
+            <br />
+            D-U-N-S {verifyUs.trustGroup.duns}
+          </dd>
+        </div>
+      </dl>
+      <p className="mt-5 border-t border-white/25 pt-4 text-sm text-white/85">{t('trust.verify.footer')}</p>
+    </Reveal>
   )
 }
 

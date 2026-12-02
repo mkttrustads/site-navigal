@@ -127,3 +127,9 @@ export const trustGroupLines: { title: string; items: TrustGroupLine[] } = {
     },
   ],
 }
+
+// Box "How to verify us" (bloco Part of Trust Group). Identificadores oficiais: não se traduzem.
+export const verifyUs = {
+  navigal: { rakez: 'ICC20211152', duns: '85-008-9656' },
+  trustGroup: { cnpj: '07.426.908/0001-00', duns: '91-463-0637' },
+}
