@@ -170,7 +170,7 @@ export default function HomeHero() {
                   </Reveal>
                 ))}
               </ul>
-              <Reveal as="p" className="mt-4 ml-[calc(1.25rem+1px)] text-xs leading-relaxed text-white/75">
+              <Reveal as="p" className="mt-4 ml-[calc(1.25rem+1px)] text-xs leading-relaxed text-white/60">
                 {rankingFootnote}
               </Reveal>
             </div>
