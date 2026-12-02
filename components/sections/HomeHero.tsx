@@ -131,14 +131,9 @@ export default function HomeHero() {
       </section>
 
       <div className="bg-[#071A33] text-white">
-        {/* Faixa de prova: banda própria logo abaixo da capa (fora da foto). Identificação discreta no topo
-            ("Trust Group em números"), depois uma única linha: "A Trust Group Company" + logo à esquerda, seguidos dos 4 números
+        {/* Faixa de prova: banda própria logo abaixo da capa (fora da foto). Uma única linha: "A Trust Group Company" + logo à esquerda, seguidos dos 4 números
             separados por linhas verticais. Abaixo de lg: "A Trust Group Company" + logo em linha própria, números em 2×2. */}
         <div className="mx-auto w-full max-w-site px-6 py-8 sm:py-10">
-          <Reveal as="p" id="home-proof-label" className="mb-5 text-xs font-normal leading-none text-white/60 sm:mb-6">
-            {t('home.hero.proof.label')}
-          </Reveal>
-
           <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-0">
             <Reveal className="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-2.5 lg:pr-10">
               <p className="text-sm text-white/85 lg:whitespace-nowrap">{t('home.about.backedBy')}</p>
@@ -154,9 +149,17 @@ export default function HomeHero() {
               />
             </Reveal>
 
-            {/* Coluna dos números + nota: a nota fica numa linha só logo abaixo e começa no mesmo x do texto do Top 35
-                (borda de 1px + `pl-5` do primeiro item), em qualquer largura. */}
+            {/* Coluna dos números: a identificação ("Numbers of the group") fica logo acima do Top 35 e a nota numa linha
+                só logo abaixo; ambas começam no mesmo x do texto do Top 35 (borda de 1px + `pl-5` do primeiro item),
+                em qualquer largura. */}
             <div className="min-w-0">
+              <Reveal
+                as="p"
+                id="home-proof-label"
+                className="mb-4 ml-[calc(1.25rem+1px)] text-xs font-normal leading-none text-white/60 sm:mb-5"
+              >
+                {t('home.hero.proof.label')}
+              </Reveal>
               <ul aria-labelledby="home-proof-label" className="grid grid-cols-2 gap-x-6 gap-y-7 lg:flex lg:gap-x-0">
                 {proof.map((item) => (
                   <Reveal as="li" key={item.id} className="border-l border-white/25 pl-5 lg:pr-10">
