@@ -117,7 +117,7 @@ export const audiences: { [K in AudienceKey]: Audience<K> } = {
       { id: 'tax-logistics', text: 'Tax and logistics planning to optimize costs and cash flow' },
       { id: 'end-to-end', text: 'End-to-end follow-up, from purchase at origin to delivery at your plant' },
     ],
-    cta: { label: 'I want to import', href: '/contact' },
+    cta: { label: 'I need supplies for my business', href: '/contact' },
   },
   suppliers: {
     eyebrow: 'For international suppliers',
