@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     // Sem a chave (variável de ambiente RESEND_API_KEY, ver docs/deploy-infra.md)
     // o lead não sai daqui: falhar alto no log em vez de responder "ok" e
     // perder o contato em silêncio.
-    console.error('RESEND_API_KEY missing, lead not sent:', values)
+    console.error('RESEND_API_KEY missing, lead not sent')
     return Response.json({ ok: false, error: 'Email delivery not configured.' }, { status: 500 })
   }
 
