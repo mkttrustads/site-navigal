@@ -232,7 +232,7 @@ export function TrustGroupBlock({ className }: { className?: string }) {
 
       {/* Presença no Brasil (mapa) + como verificar a Navigal e o Trust Group. Mesmas colunas da grade acima. */}
       {/* Desktop: box à esquerda e o mapa ao fundo, à direita. Mobile/tablet: box primeiro, mapa embaixo. */}
-      <div className="relative mt-12 flex flex-col gap-8 lg:min-h-[33rem] lg:justify-center">
+      <div className="relative mt-16 flex flex-col gap-8 lg:mt-24 lg:min-h-[33rem] lg:justify-center">
         <div className="relative z-10 w-full max-w-md lg:max-w-lg">
           <VerifyBox />
         </div>

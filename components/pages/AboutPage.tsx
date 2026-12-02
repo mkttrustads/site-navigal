@@ -33,8 +33,8 @@ export default function AboutPage() {
       {/* Seção institucional única (fundo branco): origem da Navigal (texto + link "Discover Trust Group")
           → Trust Group → big numbers. O bloco Trust Group vem 48px abaixo do link. */}
       <Section className="py-16 sm:py-20 lg:py-20">
-        <div className="flex flex-col gap-12 lg:gap-16">
-          <div className="flex flex-col gap-12">
+        <div className="flex flex-col gap-16 lg:gap-24">
+          <div className="flex flex-col gap-16 lg:gap-24">
             {/* Foto histórica à esquerda (proporção original 1080×611, sem corte); texto centralizado na vertical.
                 No mobile a imagem vem acima do texto. */}
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16 xl:gap-24">
