@@ -116,8 +116,9 @@ npm run dev
 
 Requer Node 20.9+. Lint: `npm run lint` (ESLint direto; o `next lint` foi removido no Next 16).
 
-Formulários enviam por Resend: configurar `RESEND_API_KEY` no ambiente (Vercel). Sem a chave,
-o envio falha com mensagem e o link de e-mail como alternativa.
+Formulários enviam por Resend: configurar `RESEND_API_KEY` no ambiente. Sem a chave,
+o envio falha com mensagem e o link de e-mail como alternativa. Remetente e destino são configuráveis
+(`RESEND_FROM`, `CONTACT_TO`). Variáveis, e-mail e checklist de subida: [`docs/deploy-infra.md`](docs/deploy-infra.md) e `.env.example`.
 
 ## Pendências para validar com o Marketing
 

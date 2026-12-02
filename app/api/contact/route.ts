@@ -2,14 +2,14 @@ import { Resend } from 'resend'
 import { formFields, type FormType } from '@/content/forms'
 import { company } from '@/content/site'
 
-// Mesmo endereço exibido no site (content/site.ts), para destino e contato
-// público nunca divergirem. Vale para os dois formulários (quote e supplier).
-const DESTINATION = company.email
-
-// Remetente padrão da Resend, que funciona sem verificar domínio. Assim que
-// navigal-ts.com estiver verificado na Resend, trocar por algo como
-// 'Navigal Website <website@navigal-ts.com>'.
-const SENDER = 'Navigal Website <onboarding@resend.dev>'
+// Destino e remetente podem ser trocados por variável de ambiente, sem novo deploy de código:
+//  - CONTACT_TO: quem recebe os leads (padrão: o e-mail exibido no site, content/site.ts, para destino e
+//    contato público não divergirem). Vale para os dois formulários (quote e supplier).
+//  - RESEND_FROM: remetente, ex.: 'Navigal Website <website@navigal-ts.com>'. Só funciona depois que o
+//    domínio navigal-ts.com for verificado na Resend (registros SPF/DKIM no DNS). O padrão é o remetente
+//    de teste da Resend, que só entrega para o e-mail dono da conta Resend.
+// Lidas dentro do handler (a cada envio), não na carga do módulo.
+const DEFAULT_SENDER = 'Navigal Website <onboarding@resend.dev>'
 
 const subjects: Record<FormType, string> = {
   quote: 'Quote request',
@@ -36,9 +36,11 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: 'Missing required fields.' }, { status: 400 })
   }
 
+  const destination = process.env.CONTACT_TO?.trim() || company.email
+  const sender = process.env.RESEND_FROM?.trim() || DEFAULT_SENDER
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
-    // Sem a chave (Vercel > Settings > Environment Variables > RESEND_API_KEY)
+    // Sem a chave (variável de ambiente RESEND_API_KEY, ver docs/deploy-infra.md)
     // o lead não sai daqui: falhar alto no log em vez de responder "ok" e
     // perder o contato em silêncio.
     console.error('RESEND_API_KEY missing, lead not sent:', values)
@@ -51,8 +53,8 @@ export async function POST(request: Request) {
   try {
     const resend = new Resend(apiKey)
     const { error } = await resend.emails.send({
-      from: SENDER,
-      to: DESTINATION,
+      from: sender,
+      to: destination,
       replyTo: values.email,
       subject,
       text: rows.map(([label, value]) => `${label}: ${value}`).join('\n'),
