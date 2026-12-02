@@ -95,7 +95,7 @@ export const ui = {
   'home.what.title': 'We handle the hard parts',
   'home.what.subtitle': 'What usually stops suppliers in Brazil, and how we solve it as your commercial partner',
   'home.what.item1.title': 'Trusting a new partner',
-  'home.what.item1.desc': 'Backed by Trust Group: 100% on-time payments, audited financials (Dun & Bradstreet) and bank references.',
+  'home.what.item1.desc': 'Backed by Trust Group: a consistent track record of on-time payments, independently audited financials and bank references.',
   'home.what.item2.title': 'Knowing the buyer',
   'home.what.item2.desc': 'Our local, bilingual sales team finds buyers and checks their import license, track record and payment history.',
   'home.what.item3.title': 'Complex taxes',
