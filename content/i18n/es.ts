@@ -253,6 +253,7 @@ export const es: Translation = {
 
     'trust.eyebrow': 'Parte de Trust Group',
     'trust.imageAlt': 'Vista aérea de un centro logístico de Taglog en Brasil',
+    'trust.memberOf': 'Miembro de',
     'trust.yourPartner': 'Su socio',
     'trust.imageCaption': 'Infraestructura de Taglog en Brasil',
     'trust.imageAlt2': 'Apilador de contenedores levantando un contenedor en una terminal portuaria',

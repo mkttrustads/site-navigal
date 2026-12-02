@@ -64,7 +64,7 @@ const KEEP = new RegExp(
     ')$'
 )
 // Campos que não são texto traduzível (dados, ids, links, números, imagens).
-const SKIP_KEYS = new Set(['id', 'icon', 'slug', 'href', 'value', 'prefix', 'suffix', 'count', 'display', 'founded', 'email', 'legalName', 'ncm', 'formula', 'type', 'required', 'wide', 'image', 'badge', 'group'])
+const SKIP_KEYS = new Set(['id', 'icon', 'slug', 'href', 'value', 'prefix', 'suffix', 'count', 'display', 'founded', 'email', 'legalName', 'ncm', 'formula', 'type', 'required', 'wide', 'image', 'badge', 'group', 'logo', 'badges'])
 // Identificadores estruturais (não são texto exibido): slugs de setor dentro de produtos e `name` dos campos de formulário.
 const SKIP_PATHS = [/^products\[\d+\]\.industries\[/, /^formFields\.\w+\[\d+\]\.name$/, /^formFields\.\w+\[\d+\]\.options\[\d+\]\.value$/]
 

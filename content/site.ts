@@ -79,11 +79,18 @@ export const bigNumbers: BigNumber[] = [
 ]
 
 // Bloco "Part of Trust Group" (About): 4 frentes do grupo, conforme o slide institucional.
-// `logo` é opcional e fica fora das traduções (marca não se traduz). Pier8 e Taglog ainda não têm arquivo em
-// /public/brand: ao adicioná-los, basta preencher `logo` no item correspondente.
+// `logo` e `badges` (selos/certificações) ficam fora das traduções: são marcas. Selos já existentes em
+// /public/brand são reaproveitados. `memberOf` antecede os selos com o texto "Member of" (ui `trust.memberOf`).
 export type TrustGroupLineId = 'foreign-trade' | 'international-trading' | 'international-logistics' | 'national-logistics'
-export type TrustGroupLogo = { src: string; width: number; height: number }
-export type TrustGroupLine = { id: TrustGroupLineId; name: string; description: string; logo?: TrustGroupLogo }
+export type TrustGroupImage = { src: string; width: number; height: number; alt: string }
+export type TrustGroupLine = {
+  id: TrustGroupLineId
+  name: string
+  description: string
+  logo?: TrustGroupImage
+  badges?: TrustGroupImage[]
+  memberOf?: boolean
+}
 export const trustGroupLines: { title: string; items: TrustGroupLine[] } = {
   title: 'Navigal is part of Trust Group’s infrastructure. Customers can hire solutions separately or combine them end to end.',
   items: [
@@ -91,17 +98,32 @@ export const trustGroupLines: { title: string; items: TrustGroupLine[] } = {
       id: 'foreign-trade',
       name: 'Foreign Trade',
       description: 'Import and export services and trade finance.',
-      logo: { src: '/brand/trust-group-horizontal.png', width: 1134, height: 294 },
+      logo: { src: '/brand/trust-group-horizontal.png', width: 1134, height: 294, alt: 'Trust Group' },
+      badges: [{ src: '/brand/oea-conformidade-essencial.webp', width: 256, height: 120, alt: 'AEO – Conformidade Essencial' }],
     },
     {
       id: 'international-trading',
       name: 'International Trading',
       description: 'Your gateway to industry and distributors in Brazil and LATAM.',
-      logo: { src: '/brand/navigal-logo.png', width: 809, height: 520 },
+      logo: { src: '/brand/navigal-horizontal.webp', width: 640, height: 155, alt: 'Navigal' },
     },
-    // TODO: logo da Pier8 (não está no projeto).
-    { id: 'international-logistics', name: 'International Logistics', description: 'Sea, air and road freight, including project cargo.' },
-    // TODO: logo da Taglog (não está no projeto).
-    { id: 'national-logistics', name: 'National Logistics', description: '80k+ m² of warehousing and road transport in Brazil.' },
+    {
+      id: 'international-logistics',
+      name: 'International Logistics',
+      description: 'Sea, air and road freight, including project cargo.',
+      logo: { src: '/brand/pier8-cargo.webp', width: 640, height: 175, alt: 'Pier8 Cargo' },
+      memberOf: true,
+      badges: [{ src: '/brand/wca-world.webp', width: 202, height: 91, alt: 'WCA World' }],
+    },
+    {
+      id: 'national-logistics',
+      name: 'National Logistics',
+      description: '80k+ m² of warehousing and road transport in Brazil.',
+      logo: { src: '/brand/taglog-logistica-integrada.webp', width: 640, height: 177, alt: 'Taglog Logística Integrada' },
+      badges: [
+        { src: '/brand/sassmaq-empresa-aprovada.webp', width: 256, height: 192, alt: 'SASSMAQ – Empresa Aprovada' },
+        { src: '/brand/iso-9001-bureau-veritas.webp', width: 256, height: 97, alt: 'ISO 9001 – Bureau Veritas' },
+      ],
+    },
   ],
 }

@@ -148,23 +148,40 @@ export function TrustGroupBlock({ className }: { className?: string }) {
                   key={line.id}
                   className={cn('flex flex-col rounded-card border p-5', highlight ? 'border-cobalto bg-white' : 'border-linha bg-off-white')}
                 >
-                  <span className="flex h-9 w-28 items-center">
+                  <span className="flex h-8 w-36 items-center">
                     {line.logo && (
                       <Image
                         src={line.logo.src}
-                        alt=""
+                        alt={line.logo.alt}
                         width={line.logo.width}
                         height={line.logo.height}
-                        sizes="112px"
+                        sizes="144px"
                         className="h-full w-full object-contain object-left"
                       />
                     )}
                   </span>
                   <span className="mt-3 text-base font-semibold">{line.name}</span>
                   <span className="mt-1 text-[0.9375rem] leading-snug text-suave">{line.description}</span>
-                  {highlight && (
-                    <span className="mt-3 inline-flex w-fit rounded-full bg-preto px-3 py-1 text-xs font-semibold text-white">
-                      {t('trust.yourPartner')}
+                  {/* Selos/certificações e selo "Your partner" ficam no rodapé do card (mt-auto), alinhados na linha. */}
+                  {(line.badges || highlight) && (
+                    <span className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-4">
+                      {line.memberOf && <span className="text-xs text-suave">{t('trust.memberOf')}</span>}
+                      {line.badges?.map((badge) => (
+                        <Image
+                          key={badge.src}
+                          src={badge.src}
+                          alt={badge.alt}
+                          width={badge.width}
+                          height={badge.height}
+                          sizes="96px"
+                          className="h-9 w-auto max-w-full object-contain"
+                        />
+                      ))}
+                      {highlight && (
+                        <span className="inline-flex w-fit rounded-full bg-preto px-3 py-1 text-xs font-semibold text-white">
+                          {t('trust.yourPartner')}
+                        </span>
+                      )}
                     </span>
                   )}
                 </Reveal>

@@ -250,6 +250,7 @@ export const ui = {
   // Seções compartilhadas
   'trust.eyebrow': 'Part of Trust Group',
   'trust.imageAlt': 'Aerial view of a Taglog logistics center in Brazil',
+  'trust.memberOf': 'Member of',
   'trust.yourPartner': 'Your partner',
   'trust.imageCaption': 'Taglog infrastructure in Brazil',
   'trust.imageAlt2': 'Reach stacker lifting a shipping container at a port terminal',
