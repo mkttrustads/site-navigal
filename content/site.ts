@@ -52,7 +52,7 @@ export const facts = {
 export const rankingFootnote =
   '*Among 8,200+ importers (FOB, US$), excluding pesticides and fuels. Public import data, Aug/25 to Jul/26.'
 
-// Big Numbers da página About (logo abaixo de "Por que a Navigal existe"), já com os números que eram da seção "Parte do Trust Group". Fonte: apresentação institucional.
+// Big Numbers do site (hoje exibidos na faixa de prova do hero da Home). Fonte: apresentação institucional.
 // O número exibido é `prefix` + `count` + `suffix`; só `count` é animado (contagem ao entrar na tela).
 // `prefix`/`suffix` e `count` valem para os três idiomas; só o `label` é traduzido (content/i18n/*).
 // `footnote: true` marca o item que remete à nota do ranking (`rankingFootnote`).
@@ -65,17 +65,15 @@ export type BigNumber = {
   suffix: string
   label: string
   footnote?: boolean
-  /** Indicador exibido no bloco "Part of Trust Group" (About). Os demais continuam disponíveis para outras seções (ex.: hero da Home). */
-  inGroupBlock?: boolean
 }
 export const bigNumbers: BigNumber[] = [
-  { id: 'years', icon: 'medal', prefix: '', count: 20, suffix: '+', label: 'Years in the market', inGroupBlock: true },
-  { id: 'people', icon: 'users', prefix: '', count: 300, suffix: '+', label: 'People across the group', inGroupBlock: true },
+  { id: 'years', icon: 'medal', prefix: '', count: 20, suffix: '+', label: 'Years in the market' },
+  { id: 'people', icon: 'users', prefix: '', count: 300, suffix: '+', label: 'People across the group' },
   { id: 'warehousing', icon: 'package', prefix: '', count: 80, suffix: 'k+ m²', label: 'Of warehousing' },
   { id: 'routes', icon: 'route', prefix: '', count: 65, suffix: '+', label: 'International routes' },
   { id: 'certifications', icon: 'badgeCheck', prefix: '', count: 10, suffix: '+', label: 'Certifications and seals' },
-  { id: 'ranking', icon: 'trophy', prefix: 'Top ', count: 35, suffix: '', label: 'Chemical importers in Brazil*', footnote: true, inGroupBlock: true },
-  { id: 'revenue', icon: 'barChart', prefix: '$', count: 180, suffix: 'M+', label: 'Trust Group revenue in 2026', inGroupBlock: true },
+  { id: 'ranking', icon: 'trophy', prefix: 'Top ', count: 35, suffix: '', label: 'Chemical importers in Brazil*', footnote: true },
+  { id: 'revenue', icon: 'barChart', prefix: '$', count: 180, suffix: 'M+', label: 'Trust Group revenue in 2026' },
 ]
 
 // Bloco "Part of Trust Group" (About): 4 frentes do grupo, conforme o slide institucional.

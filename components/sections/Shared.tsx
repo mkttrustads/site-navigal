@@ -4,7 +4,6 @@ import Image from 'next/image'
 import { Check } from 'lucide-react'
 import Section, { SectionHeading } from '@/components/ui/Section'
 import Button from '@/components/ui/Button'
-import CountUp from '@/components/ui/CountUp'
 import Icon from '@/components/ui/Icon'
 import { Reveal } from '@/components/ui/Reveal'
 import { useI18n } from '@/lib/i18n/I18nProvider'
@@ -75,42 +74,6 @@ export function AudienceSplit() {
           </Button>
         </Reveal>
       ))}
-    </div>
-  )
-}
-
-/**
- * Big Numbers (About): parte final do bloco institucional único (história + Trust Group). Não tem `Section`
- * própria: herda o fundo branco e o container da seção que a contém (ver `AboutPage`). Sem logo, título, ícone,
- * card, borda ou sombra: só número (azul, pequeno) e descrição (neutra, miúda), alinhados à esquerda como o
- * resto da página.
- * Os indicadores vêm de `bigNumbers`, a única fonte desses números no site.
- * Desktop (≥1024px): os 7 em uma única linha. Tablet (≥640px): 4 + 3. Mobile: 2 colunas.
- * A nota do ranking fica logo abaixo dos números, em tamanho e contraste menores; é a mesma da seção de
- * certificações.
- */
-export function BigNumbersBlock({ className }: { className?: string }) {
-  const {
-    content: { bigNumbers, rankingFootnote },
-  } = useI18n()
-  return (
-    <div className={className}>
-      <div className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:gap-x-5">
-        {bigNumbers.filter((item) => item.inGroupBlock).map((item) => (
-          <Reveal key={item.id} className="flex flex-col">
-            <CountUp
-              to={item.count}
-              prefix={item.prefix}
-              suffix={item.suffix}
-              className="stat-numeral block whitespace-nowrap text-3xl font-semibold leading-none tracking-tight text-cobalto sm:text-4xl"
-            />
-            <p className="mt-2 max-w-[13rem] text-pretty text-sm leading-snug text-suave">{item.label}</p>
-          </Reveal>
-        ))}
-      </div>
-      <Reveal as="p" className="mt-4 max-w-3xl text-xs leading-relaxed text-suave">
-        {rankingFootnote}
-      </Reveal>
     </div>
   )
 }
