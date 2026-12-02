@@ -86,9 +86,10 @@ export const pt: Translation = {
 
     'home.hero.title': 'Conectamos fornecedores globais à indústria latino-americana',
     'home.hero.subtitle':
-      'A Navigal é a trading do Trust Group. Compramos de você, desenvolvemos demanda com fabricantes e distribuidores no Brasil e na LATAM, e o Trust Group cuida da importação.',
+      'Conectamos fornecedores internacionais a indústrias e distribuidores da América Latina, gerenciando relações comerciais e facilitando o acesso a matérias-primas industriais de origem global.',
     'home.hero.cta.supplier': 'Sou fornecedor',
     'home.hero.cta.import': 'Quero importar',
+    'home.hero.cta.supplies': 'Preciso de insumos para meu negócio',
     'home.hero.proof.label': 'Trust Group em números',
     'home.hero.proof.ranking': 'importador químico do Brasil*',
     'home.hero.proof.years': 'anos de mercado (Trust Group)',
