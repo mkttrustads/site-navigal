@@ -86,6 +86,33 @@ export const taglog: { licensed: string; hubs: TaglogHub[]; total: { area: strin
   total: { area: '80,000+ m²', pallets: '38,000+ pallet positions' },
 }
 
+// Selos da seção "Logistics in Brazil" (/suppliers), logo abaixo da descrição e antes dos cards dos hubs.
+// Dois grupos, sempre em linhas separadas: certificações (Taglog) e órgãos reguladores/licenças.
+// `scale` padroniza o peso visual: multiplica a altura-base da linha (--seal-size); o arquivo nunca é esticado.
+// Os selos ISO 9001 e SASSMAQ reaproveitam os arquivos já usados em "Certifications & compliance".
+// Para incluir um selo: arquivo em public/brand/seals/, uma entrada aqui e o `alt` em content/i18n/pt.ts e es.ts (credibility.taglogSeals).
+export type TaglogSealId = 'iso-9001' | 'sassmaq' | 'ibama' | 'mapa' | 'anvisa' | 'exercito' | 'pf' | 'pc-sc'
+export type TaglogSealGroup = 'certifications' | 'licenses'
+export type TaglogSeal = { id: TaglogSealId; group: TaglogSealGroup; src: string; width: number; height: number; scale: number; alt: string }
+export const taglogSeals: TaglogSeal[] = [
+  { id: 'iso-9001', group: 'certifications', src: '/brand/iso-9001-bureau-veritas.webp', width: 256, height: 97, scale: 0.72, alt: 'ISO 9001 certification seal – Bureau Veritas' },
+  {
+    id: 'sassmaq',
+    group: 'certifications',
+    src: '/brand/sassmaq-empresa-aprovada.webp',
+    width: 256,
+    height: 192,
+    scale: 1,
+    alt: 'SASSMAQ seal – Approved company (Safety, Health, Environment and Quality Assessment System)',
+  },
+  { id: 'ibama', group: 'licenses', src: '/brand/seals/ibama.webp', width: 205, height: 200, scale: 0.85, alt: 'IBAMA logo – Brazilian Institute of Environment and Renewable Natural Resources (MMA)' },
+  { id: 'mapa', group: 'licenses', src: '/brand/seals/mapa.webp', width: 398, height: 130, scale: 0.6, alt: 'MAPA logo – Ministry of Agriculture and Livestock' },
+  { id: 'anvisa', group: 'licenses', src: '/brand/seals/anvisa.webp', width: 464, height: 100, scale: 0.5, alt: 'ANVISA logo – Brazilian Health Regulatory Agency' },
+  { id: 'exercito', group: 'licenses', src: '/brand/seals/exercito-brasileiro.webp', width: 116, height: 200, scale: 0.95, alt: 'Brazilian Army emblem' },
+  { id: 'pf', group: 'licenses', src: '/brand/seals/policia-federal.webp', width: 167, height: 200, scale: 0.95, alt: 'Federal Police badge – Brazil' },
+  { id: 'pc-sc', group: 'licenses', src: '/brand/seals/policia-civil-sc.webp', width: 151, height: 200, scale: 0.95, alt: 'Civil Police of Santa Catarina badge' },
+]
+
 // Slide 12, "Our commitment". Sem números, como pedido.
 // `paragraphs` é prosa em ordem (mesma quantidade em todos os idiomas).
 export type CommitmentId = 'ethics' | 'instituto-trust'

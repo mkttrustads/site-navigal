@@ -11,7 +11,7 @@
 // ou esquecer um item não desloca os textos dos demais.
 
 import type { Milestone, MilestoneId, Office, OfficeId, story } from '../about'
-import type { Certification, CertificationId, CommitmentId, CommitmentItem, Seal, SealId, TaglogHub, TaglogHubId, taglog } from '../credibility'
+import type { Certification, CertificationId, CommitmentId, CommitmentItem, Seal, SealId, TaglogHub, TaglogHubId, TaglogSeal, TaglogSealId, taglog } from '../credibility'
 import type { FormType } from '../forms'
 import type { MarketCard, MarketCardId, MarketSegmentId } from '../market'
 import type {
@@ -83,6 +83,7 @@ export type Translation = {
     /** `paragraphs` é prosa em ordem (mesma quantidade em todos os idiomas). */
     commitment: ById<CommitmentId, Pick2<CommitmentItem, 'title' | 'paragraphs'>>
     seals: ById<SealId, Pick2<Seal, 'alt'>>
+    taglogSeals: ById<TaglogSealId, Pick2<TaglogSeal, 'alt'>>
   }
 
   market: {

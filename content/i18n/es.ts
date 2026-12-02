@@ -455,6 +455,16 @@ export const es: Translation = {
       'lgpd': { alt: 'Sello LGPD – Ley General de Protección de Datos Personales de Brasil' },
       'empresa-limpa': { alt: 'Sello Empresa Limpa' },
     },
+    taglogSeals: {
+      'iso-9001': { alt: 'Sello de certificación ISO 9001 – Bureau Veritas' },
+      'sassmaq': { alt: 'Sello SASSMAQ – Empresa aprobada (Sistema de Evaluación de Seguridad, Salud, Medio Ambiente y Calidad)' },
+      'ibama': { alt: 'Logotipo de IBAMA – Instituto Brasileño del Medio Ambiente y de los Recursos Naturales Renovables (MMA)' },
+      'mapa': { alt: 'Logotipo de MAPA – Ministerio de Agricultura y Ganadería de Brasil' },
+      'anvisa': { alt: 'Logotipo de ANVISA – Agencia Nacional de Vigilancia Sanitaria de Brasil' },
+      'exercito': { alt: 'Escudo del Ejército Brasileño' },
+      'pf': { alt: 'Placa de la Policía Federal de Brasil' },
+      'pc-sc': { alt: 'Placa de la Policía Civil de Santa Catarina' },
+    },
   },
 
   market: {

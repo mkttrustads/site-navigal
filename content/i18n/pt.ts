@@ -454,6 +454,16 @@ export const pt: Translation = {
       'lgpd': { alt: 'Selo LGPD – Lei Geral de Proteção de Dados Pessoais' },
       'empresa-limpa': { alt: 'Selo Empresa Limpa' },
     },
+    taglogSeals: {
+      'iso-9001': { alt: 'Selo de certificação ISO 9001 – Bureau Veritas' },
+      'sassmaq': { alt: 'Selo SASSMAQ – Empresa aprovada (Sistema de Avaliação de Segurança, Saúde, Meio Ambiente e Qualidade)' },
+      'ibama': { alt: 'Logotipo do IBAMA – Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis (MMA)' },
+      'mapa': { alt: 'Logotipo do MAPA – Ministério da Agricultura e Pecuária' },
+      'anvisa': { alt: 'Logotipo da ANVISA – Agência Nacional de Vigilância Sanitária' },
+      'exercito': { alt: 'Brasão do Exército Brasileiro' },
+      'pf': { alt: 'Brasão da Polícia Federal' },
+      'pc-sc': { alt: 'Brasão da Polícia Civil de Santa Catarina' },
+    },
   },
 
   market: {

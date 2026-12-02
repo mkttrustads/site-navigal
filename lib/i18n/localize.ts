@@ -14,7 +14,7 @@
 
 import { bigNumbers, company, facts, primaryNav, quoteCta, rankingFootnote, trustGroupLines } from '../../content/site'
 import { milestones, mission, offices, story } from '../../content/about'
-import { certifications, certificationsFootnote, commitment, commitmentSeals, taglog } from '../../content/credibility'
+import { certifications, certificationsFootnote, commitment, commitmentSeals, taglog, taglogSeals } from '../../content/credibility'
 import { accessoryServices, audiences, lookingFor, processSteps, riskPillars, solutions, type AudienceItem } from '../../content/solutions'
 import { marketCards, marketSegments } from '../../content/market'
 import { industries, type Industry } from '../../content/industries'
@@ -189,6 +189,7 @@ function build(tr?: Translation) {
     },
     commitment: mergeById(commitment, tr?.credibility.commitment, 'credibility.commitment'),
     commitmentSeals: mergeById(commitmentSeals, tr?.credibility.seals, 'credibility.seals'),
+    taglogSeals: mergeById(taglogSeals, tr?.credibility.taglogSeals, 'credibility.taglogSeals'),
 
     marketCards: mergeById(marketCards, tr?.market.cards, 'market.cards'),
     marketSegments: mergeLabels(marketSegments, tr?.market.segments, 'name', 'market.segments'),
