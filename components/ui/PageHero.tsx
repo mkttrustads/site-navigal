@@ -27,7 +27,8 @@ export default function PageHero({
   titleClassName = 'max-w-3xl',
   subtitleClassName = 'max-w-2xl',
 }: {
-  image: string
+  /** Foto de fundo. Sem ela, a capa usa o azul-marinho sólido do rodapé (`bg-marinho`), sem overlay. */
+  image?: string
   /** Enquadramento da foto (ex.: `object-cover object-[60%_45%]`). Padrão: centralizada. */
   imageClassName?: string
   title: string
@@ -45,13 +46,17 @@ export default function PageHero({
   const scale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.1])
 
   return (
-    <section ref={ref} className="relative isolate overflow-hidden bg-preto">
-      <motion.div style={{ scale }} className="absolute inset-0">
-        <Image src={image} alt="" aria-hidden="true" fill priority sizes="100vw" className={imageClassName} />
-        {/* Véu da cor do fundo que some em fade: a foto "surge" sem perder a elegibilidade a LCP (ver globals.css). */}
-        <div aria-hidden="true" className="enter-veil absolute inset-0 bg-preto" />
-      </motion.div>
-      <CoverOverlay variant="text" />
+    <section ref={ref} className={cn('relative isolate overflow-hidden', image ? 'bg-preto' : 'bg-marinho')}>
+      {image && (
+        <>
+          <motion.div style={{ scale }} className="absolute inset-0">
+            <Image src={image} alt="" aria-hidden="true" fill priority sizes="100vw" className={imageClassName} />
+            {/* Véu da cor do fundo que some em fade: a foto "surge" sem perder a elegibilidade a LCP (ver globals.css). */}
+            <div aria-hidden="true" className="enter-veil absolute inset-0 bg-preto" />
+          </motion.div>
+          <CoverOverlay variant="text" />
+        </>
+      )}
 
       <div className="relative mx-auto flex min-h-[24rem] max-w-site flex-col justify-end px-6 pb-16 pt-36 sm:min-h-[28rem] lg:min-h-[30rem]">
         {/* Mesmo ritmo vertical da Hero da Home: breadcrumb → título (mt-7/8) < título → subtítulo (mt-8/10). */}

@@ -18,7 +18,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        image="/images/latam-rio.jpg"
         title={t('contact.hero.title')}
         subtitle={t('contact.hero.subtitle')}
         breadcrumb={[
