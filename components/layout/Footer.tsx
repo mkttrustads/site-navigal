@@ -104,6 +104,7 @@ export default function Footer() {
                 {company.phones.map((phone) => (
                   <li key={phone.href}>
                     <a href={phone.href} className="inline-flex min-h-11 items-center transition-colors hover:text-cobalto-claro">
+                      <Image src="/icons/flag-br.svg" alt="Brasil" width={20} height={14} className="mr-2 h-3.5 w-5 shrink-0" />
                       {phone.display}
                     </a>
                   </li>
