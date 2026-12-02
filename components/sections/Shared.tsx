@@ -102,9 +102,9 @@ export function BigNumbersBlock({ className }: { className?: string }) {
               to={item.count}
               prefix={item.prefix}
               suffix={item.suffix}
-              className="stat-numeral block whitespace-nowrap text-2xl font-semibold leading-none tracking-tight text-cobalto"
+              className="stat-numeral block whitespace-nowrap text-3xl font-semibold leading-none tracking-tight text-cobalto sm:text-4xl"
             />
-            <p className="mt-1.5 max-w-[11rem] text-pretty text-xs leading-snug text-suave">{item.label}</p>
+            <p className="mt-2 max-w-[13rem] text-pretty text-sm leading-snug text-suave">{item.label}</p>
           </Reveal>
         ))}
       </div>
