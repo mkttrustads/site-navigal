@@ -206,7 +206,7 @@ export const es: Translation = {
     'suppliers.register.intro':
       'Cuéntenos sobre sus productos y su capacidad. Nuestro equipo revisará su perfil y se pondrá en contacto para conversar sobre los próximos pasos.',
 
-    'contact.hero.title': 'De la estrategia a la entrega.',
+    'contact.hero.title': 'De la estrategia a la entrega',
     'contact.hero.subtitle': 'El socio ideal para conducir negocios internacionales con seguridad.',
     'contact.getInTouch': 'Contáctenos',
     'contact.help': 'Lo que necesite, estamos aquí para ayudar',

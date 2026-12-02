@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 type SectionProps = Omit<ComponentPropsWithoutRef<'section'>, 'className' | 'children'> & {
   children: ReactNode
-  tone?: 'light' | 'muted' | 'dark' | 'brand'
+  tone?: 'light' | 'muted' | 'dark' | 'brand' | 'marinho'
   className?: string
   id?: string
   background?: ReactNode
@@ -18,6 +18,8 @@ const toneClasses: Record<NonNullable<SectionProps['tone']>, string> = {
   dark: 'bg-preto text-white',
   // Azul institucional da Navigal (cobalto) como fundo sólido.
   brand: 'bg-cobalto text-white',
+  // Azul-marinho sólido do rodapé (`bg-marinho`): a seção emenda no footer sem corte visível. Anel de foco branco (o cobalto não contrasta sobre o marinho).
+  marinho: 'bg-marinho text-white [&_a:focus-visible]:outline-white',
 }
 
 /** Mesmo ritmo vertical do site Trust Group, com container um pouco mais largo. */

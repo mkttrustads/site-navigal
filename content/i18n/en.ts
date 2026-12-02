@@ -202,7 +202,7 @@ export const ui = {
     'Tell us about your products and capacity. Our team will review your profile and contact you to discuss the next steps.',
 
   // Contact
-  'contact.hero.title': 'From strategy to delivery.',
+  'contact.hero.title': 'From strategy to delivery',
   'contact.hero.subtitle': 'The ideal partner to conduct international business with confidence.',
   'contact.getInTouch': 'Get in touch',
   'contact.help': 'Whatever you need, we are here to help',
