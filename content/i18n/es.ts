@@ -276,11 +276,6 @@ export const es: Translation = {
     'market.carousel.label': 'Indicadores del mercado brasileño',
     'market.carousel.prev': 'Indicadores anteriores',
     'market.carousel.next': 'Indicadores siguientes',
-    'certs.eyebrow': 'Certificaciones y cumplimiento',
-    'certs.title': 'Credenciales que respaldan cada operación',
-    'taglog.eyebrow': 'Logística en Brasil',
-    'taglog.title': 'Almacenamiento licenciado en todo Brasil, con Taglog',
-    'taglog.total': 'Total:',
     'commitment.eyebrow': 'Nuestro compromiso',
     'commitment.title': 'Nuestro compromiso va más allá',
     'commitment.sealsTitle': 'Evaluado independientemente por',
@@ -415,45 +410,6 @@ export const es: Translation = {
   },
 
   credibility: {
-    certifications: {
-      'top35': {
-        title: 'Top 35 importadores químicos de Brasil*',
-        holder: 'Trust Group',
-        description: 'Entre los mayores importadores químicos del país.',
-        badgeAlt: 'Logotipo de Trust Group',
-      },
-      'aeo': {
-        title: 'OEA-Conformidad Esencial',
-        holder: 'Trust Comércio Exterior',
-        description:
-          'Certificados por la Receita Federal, integramos el Programa Brasileño de Operador Económico Autorizado, reconocido por sus estándares de conformidad y gestión de riesgos.',
-        badgeAlt: 'Sello del Operador Económico Autorizado (OEA) – Conformidad Esencial',
-      },
-      'sassmaq': {
-        title: 'SASSMAQ e ISO 9001',
-        holder: 'Taglog Logística Integrada, empresa de Trust Group',
-        description: 'Estándares de seguridad, salud, medio ambiente y calidad en las operaciones logísticas.',
-        badgeAlts: [
-          'Sello SASSMAQ – Empresa aprobada (Sistema de Evaluación de Seguridad, Salud, Medio Ambiente y Calidad)',
-          'Sello de certificación ISO 9001 – Bureau Veritas',
-        ],
-      },
-    },
-    taglog: {
-      licensed: 'Licenciada para productos regulados por IBAMA, MAPA, ANVISA, el Ejército Brasileño y la Policía Federal.',
-      hubs: {
-        'itajai': { site: 'Itajaí, SC (sede)', area: '47.000+ m²', pallets: '18.000+ posiciones de palet', access: 'a 15 min del Puerto de Navegantes' },
-        'garuva': { site: 'Garuva, SC', area: '16.000+ m²', pallets: '5.000+ posiciones de palet', access: 'a 45 min del Puerto de Itapoá' },
-        'sumare': { site: 'Sumaré, SP', area: '7.000+ m²', pallets: '6.000+ posiciones de palet', access: 'a 25 min del Aeropuerto de Viracopos' },
-        'cabo': {
-          site: 'Cabo de Santo Agostinho, PE',
-          area: '10.000+ m²',
-          pallets: '9.000+ posiciones de palet',
-          access: 'a 30 min del Puerto de Suape',
-        },
-      },
-      total: { area: '80.000+ m²', pallets: '38.000+ posiciones de palet' },
-    },
     commitment: {
       'ethics': {
         title: 'Ética, compliance y sostenibilidad',
@@ -475,16 +431,6 @@ export const es: Translation = {
       'gptw': { alt: 'Sello Great Place to Work – empresa certificada en Brasil, de octubre de 2025 a octubre de 2026' },
       'lgpd': { alt: 'Sello LGPD – Ley General de Protección de Datos Personales de Brasil' },
       'empresa-limpa': { alt: 'Sello Empresa Limpa' },
-    },
-    taglogSeals: {
-      'iso-9001': { alt: 'Sello de certificación ISO 9001 – Bureau Veritas' },
-      'sassmaq': { alt: 'Sello SASSMAQ – Empresa aprobada (Sistema de Evaluación de Seguridad, Salud, Medio Ambiente y Calidad)' },
-      'ibama': { alt: 'Logotipo de IBAMA – Instituto Brasileño del Medio Ambiente y de los Recursos Naturales Renovables (MMA)' },
-      'mapa': { alt: 'Logotipo de MAPA – Ministerio de Agricultura y Ganadería de Brasil' },
-      'anvisa': { alt: 'Logotipo de ANVISA – Agencia Nacional de Vigilancia Sanitaria de Brasil' },
-      'exercito': { alt: 'Escudo del Ejército Brasileño' },
-      'pf': { alt: 'Placa de la Policía Federal de Brasil' },
-      'pc-sc': { alt: 'Placa de la Policía Civil de Santa Catarina' },
     },
   },
 

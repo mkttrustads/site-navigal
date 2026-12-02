@@ -275,11 +275,6 @@ export const pt: Translation = {
     'market.carousel.label': 'Indicadores do mercado brasileiro',
     'market.carousel.prev': 'Indicadores anteriores',
     'market.carousel.next': 'Próximos indicadores',
-    'certs.eyebrow': 'Certificações e compliance',
-    'certs.title': 'Credenciais que sustentam cada operação',
-    'taglog.eyebrow': 'Logística no Brasil',
-    'taglog.title': 'Armazenagem licenciada em todo o Brasil, com a Taglog',
-    'taglog.total': 'Total:',
     'commitment.eyebrow': 'Nosso compromisso',
     'commitment.title': 'Nosso compromisso vai além',
     'commitment.sealsTitle': 'Avaliado independentemente por',
@@ -414,45 +409,6 @@ export const pt: Translation = {
   },
 
   credibility: {
-    certifications: {
-      'top35': {
-        title: 'Top 35 importadores químicos do Brasil*',
-        holder: 'Trust Group',
-        description: 'Entre os maiores importadores químicos do país.',
-        badgeAlt: 'Logo do Trust Group',
-      },
-      'aeo': {
-        title: 'OEA-Conformidade Essencial',
-        holder: 'Trust Comércio Exterior',
-        description:
-          'Certificados pela Receita Federal, integramos o Programa Brasileiro de Operador Econômico Autorizado, reconhecido por seus padrões de conformidade e gestão de riscos.',
-        badgeAlt: 'Selo do Operador Econômico Autorizado (OEA) – Conformidade Essencial',
-      },
-      'sassmaq': {
-        title: 'SASSMAQ e ISO 9001',
-        holder: 'Taglog Logística Integrada, empresa do Trust Group',
-        description: 'Padrões de segurança, saúde, meio ambiente e qualidade nas operações logísticas.',
-        badgeAlts: [
-          'Selo SASSMAQ – Empresa aprovada (Sistema de Avaliação de Segurança, Saúde, Meio Ambiente e Qualidade)',
-          'Selo de certificação ISO 9001 – Bureau Veritas',
-        ],
-      },
-    },
-    taglog: {
-      licensed: 'Licenciada para produtos regulados por IBAMA, MAPA, ANVISA, Exército Brasileiro e Polícia Federal.',
-      hubs: {
-        'itajai': { site: 'Itajaí, SC (matriz)', area: '47.000+ m²', pallets: '18.000+ posições-pallet', access: 'a 15 min do Porto de Navegantes' },
-        'garuva': { site: 'Garuva, SC', area: '16.000+ m²', pallets: '5.000+ posições-pallet', access: 'a 45 min do Porto de Itapoá' },
-        'sumare': { site: 'Sumaré, SP', area: '7.000+ m²', pallets: '6.000+ posições-pallet', access: 'a 25 min do Aeroporto de Viracopos' },
-        'cabo': {
-          site: 'Cabo de Santo Agostinho, PE',
-          area: '10.000+ m²',
-          pallets: '9.000+ posições-pallet',
-          access: 'a 30 min do Porto de Suape',
-        },
-      },
-      total: { area: '80.000+ m²', pallets: '38.000+ posições-pallet' },
-    },
     commitment: {
       'ethics': {
         title: 'Ética, compliance e sustentabilidade',
@@ -474,16 +430,6 @@ export const pt: Translation = {
       'gptw': { alt: 'Selo Great Place to Work – empresa certificada no Brasil, de outubro de 2025 a outubro de 2026' },
       'lgpd': { alt: 'Selo LGPD – Lei Geral de Proteção de Dados Pessoais' },
       'empresa-limpa': { alt: 'Selo Empresa Limpa' },
-    },
-    taglogSeals: {
-      'iso-9001': { alt: 'Selo de certificação ISO 9001 – Bureau Veritas' },
-      'sassmaq': { alt: 'Selo SASSMAQ – Empresa aprovada (Sistema de Avaliação de Segurança, Saúde, Meio Ambiente e Qualidade)' },
-      'ibama': { alt: 'Logotipo do IBAMA – Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis (MMA)' },
-      'mapa': { alt: 'Logotipo do MAPA – Ministério da Agricultura e Pecuária' },
-      'anvisa': { alt: 'Logotipo da ANVISA – Agência Nacional de Vigilância Sanitária' },
-      'exercito': { alt: 'Brasão do Exército Brasileiro' },
-      'pf': { alt: 'Brasão da Polícia Federal' },
-      'pc-sc': { alt: 'Brasão da Polícia Civil de Santa Catarina' },
     },
   },
 
