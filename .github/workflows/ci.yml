@@ -3,22 +3,79 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "infra-*"]
+
+permissions:
+  contents: read
 
 jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
-      # Traduções: ids, estrutura idêntica entre EN/PT/ES, textos vazios/iguais ao inglês,
-      # fallback e chaves de React estáveis. Falha o job se algo divergir.
       - run: npm run check:i18n
       - run: npm run typecheck
       - run: npm run lint
-      # `npm run build` já roda o check:i18n (prebuild) e o type-check do Next.
-      - run: npm run build
+      - name: Validar build e runtime do Docker no PR
+        if: github.ref != 'refs/heads/main'
+        run: |
+          docker build --pull -t navigal-ci .
+          bash scripts/check-container.sh navigal-ci
+
+  publish:
+    name: Publicar imagem de produção
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: checks
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: navigal-production-image
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/mkttrustads/site-navigal
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Construir e testar a imagem
+        run: |
+          [[ "$NEXT_PUBLIC_GA_MEASUREMENT_ID" =~ ^G-[A-Z0-9]+$ ]] || {
+            echo "::error::Configure NEXT_PUBLIC_GA_MEASUREMENT_ID no ambiente production."
+            exit 1
+          }
+          docker build --pull \
+            --build-arg NEXT_PUBLIC_GA_MEASUREMENT_ID \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t "$IMAGE:sha-$GITHUB_SHA" .
+          bash scripts/check-container.sh "$IMAGE:sha-$GITHUB_SHA"
+      - name: Enviar ao GHCR e atualizar a tag production
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Uma execução atrasada não deve promover um SHA antigo.
+          head="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "O main já avançou. Esta execução não altera a tag production."
+            exit 0
+          fi
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:sha-$GITHUB_SHA"
+          head="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "O main avançou durante o envio. A tag production foi preservada."
+            exit 0
+          fi
+          docker tag "$IMAGE:sha-$GITHUB_SHA" "$IMAGE:production"
+          docker push "$IMAGE:production"
