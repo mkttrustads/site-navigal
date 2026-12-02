@@ -89,7 +89,7 @@ export const ui = {
   'home.hero.proof.years': 'years in the market (Trust Group)',
   'home.hero.proof.warehousing': 'of warehousing across Brazil',
   'home.hero.proof.people': 'people across the group',
-  'home.about.backedBy': 'Backed by',
+  'home.about.backedBy': 'A Trust Group Company',
   'home.about.link': 'Discover Trust Group',
   'home.what.eyebrow': 'What we do',
   'home.what.title': 'We handle the hard parts',

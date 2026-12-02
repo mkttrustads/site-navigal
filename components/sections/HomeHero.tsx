@@ -132,8 +132,8 @@ export default function HomeHero() {
 
       <div className="bg-[#071A33] text-white">
         {/* Faixa de prova: banda própria logo abaixo da capa (fora da foto). Identificação discreta no topo
-            ("Trust Group em números"), depois uma única linha: "Backed by" + logo à esquerda, seguidos dos 4 números
-            separados por linhas verticais. Abaixo de lg: "Backed by" + logo em linha própria, números em 2×2. */}
+            ("Trust Group em números"), depois uma única linha: "A Trust Group Company" + logo à esquerda, seguidos dos 4 números
+            separados por linhas verticais. Abaixo de lg: "A Trust Group Company" + logo em linha própria, números em 2×2. */}
         <div className="mx-auto w-full max-w-site px-6 py-8 sm:py-10">
           <Reveal as="p" id="home-proof-label" className="mb-5 text-xs font-normal leading-none text-white/60 sm:mb-6">
             {t('home.hero.proof.label')}
@@ -141,7 +141,7 @@ export default function HomeHero() {
 
           <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-0">
             <Reveal className="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-2.5 lg:pr-10">
-              <p className="text-sm text-white/85">{t('home.about.backedBy')}</p>
+              <p className="text-sm text-white/85 lg:whitespace-nowrap">{t('home.about.backedBy')}</p>
               <Image
                 src="/brand/trust-group-horizontal-white.png"
                 alt="Trust Group"
