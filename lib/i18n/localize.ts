@@ -14,7 +14,7 @@
 
 import { bigNumbers, company, facts, primaryNav, quoteCta, rankingFootnote, trustGroupLines } from '../../content/site'
 import { milestones, mission, offices, story } from '../../content/about'
-import { certifications, certificationsFootnote, commitment, commitmentSeals, taglog, taglogSeals } from '../../content/credibility'
+import { commitment, commitmentSeals } from '../../content/credibility'
 import { accessoryServices, audiences, lookingFor, processSteps, riskPillars, solutions, type AudienceItem } from '../../content/solutions'
 import { marketCards, marketSegments } from '../../content/market'
 import { industries, type Industry } from '../../content/industries'
@@ -179,17 +179,8 @@ function build(tr?: Translation) {
     story: overlayText(story, tr?.about.story, 'about.story'),
     offices: mergeById(offices, tr?.about.offices, 'about.offices'),
 
-    certifications: mergeById(certifications, tr?.credibility.certifications, 'credibility.certifications'),
-    // A nota do ranking é a mesma exibida na seção Trust Group.
-    certificationsFootnote: pick(tr?.site.rankingFootnote, certificationsFootnote, 'site.rankingFootnote'),
-    taglog: {
-      licensed: pick(tr?.credibility.taglog.licensed, taglog.licensed, 'credibility.taglog.licensed'),
-      hubs: mergeById(taglog.hubs, tr?.credibility.taglog.hubs, 'credibility.taglog.hubs'),
-      total: overlayText(taglog.total, tr?.credibility.taglog.total, 'credibility.taglog.total'),
-    },
     commitment: mergeById(commitment, tr?.credibility.commitment, 'credibility.commitment'),
     commitmentSeals: mergeById(commitmentSeals, tr?.credibility.seals, 'credibility.seals'),
-    taglogSeals: mergeById(taglogSeals, tr?.credibility.taglogSeals, 'credibility.taglogSeals'),
 
     marketCards: mergeById(marketCards, tr?.market.cards, 'market.cards'),
     marketSegments: mergeLabels(marketSegments, tr?.market.segments, 'name', 'market.segments'),

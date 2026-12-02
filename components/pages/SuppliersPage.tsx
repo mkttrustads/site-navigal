@@ -8,7 +8,6 @@ import Icon from '@/components/ui/Icon'
 import { Reveal } from '@/components/ui/Reveal'
 import MultiStepForm from '@/components/forms/MultiStepForm'
 import MarketOpportunity from '@/components/sections/MarketOpportunity'
-import { TaglogSection } from '@/components/sections/Shared'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
 /** `routeMap` vem da página (Server Component) para a biblioteca do mapa ficar fora do bundle do cliente. */
@@ -76,8 +75,6 @@ export default function SuppliersPage({ routeMap }: { routeMap: ReactNode }) {
           <Reveal variant="fade">{routeMap}</Reveal>
         </div>
       </Section>
-
-      <TaglogSection />
 
       <MarketOpportunity />
 

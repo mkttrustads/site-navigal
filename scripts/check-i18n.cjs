@@ -117,11 +117,8 @@ const idLists = (tr) => [
   ['site.trustGroupLines.items', en.site.trustGroupLines.items, tr.site.trustGroupLines.items, ['name', 'description']],
   ['about.milestones', en.about.milestones, tr.about.milestones, ['label', 'title', 'description']],
   ['about.offices', en.about.offices, tr.about.offices, ['country', 'role', 'detail']],
-  ['credibility.certifications', en.credibility.certifications, tr.credibility.certifications, ['title', 'holder', 'description']],
-  ['credibility.taglog.hubs', en.credibility.taglog.hubs, tr.credibility.taglog.hubs, ['site', 'area', 'pallets', 'access']],
   ['credibility.commitment', en.credibility.commitment, tr.credibility.commitment, ['title']],
   ['credibility.seals', en.credibility.commitmentSeals, tr.credibility.seals, ['alt']],
-  ['credibility.taglogSeals', en.credibility.taglogSeals, tr.credibility.taglogSeals, ['alt']],
   ['market.cards', en.market.marketCards, tr.market.cards, ['figure', 'label', 'imageAlt']],
   ['market.segments', en.market.marketSegments, tr.market.segments, null],
   ['solutions.solutions', en.solutions.solutions, tr.solutions.solutions, ['title', 'description']],
@@ -181,15 +178,6 @@ for (const locale of LOCALES) {
       }
     }
   }
-  // Selo da certificação: o alt precisa existir quando há selo.
-  for (const cert of en.credibility.certifications) {
-    if (cert.badge && !tr.credibility.certifications[cert.id]?.badgeAlt) fail(locale, `credibility.certifications.${cert.id}: falta o badgeAlt (alt do selo)`)
-    if (cert.badges) {
-      const alts = tr.credibility.certifications[cert.id]?.badgeAlts
-      if (!Array.isArray(alts) || alts.length !== cert.badges.length || alts.some((a) => !String(a).trim())) fail(locale, `credibility.certifications.${cert.id}: badgeAlts precisa ter ${cert.badges.length} alt(s) preenchido(s)`)
-    }
-  }
-
   // --- Prosa em ordem (mesma quantidade de linhas) ---
   const sameLength = (label, source, translated) => {
     if (!Array.isArray(translated) || translated.length !== source.length) fail(locale, `${label}: esperado ${source.length} linha(s), veio ${Array.isArray(translated) ? translated.length : 'nada'}`)
@@ -261,7 +249,6 @@ for (const locale of LOCALES) {
 console.log('\nFallback')
 {
   const broken = JSON.parse(JSON.stringify(translations.pt))
-  delete broken.credibility.certifications.aeo // item inteiro ausente
   broken.credibility.commitment.ethics.title = '' // campo vazio
   broken.credibility.commitment.ethics.paragraphs = undefined // prosa ausente
   delete broken.credibility.seals.ods // selo sem alt traduzido
@@ -272,14 +259,11 @@ console.log('\nFallback')
   const content = localizeTranslation(broken)
   const reference = localizeContent('en')
   diffShape(reference, content, 'content', (message) => fail('fallback', `a tradução quebrada alterou a estrutura: ${message}`))
-  const aeo = content.certifications.find((c) => c.id === 'aeo')
-  if (!aeo || aeo.title !== reference.certifications[1].title || aeo.badge !== reference.certifications[1].badge) fail('fallback', 'item ausente não caiu no inglês com selo preservado')
   const ethics = content.commitment.find((c) => c.id === 'ethics')
   if (!ethics || ethics.title !== reference.commitment[0].title || ethics.paragraphs.join() !== reference.commitment[0].paragraphs.join()) fail('fallback', 'campo vazio/ausente não caiu no inglês')
   if (content.commitmentSeals.find((x) => x.id === 'ods')?.alt !== reference.commitmentSeals[0].alt) fail('fallback', 'selo sem tradução não caiu no alt em inglês')
   if (content.offices.length !== reference.offices.length) fail('fallback', 'lista de escritórios vazia fez cards sumirem')
   if (content.primaryNav.find((n) => n.id === 'contact')?.label !== 'Contact') fail('fallback', 'item de menu ausente não caiu no inglês')
-  if (content.certifications[0].title === reference.certifications[0].title) fail('fallback', 'itens traduzidos presentes deveriam continuar em português')
 }
 
 // --- Chaves de React instáveis nos componentes ---

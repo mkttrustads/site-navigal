@@ -55,7 +55,7 @@ export const rankingFootnote =
 // Big Numbers da página About (logo abaixo de "Por que a Navigal existe"), já com os números que eram da seção "Parte do Trust Group". Fonte: apresentação institucional.
 // O número exibido é `prefix` + `count` + `suffix`; só `count` é animado (contagem ao entrar na tela).
 // `prefix`/`suffix` e `count` valem para os três idiomas; só o `label` é traduzido (content/i18n/*).
-// `footnote: true` marca o item que remete à nota do ranking (`rankingFootnote`, a mesma da seção de certificações).
+// `footnote: true` marca o item que remete à nota do ranking (`rankingFootnote`).
 export type BigNumberId = 'years' | 'people' | 'warehousing' | 'routes' | 'certifications' | 'ranking' | 'revenue'
 export type BigNumber = {
   id: BigNumberId

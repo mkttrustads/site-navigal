@@ -8,7 +8,7 @@ import Button from '@/components/ui/Button'
 import Flag from '@/components/ui/Flag'
 import GlobeMark from '@/components/ui/GlobeMark'
 import { Reveal } from '@/components/ui/Reveal'
-import { BigNumbersBlock, CertificationsSection, CommitmentSection, TrustGroupBlock } from '@/components/sections/Shared'
+import { BigNumbersBlock, CommitmentSection, TrustGroupBlock } from '@/components/sections/Shared'
 import { useI18n } from '@/lib/i18n/I18nProvider'
 
 export default function AboutPage() {
@@ -137,8 +137,6 @@ export default function AboutPage() {
       </Section>
 
       <CommitmentSection />
-
-      <CertificationsSection />
     </>
   )
 }
