@@ -42,6 +42,7 @@ export const pt: Translation = {
     'common.whoWeServe': 'Quem atendemos',
     'common.viewProducts': 'Ver produtos',
     'common.productCount': '{count} produtos',
+    'common.salesTeamBrazil': 'Equipe comercial no Brasil',
 
     'footer.homeLabel': 'Navigal, página inicial',
     'footer.description':
