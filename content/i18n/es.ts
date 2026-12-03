@@ -42,6 +42,7 @@ export const es: Translation = {
     'common.industries': 'Sectores',
     'common.whoWeServe': 'A quién atendemos',
     'common.viewProducts': 'Ver productos',
+    'common.salesTeamBrazil': 'Equipo comercial en Brasil',
     'common.productCount': '{count} productos',
 
     'footer.homeLabel': 'Navigal, inicio',

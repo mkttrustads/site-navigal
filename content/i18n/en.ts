@@ -34,6 +34,7 @@ export const ui = {
   'common.whoWeServe': 'Who we serve',
   'common.viewProducts': 'View products',
   'common.productCount': '{count} products',
+  'common.salesTeamBrazil': 'Sales team based in Brazil',
 
   // Rodapé
   'footer.homeLabel': 'Navigal home',

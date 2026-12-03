@@ -34,28 +34,30 @@ export default function ContactPage() {
             <h2 className="sr-only">{t('contact.help')}</h2>
             <ul className="space-y-6 text-base sm:space-y-8">
               <Reveal as="li" className="flex gap-4">
-                <Mail aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-cobalto-claro" />
-                <div>
-                  <p className="font-semibold text-white">{t('contact.email')}</p>
-                  <a href={`mailto:${company.email}`} className="inline-flex min-h-11 items-center break-all text-white/75 transition hover:text-white">
-                    {company.email}
-                  </a>
-                </div>
-              </Reveal>
-              <Reveal as="li" className="flex gap-4">
                 <Phone aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-cobalto-claro" />
                 <div>
                   <p className="font-semibold text-white">{t('contact.phone')}</p>
                   <ul className="space-y-1">
                     {company.phones.map((phone) => (
                       <li key={phone.href}>
-                        <a href={phone.href} className="inline-flex min-h-11 items-center text-white/75 transition hover:text-white">
+                        {/* Identificação da equipe comercial, acima do telefone (texto simples, fora do link). */}
+                        <p className="text-sm font-normal leading-snug text-white/75">{t('common.salesTeamBrazil')}</p>
+                        <a href={phone.href} className="-mt-1 inline-flex min-h-11 items-center text-white/75 transition hover:text-white">
                           <Image src="/icons/flag-br.svg" alt="Brasil" width={20} height={14} className="mr-2 h-3.5 w-5 shrink-0" />
                           {phone.display}
                         </a>
                       </li>
                     ))}
                   </ul>
+                </div>
+              </Reveal>
+              <Reveal as="li" className="flex gap-4">
+                <Mail aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-cobalto-claro" />
+                <div>
+                  <p className="font-semibold text-white">{t('contact.email')}</p>
+                  <a href={`mailto:${company.email}`} className="inline-flex min-h-11 items-center break-all text-white/75 transition hover:text-white">
+                    {company.email}
+                  </a>
                 </div>
               </Reveal>
               <Reveal as="li" className="flex gap-4">
