@@ -96,11 +96,6 @@ export default function Footer() {
             <Reveal>
               <h3 className={heading}>{t('footer.contact')}</h3>
               <ul className="text-base text-white/75">
-                <li>
-                  <a href={`mailto:${company.email}`} className="inline-flex min-h-11 items-center break-words transition-colors hover:text-cobalto-claro">
-                    {company.email}
-                  </a>
-                </li>
                 {company.phones.map((phone) => (
                   <li key={phone.href}>
                     {/* Identificação da equipe comercial, acima do telefone (texto simples, fora do link). */}
@@ -111,6 +106,11 @@ export default function Footer() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a href={`mailto:${company.email}`} className="inline-flex min-h-11 items-center break-words transition-colors hover:text-cobalto-claro">
+                    {company.email}
+                  </a>
+                </li>
                 <li className="pt-2 text-sm leading-relaxed text-white/65">
                   {company.address.lines.map((line, index) => (
                     <span key={index} className="block">
