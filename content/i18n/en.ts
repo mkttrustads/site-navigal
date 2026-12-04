@@ -261,6 +261,8 @@ export const ui = {
   'trust.map.offices': 'Trust Group offices',
   'trust.map.label': 'Map of Brazil with Taglog warehouses and Trust Group offices',
   'trust.yourPartner': 'Your partner',
+  'trust.seeMore': 'See more',
+  'trust.opensInNewTab': 'opens in a new tab',
   'trust.imageCaption': 'Taglog infrastructure in Brazil',
   'trust.imageAlt2': 'Reach stacker lifting a shipping container at a port terminal',
   'trust.imageAlt3': 'Warehouse operator with a tablet next to a forklift and pallet racking',

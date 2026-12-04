@@ -88,6 +88,8 @@ export type TrustGroupLine = {
   logo?: TrustGroupImage
   badges?: TrustGroupImage[]
   memberOf?: boolean
+  /** Site da empresa do grupo (abre em nova aba, botão "Ver mais"). Sem href = sem botão (ex.: a própria Navigal). */
+  href?: string
 }
 export const trustGroupLines: { title: string; items: TrustGroupLine[] } = {
   title: 'Navigal is part of Trust Group’s infrastructure. Customers can hire solutions separately or combine them end to end.',
@@ -96,6 +98,7 @@ export const trustGroupLines: { title: string; items: TrustGroupLine[] } = {
       id: 'foreign-trade',
       name: 'Foreign Trade',
       description: 'Import and export services and trade finance.',
+      href: 'https://trust.group',
       logo: { src: '/brand/trust-comercio-exterior.webp', width: 640, height: 174, alt: 'Trust Comércio Exterior' },
       badges: [{ src: '/brand/oea-conformidade-essencial.webp', width: 256, height: 120, alt: 'AEO – Conformidade Essencial' }],
     },
@@ -109,6 +112,7 @@ export const trustGroupLines: { title: string; items: TrustGroupLine[] } = {
       id: 'international-logistics',
       name: 'International Logistics',
       description: 'Sea, air and road freight, including project cargo.',
+      href: 'https://pier8cargo.com/',
       logo: { src: '/brand/pier8-cargo.webp', width: 640, height: 175, alt: 'Pier8 Cargo' },
       memberOf: true,
       badges: [{ src: '/brand/wca-world.webp', width: 202, height: 91, alt: 'WCA World' }],
@@ -117,6 +121,7 @@ export const trustGroupLines: { title: string; items: TrustGroupLine[] } = {
       id: 'national-logistics',
       name: 'National Logistics',
       description: '80k+ m² of warehousing and road transport in Brazil.',
+      href: 'https://taglog.com.br/',
       logo: { src: '/brand/taglog-logistica-integrada.webp', width: 640, height: 177, alt: 'Taglog Logística Integrada' },
       badges: [
         { src: '/brand/sassmaq-empresa-aprovada.webp', width: 256, height: 192, alt: 'SASSMAQ – Empresa Aprovada' },
