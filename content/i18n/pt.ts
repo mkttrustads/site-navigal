@@ -263,6 +263,8 @@ export const pt: Translation = {
     'trust.map.offices': 'Escritórios do Trust Group',
     'trust.map.label': 'Mapa do Brasil com armazéns da Taglog e escritórios do Trust Group',
     'trust.yourPartner': 'Seu parceiro',
+    'trust.seeMore': 'Ver mais',
+    'trust.opensInNewTab': 'abre em nova aba',
     'trust.imageCaption': 'Estrutura da Taglog no Brasil',
     'trust.imageAlt2': 'Empilhadeira de contêineres movimentando um contêiner em terminal portuário',
     'trust.imageAlt3': 'Operador de armazém com tablet ao lado de empilhadeira e porta-paletes',

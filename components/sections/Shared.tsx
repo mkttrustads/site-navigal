@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { Check } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
 import Section, { SectionHeading } from '@/components/ui/Section'
 import Button from '@/components/ui/Button'
 import Icon from '@/components/ui/Icon'
@@ -127,6 +127,21 @@ export function TrustGroupBlock({ className }: { className?: string }) {
                   </span>
                   <span className="mt-3 text-base font-semibold">{line.name}</span>
                   <span className="mt-1 text-[0.9375rem] leading-snug text-suave">{line.description}</span>
+                  {line.href && (
+                    <a
+                      href={line.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold text-cobalto transition-colors hover:text-cobalto-escuro"
+                    >
+                      {t('trust.seeMore')}
+                      <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                      <span className="sr-only">
+                        {' '}
+                        — {line.name} ({t('trust.opensInNewTab')})
+                      </span>
+                    </a>
+                  )}
                   {/* Selos/certificações e selo "Your partner" ficam no rodapé do card (mt-auto), alinhados na linha. */}
                   {(line.badges || highlight) && (
                     <span className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-4">

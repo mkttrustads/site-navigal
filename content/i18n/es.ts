@@ -264,6 +264,8 @@ export const es: Translation = {
     'trust.map.offices': 'Oficinas de Trust Group',
     'trust.map.label': 'Mapa de Brasil con almacenes de Taglog y oficinas de Trust Group',
     'trust.yourPartner': 'Su socio',
+    'trust.seeMore': 'Ver más',
+    'trust.opensInNewTab': 'se abre en una pestaña nueva',
     'trust.imageCaption': 'Infraestructura de Taglog en Brasil',
     'trust.imageAlt2': 'Apilador de contenedores levantando un contenedor en una terminal portuaria',
     'trust.imageAlt3': 'Operario de almacén con tableta junto a un montacargas y estanterías de palés',
